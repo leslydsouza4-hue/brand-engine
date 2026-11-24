@@ -18,7 +18,7 @@ import { Timeline } from "./shaunVideo/Timeline";
 import { CaptionEditor } from "./shaunVideo/CaptionEditor";
 import { PrivacyEditor } from "./shaunVideo/PrivacyEditor";
 import { ScenesPanel } from "./shaunVideo/ScenesPanel";
-import { Section, Segmented, TimeInput, ProgressBar, ErrorNote, ghostBtn, primaryBtn, inputCls } from "./shaunVideo/ui";
+import { Section, Segmented, TimeInput, ProgressBar, ErrorNote, StepProgress, ghostBtn, primaryBtn, inputCls } from "./shaunVideo/ui";
 
 interface SourceRef { videoId: string; name: string; duration: number; width: number; height: number; origin: "upload" | "descript" }
 interface RenderRef { jobId: string; assetUrl: string; key: string; format: string; quality?: "fast" | "standard"; renderedAt: string }
@@ -418,10 +418,19 @@ export function ShaunVideoEditor({ modeSwitch, onUseFrame }: Props) {
 
   const blur = selectedBlur !== null ? edits?.blurs[selectedBlur] : undefined;
 
+  const pct = (k: BusyKind) => (busy?.kind === k ? busy.progress : undefined);
+  const steps = [
+    { label: "Import", state: (busy?.kind === "upload" || busy?.kind === "import") ? "active" : source ? "done" : "todo", progress: pct("upload") ?? pct("import"), detail: busy?.phase || busy?.label },
+    { label: "Detect", state: !source ? "todo" : layout?.videoId !== source.videoId ? "todo" : layout.status === "analyzing" ? "active" : layout.status === "error" ? "error" : "done", detail: layout?.status === "error" ? layout.note : layout?.phase || "Finding Shaun and the screen" },
+    { label: "Captions", state: busy?.kind === "transcribe" ? "active" : errors.transcribe ? "error" : hasCaptions ? "done" : "todo", progress: pct("transcribe"), detail: busy?.kind === "transcribe" ? (busy.phase || busy.label) : errors.transcribe },
+    { label: "Export", state: busy?.kind === "render" ? "active" : errors.render ? "error" : render && !renderStale ? "done" : "todo", progress: pct("render"), detail: busy?.kind === "render" ? (busy.phase || busy.label) : errors.render },
+  ] as const;
+
   return (
     <>
       <div className="w-full md:w-[380px] md:min-w-[380px] overflow-y-auto pt-[20px] px-[16px] md:px-[28px] pb-[28px] border-b md:border-b-0 md:border-r border-[rgba(255,255,255,0.06)] flex flex-col max-h-[50vh] md:max-h-none">
         <div className="pt-[20px]">{modeSwitch}</div>
+        {source && <div className="pt-[18px]"><StepProgress steps={steps.map(st => ({ ...st }))} /></div>}
 
         <Section title="Source video" right={source && <button type="button" onClick={removeVideo} disabled={!!busy} className={ghostBtn}><Trash2 className="w-[10px] h-[10px]" />Remove</button>}>
           {source && (

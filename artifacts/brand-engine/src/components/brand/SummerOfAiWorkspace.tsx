@@ -644,7 +644,7 @@ export function SummerOfAiWorkspace({
   // ── Styling helpers ───────────────────────────────────────────────────────
   const p = theme.palette;
   const accentInk = themeId === "feral" ? "#fff" : "#06121a";
-  const labelCls = "text-[10px] font-bold uppercase tracking-[1.5px] text-[#7C8BA5] mb-[8px] block";
+  const labelCls = "text-[12.5px] font-semibold tracking-[-0.1px] text-[#B4BFD0] mb-[8px] block";
   const inputStyle: React.CSSProperties = {
     width: "100%",
     background: "rgba(0,0,0,0.18)",
@@ -1039,7 +1039,7 @@ export function SummerOfAiWorkspace({
 
                   <div className="flex items-center gap-[10px] my-[12px]">
                     <div className="h-px flex-1 bg-white/[0.08]" />
-                    <span className="text-[10px] font-bold uppercase tracking-[1.5px] text-[#5E6B82]">or</span>
+                    <span className="text-[12.5px] font-semibold tracking-[-0.1px] text-[#5E6B82]">or</span>
                     <div className="h-px flex-1 bg-white/[0.08]" />
                   </div>
 

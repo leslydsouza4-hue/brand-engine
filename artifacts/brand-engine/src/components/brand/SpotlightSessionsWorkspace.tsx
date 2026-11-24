@@ -117,7 +117,7 @@ export function SpotlightSessionsWorkspace() {
 
           {/* Headline */}
           <div>
-            <div className="text-[11px] font-semibold uppercase tracking-[1.2px] text-[#64748B] mb-[8px]">Headline</div>
+            <div className="text-[12.5px] font-semibold tracking-[-0.1px] text-[#B4BFD0] mb-[8px]">Headline</div>
             <textarea
               value={headline}
               onChange={e => setHeadline(e.target.value)}
@@ -130,7 +130,7 @@ export function SpotlightSessionsWorkspace() {
 
           {/* Name */}
           <div>
-            <div className="text-[11px] font-semibold uppercase tracking-[1.2px] text-[#64748B] mb-[8px]">Guest Name</div>
+            <div className="text-[12.5px] font-semibold tracking-[-0.1px] text-[#B4BFD0] mb-[8px]">Guest Name</div>
             <input
               type="text"
               value={guestName}
@@ -144,7 +144,7 @@ export function SpotlightSessionsWorkspace() {
 
           {/* Person */}
           <div>
-            <div className="text-[11px] font-semibold uppercase tracking-[1.2px] text-[#64748B] mb-[8px]">Guest Photo</div>
+            <div className="text-[12.5px] font-semibold tracking-[-0.1px] text-[#B4BFD0] mb-[8px]">Guest Photo</div>
             <input ref={fileInputRef} type="file" accept="image/*" onChange={handleUpload} className="hidden" />
             <div
               onClick={() => !personImage && fileInputRef.current?.click()}
@@ -198,7 +198,7 @@ export function SpotlightSessionsWorkspace() {
           {personImage && (
             <div>
               <div className="flex items-center justify-between mb-[8px]">
-                <span className="text-[11px] font-semibold uppercase tracking-[1.2px] text-[#64748B] flex items-center gap-[5px]">
+                <span className="text-[12.5px] font-semibold tracking-[-0.1px] text-[#B4BFD0] flex items-center gap-[5px]">
                   <Move className="w-[11px] h-[11px]" /> Position & Size
                 </span>
                 <button

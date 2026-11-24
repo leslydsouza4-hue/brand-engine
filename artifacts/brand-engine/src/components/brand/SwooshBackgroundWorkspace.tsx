@@ -830,7 +830,7 @@ export function SwooshBackgroundWorkspace() {
     }
   }, [dataUrlToBlob, triggerDownload]);
 
-  const labelCls = "text-[11px] font-semibold uppercase tracking-[1px] text-[#64748B] mb-[6px]";
+  const labelCls = "text-[12.5px] font-semibold tracking-[-0.1px] text-[#B4BFD0] mb-[6px]";
   const sectionLabelCls = "text-[11px] font-semibold uppercase tracking-[1px] text-[#94A3B8] mb-[8px]";
   const sliderCls = "flex-1 h-[3px] appearance-none bg-[rgba(255,255,255,0.08)] rounded-full cursor-pointer accent-[#00B2A9] [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-[12px] [&::-webkit-slider-thumb]:h-[12px] [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-[#00B2A9] [&::-webkit-slider-thumb]:shadow-[0_0_6px_rgba(0,178,169,0.4)]";
 
@@ -838,10 +838,6 @@ export function SwooshBackgroundWorkspace() {
     <div className="flex flex-col md:flex-row flex-1 overflow-hidden p-0 gap-0">
       {/* Form panel */}
       <div className="w-full md:w-[340px] md:min-w-[340px] overflow-y-auto pt-[20px] px-[16px] md:px-[24px] pb-[28px] border-b md:border-b-0 md:border-r border-[rgba(255,255,255,0.06)] flex flex-col max-h-[50vh] md:max-h-none">
-        <div className="mb-[16px]">
-          <h2 className="text-[16px] font-bold text-white mb-[4px]">Swoosh Background</h2>
-          <p className="text-[11px] text-[#64748B]">Transparent swoosh + speaker overlay. Drop onto any background.</p>
-        </div>
 
         <div className="flex flex-col gap-[16px]">
           {/* Image upload */}
@@ -995,7 +991,7 @@ export function SwooshBackgroundWorkspace() {
       <div className="flex-1 flex flex-col overflow-hidden min-h-0 min-w-0">
         <LivePreview>
           <div className="w-full h-full flex flex-col items-center min-h-0 gap-[12px]" ref={previewRef}>
-            <div className="text-[10px] font-semibold uppercase tracking-[1.2px] text-[#94A3B8]">
+            <div className="text-[12.5px] font-semibold tracking-[-0.1px] text-[#94A3B8]">
               Preview · {PREVIEW_W}×{PREVIEW_H}
             </div>
             <div className="flex-1 w-full min-h-0 flex items-center justify-center">

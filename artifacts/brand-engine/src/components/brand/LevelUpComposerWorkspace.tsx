@@ -194,7 +194,7 @@ export function LevelUpComposerWorkspace() {
       <div className="flex-1 overflow-y-auto px-[28px] pb-[28px] flex flex-col lg:flex-row gap-[24px]">
         <div className="lg:w-[400px] shrink-0 space-y-[14px]">
           <div>
-            <label className="block text-[10px] font-bold uppercase tracking-[1.4px] text-[#94A3B8] mb-[6px]">Brief</label>
+            <label className="block text-[12.5px] font-semibold tracking-[-0.1px] text-[#94A3B8] mb-[6px]">Brief</label>
             <textarea
               value={smartBrief}
               onChange={(e) => setSmartBrief(e.target.value)}
@@ -220,7 +220,7 @@ export function LevelUpComposerWorkspace() {
           {picked && (
             <>
               <div className="border-t border-white/[0.06] pt-[14px]">
-                <div className="text-[10px] font-bold uppercase tracking-[1.4px] text-[#94A3B8] mb-[6px]">Template Pick</div>
+                <div className="text-[12.5px] font-semibold tracking-[-0.1px] text-[#94A3B8] mb-[6px]">Template Pick</div>
                 <div className="flex items-center gap-[10px] p-[10px] rounded-[10px] bg-white/[0.04] border border-white/[0.06]">
                   <Check className="w-[14px] h-[14px]" style={{ color: theme.accent }} />
                   <div className="flex-1">
@@ -257,7 +257,7 @@ export function LevelUpComposerWorkspace() {
 
               {picked.template.photoMode > 0 && (
                 <div>
-                  <div className="text-[10px] font-bold uppercase tracking-[1.4px] text-[#94A3B8] mb-[6px]">Photos in Use</div>
+                  <div className="text-[12.5px] font-semibold tracking-[-0.1px] text-[#94A3B8] mb-[6px]">Photos in Use</div>
                   <div className="flex gap-[8px] mb-[10px]">
                     {Array.from({ length: picked.template.photoMode }).map((_, slot) => (
                       <div key={slot} className="flex-1 aspect-square rounded-[10px] overflow-hidden bg-black border border-white/[0.08] relative">
@@ -269,7 +269,7 @@ export function LevelUpComposerWorkspace() {
                       </div>
                     ))}
                   </div>
-                  <div className="text-[10px] font-bold uppercase tracking-[1.4px] text-[#94A3B8] mb-[6px]">Tap to swap (matched from library)</div>
+                  <div className="text-[12.5px] font-semibold tracking-[-0.1px] text-[#94A3B8] mb-[6px]">Tap to swap (matched from library)</div>
                   <div className="grid grid-cols-4 gap-[6px] max-h-[280px] overflow-y-auto">
                     {photoCandidates.map((c) => (
                       <PhotoSwap key={c.id} cand={c} onSwap={(slot) => swapPhoto(slot, c)} slots={picked.template.photoMode} />
@@ -369,7 +369,7 @@ export function LevelUpComposerWorkspace() {
 function Field({ label, value, onChange, full, textarea }: { label: string; value: string; onChange: (v: string) => void; full?: boolean; textarea?: boolean }) {
   return (
     <label className={full ? "block col-span-2" : "block"}>
-      <div className="text-[10px] font-bold uppercase tracking-[1.4px] text-[#94A3B8] mb-[4px]">{label}</div>
+      <div className="text-[12.5px] font-semibold tracking-[-0.1px] text-[#94A3B8] mb-[4px]">{label}</div>
       {textarea ? (
         <textarea value={value} onChange={(e) => onChange(e.target.value)} rows={2} className="w-full bg-white/[0.04] border border-white/[0.08] rounded-[8px] px-[8px] py-[5px] text-[12px] text-white resize-none" />
       ) : (

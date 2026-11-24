@@ -100,15 +100,15 @@ export function SaveSessionToolbar({ workspaceType, onOpenLibrary }: SaveSession
 
   return (
     <>
-      {thumbnailWarning && <div role="status" className="text-xs text-amber-300 px-4 py-1">{thumbnailWarning}</div>}
-      <div className="relative z-20 flex shrink-0 flex-wrap items-center justify-end gap-2 bg-[#18181b]/90 border-b border-white/10 px-3 sm:px-4 py-2">
-        <div className="flex items-center gap-3 pr-4 border-r border-white/10">
+      {thumbnailWarning && <div role="status" className="text-xs text-amber-300 max-w-[220px] truncate" title={thumbnailWarning}>{thumbnailWarning}</div>}
+      <div className="relative z-20 flex shrink-0 items-center justify-end gap-1 pr-3 mr-1 border-r border-white/[0.08]">
+        <div className="flex items-center gap-2">
           {isSignedIn ? (
             <Tooltip>
               <TooltipTrigger asChild>
                 <div className="flex items-center gap-2 cursor-pointer hover:bg-white/5 px-2 py-1 rounded-md transition-colors" onClick={() => onOpenLibrary?.()}>
                   <FolderOpen className="w-4 h-4 text-[#00B2A9]" />
-                  <span className="text-sm font-medium text-white truncate max-w-[150px]">
+                  <span className="text-[13px] font-medium text-[#CBD5E1] truncate max-w-[180px]">
                     {currentSession?.name || "Untitled Session"}
                   </span>
                 </div>
@@ -126,7 +126,7 @@ export function SaveSessionToolbar({ workspaceType, onOpenLibrary }: SaveSession
               <TooltipTrigger asChild>
                 <div className="flex items-center gap-2 px-3 text-emerald-400">
                   <Cloud className="w-4 h-4" />
-                  <span className="text-xs font-medium uppercase tracking-wider">Saved</span>
+                  <span className="text-[12.5px] font-medium">Saved</span>
                 </div>
               </TooltipTrigger>
               <TooltipContent side="bottom">All changes saved to cloud</TooltipContent>
@@ -136,7 +136,7 @@ export function SaveSessionToolbar({ workspaceType, onOpenLibrary }: SaveSession
           {state === "saving" && (
             <div className="flex items-center gap-2 px-3 text-[#00B2A9]">
               <CloudUpload className="w-4 h-4 animate-bounce" />
-              <span className="text-xs font-medium uppercase tracking-wider">Saving...</span>
+              <span className="text-xs font-medium">Saving...</span>
             </div>
           )}
 
@@ -146,7 +146,7 @@ export function SaveSessionToolbar({ workspaceType, onOpenLibrary }: SaveSession
                 <TooltipTrigger asChild>
                   <div className="flex items-center gap-2 px-3 text-amber-400/80">
                     <CloudOff className="w-4 h-4" />
-                    <span className="text-xs font-medium uppercase tracking-wider">Unsaved</span>
+                    <span className="text-xs font-medium">Unsaved</span>
                   </div>
                 </TooltipTrigger>
                 <TooltipContent side="bottom">You have unsaved changes</TooltipContent>
@@ -168,7 +168,7 @@ export function SaveSessionToolbar({ workspaceType, onOpenLibrary }: SaveSession
 
           {state === "conflict" && (
             <div className="flex items-center gap-2 px-2">
-              <span className="text-xs font-medium text-red-400 uppercase tracking-wider">Conflict</span>
+              <span className="text-xs font-medium text-red-400">Conflict</span>
               <Button onClick={handleReload} size="sm" variant="outline" className="h-7 text-xs gap-1.5 bg-red-500/10 hover:bg-red-500/20 text-red-400 border-red-500/20">
                 <RotateCcw className="w-3 h-3" />
                 Reload

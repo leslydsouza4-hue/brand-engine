@@ -145,7 +145,7 @@ export function LeaderBoardWorkspace() {
       <div className="w-[340px] shrink-0 border-r border-white/5 bg-[rgba(255,255,255,0.015)] overflow-y-auto">
         <div className="p-[20px] flex flex-col gap-[18px]">
           <div>
-            <div className="text-[11px] font-semibold uppercase tracking-[1.2px] text-[#64748B] mb-[8px]">Board</div>
+            <div className="text-[12.5px] font-semibold tracking-[-0.1px] text-[#B4BFD0] mb-[8px]">Board</div>
             <div className="relative" ref={boardRef}>
               <button
                 type="button"
@@ -181,7 +181,7 @@ export function LeaderBoardWorkspace() {
             </div>
           </div>
           <div>
-            <div className="text-[11px] font-semibold uppercase tracking-[1.2px] text-[#64748B] mb-[8px]">Month / Year</div>
+            <div className="text-[12.5px] font-semibold tracking-[-0.1px] text-[#B4BFD0] mb-[8px]">Month / Year</div>
             <input
               type="text"
               value={isCombo ? comboMonthYear : isCommander ? commanderMonthYear : board === "rising" ? risingMonthYear : highlevelMonthYear}
@@ -533,7 +533,7 @@ function EditableRows({
 
   return (
     <div>
-      <div className="text-[11px] font-semibold uppercase tracking-[1.2px] text-[#64748B] mb-[8px]">{title}</div>
+      <div className="text-[12.5px] font-semibold tracking-[-0.1px] text-[#B4BFD0] mb-[8px]">{title}</div>
       <div className="flex flex-col gap-[8px]">
         {rows.map((r, i) => (
           <div

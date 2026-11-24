@@ -196,7 +196,7 @@ export function LevelUpFigmaWorkspace({ category, social = false }: { category: 
   const sourceOriginal = edits.photoOriginal || edits.photo;
   return <div className="flex-1 min-h-0 flex flex-col overflow-hidden text-white">
     <header className="px-5 lg:px-7 pt-5 pb-4 border-b border-white/[0.07]">
-      <div className="text-[11px] font-semibold uppercase tracking-[.12em] text-[#2896FB]">LevelUp 26 / Source layouts</div>
+      <div className="text-[12.5px] font-semibold tracking-[-0.1px] text-[#2896FB]">LevelUp 26 / Source layouts</div>
       <h1 className="text-[20px] font-bold mt-1">{social ? "Social Posts · Speaker Formats" : categoryTitle[category]}</h1>
       <p className="text-[12px] text-slate-400 mt-1">Edit the supplied source frames. Photo and layout coverage is partial; save your session to keep changes.{social ? " The separate Social Posts page was not supplied." : ""}</p>
     </header>

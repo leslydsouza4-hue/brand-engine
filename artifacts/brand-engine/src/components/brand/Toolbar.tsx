@@ -5,12 +5,19 @@ import { Button } from "@/components/ui/button";
 import { useSessions } from "@/components/brand/sessions/SessionProvider";
 import { useToast } from "@/hooks/use-toast";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import type { ReactNode } from "react";
+import { findTool } from "./navConfig";
 
 interface ToolbarProps {
   onMenuToggle?: () => void;
+  /** Active workspace id, shown as the page title. */
+  mode?: string;
+  /** Session save controls for the active workspace. */
+  sessionSlot?: ReactNode;
 }
 
-export function Toolbar({ onMenuToggle }: ToolbarProps) {
+export function Toolbar({ onMenuToggle, mode, sessionSlot }: ToolbarProps) {
+  const tool = mode ? findTool(mode) : undefined;
   const { isSignedIn, isLoaded } = useAuth();
   const { user } = useUser();
   const { signOut } = useClerk();
@@ -55,8 +62,8 @@ export function Toolbar({ onMenuToggle }: ToolbarProps) {
   };
 
   return (
-    <div className="flex items-center justify-between py-[12px] px-[20px] relative z-50 border-b border-white/5 bg-[#030b17]/80 backdrop-blur-md shrink-0 h-[64px]">
-      <div className="flex items-center gap-4">
+    <div className="flex items-center justify-between gap-4 px-[20px] md:px-[28px] relative z-50 border-b border-white/[0.06] bg-[#060d1a] shrink-0 h-[60px]">
+      <div className="flex items-center gap-4 min-w-0">
         <button
           onClick={onMenuToggle}
           aria-label="Open navigation"
@@ -64,9 +71,16 @@ export function Toolbar({ onMenuToggle }: ToolbarProps) {
         >
           <Menu className="w-[20px] h-[20px]" />
         </button>
+        {tool && mode !== "home" && (
+          <div className="min-w-0 flex items-baseline gap-[12px]">
+            <h1 className="text-[17px] font-semibold text-white tracking-[-0.2px] whitespace-nowrap m-0">{tool.label}</h1>
+            <p className="hidden lg:block text-[13px] text-[#7C8BA5] truncate m-0">{tool.description}</p>
+          </div>
+        )}
       </div>
 
-      <div className="flex items-center gap-3 ml-auto">
+      <div className="flex items-center gap-3 ml-auto shrink-0">
+        {sessionSlot}
         {!isLoaded ? (
           <div className="w-8 h-8 flex items-center justify-center">
             <Loader2 className="w-4 h-4 text-zinc-500 animate-spin" />

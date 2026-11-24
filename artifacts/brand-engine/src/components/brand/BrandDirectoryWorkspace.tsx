@@ -217,7 +217,7 @@ export function BrandDirectoryWorkspace() {
           </div>
 
           {!isSearching && <div className="mb-[32px] p-[20px] bg-[rgba(255,255,255,0.02)] border border-[rgba(255,255,255,0.05)] rounded-[16px]">
-            <div className="text-[11px] font-bold uppercase tracking-[1.5px] text-[#475569] mb-[14px]">Brand Colors</div>
+            <div className="text-[12.5px] font-semibold tracking-[-0.1px] text-[#B4BFD0] mb-[14px]">Brand Colors</div>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-[10px]">
               {BRAND_COLORS.map(c => (
                 <div
@@ -331,7 +331,7 @@ export function BrandDirectoryWorkspace() {
           </div>
 
           {!isSearching && <div className="mt-[32px] mb-[24px] p-[20px] bg-[rgba(255,255,255,0.02)] border border-[rgba(255,255,255,0.05)] rounded-[16px]">
-            <div className="text-[11px] font-bold uppercase tracking-[1.5px] text-[#475569] mb-[10px]">Brand Guidelines</div>
+            <div className="text-[12.5px] font-semibold tracking-[-0.1px] text-[#B4BFD0] mb-[10px]">Brand Guidelines</div>
             <div className="grid grid-cols-2 gap-[16px] text-[12px] text-[#94A3B8] leading-[1.6]">
               <div>
                 <div className="text-[11px] font-semibold text-white mb-[4px]">Logo Usage</div>

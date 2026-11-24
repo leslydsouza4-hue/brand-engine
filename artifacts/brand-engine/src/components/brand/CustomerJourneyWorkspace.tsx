@@ -196,7 +196,7 @@ export function CustomerJourneyWorkspace() {
         {isEditing && (
           <div className="flex flex-col gap-[12px] border-t border-[rgba(255,255,255,0.04)] pt-[12px]">
             <div>
-              <label className="text-[10px] font-semibold uppercase tracking-[1px] text-[#64748B] mb-[6px] block">Title</label>
+              <label className="text-[12.5px] font-semibold tracking-[-0.1px] text-[#B4BFD0] mb-[6px] block">Title</label>
               <input
                 value={title}
                 onChange={e => setTitle(e.target.value)}
@@ -204,7 +204,7 @@ export function CustomerJourneyWorkspace() {
               />
             </div>
             <div>
-              <label className="text-[10px] font-semibold uppercase tracking-[1px] text-[#64748B] mb-[6px] block">Subtitle</label>
+              <label className="text-[12.5px] font-semibold tracking-[-0.1px] text-[#B4BFD0] mb-[6px] block">Subtitle</label>
               <input
                 value={subtitle}
                 onChange={e => setSubtitle(e.target.value)}
@@ -215,7 +215,7 @@ export function CustomerJourneyWorkspace() {
             {phases.map((ph, pi) => (
               <div key={pi}>
                 <button onClick={() => togglePhase(pi)} className="w-full flex items-center justify-between py-[6px] cursor-pointer bg-transparent border-none outline-none">
-                  <span className="text-[10px] font-semibold uppercase tracking-[1px] text-[#2896FB]">{ph.label} — {ph.heading}</span>
+                  <span className="text-[12.5px] font-semibold tracking-[-0.1px] text-[#2896FB]">{ph.label} — {ph.heading}</span>
                   <ChevronDown className={`w-[12px] h-[12px] text-[#2896FB] transition-transform duration-200 ${openPhases[pi] ? "rotate-180" : ""}`} />
                 </button>
                 <div className={`overflow-hidden transition-all duration-200 ${openPhases[pi] ? "max-h-[800px] opacity-100 mt-[4px]" : "max-h-0 opacity-0"}`}>
@@ -242,7 +242,7 @@ export function CustomerJourneyWorkspace() {
 
             <div>
               <button onClick={() => togglePhase(3)} className="w-full flex items-center justify-between py-[6px] cursor-pointer bg-transparent border-none outline-none">
-                <span className="text-[10px] font-semibold uppercase tracking-[1px] text-[#2896FB]">Quick Reference Table</span>
+                <span className="text-[12.5px] font-semibold tracking-[-0.1px] text-[#2896FB]">Quick Reference Table</span>
                 <ChevronDown className={`w-[12px] h-[12px] text-[#2896FB] transition-transform duration-200 ${openPhases[3] ? "rotate-180" : ""}`} />
               </button>
               <div className={`overflow-hidden transition-all duration-200 ${openPhases[3] ? "max-h-[600px] opacity-100 mt-[4px]" : "max-h-0 opacity-0"}`}>
@@ -270,7 +270,7 @@ export function CustomerJourneyWorkspace() {
         {!isEditing && (
           <>
             <div>
-              <div className="text-[10px] font-semibold uppercase tracking-[1px] text-[#94a3b880] mb-[8px]">Theme</div>
+              <div className="text-[12.5px] font-semibold tracking-[-0.1px] text-[#B4BFD0] mb-[8px]">Theme</div>
               <div className="flex gap-[4px]">
                 <button onClick={() => setIsDark(true)} className={`flex-1 flex items-center justify-center gap-[5px] py-[7px] rounded-[8px] text-[11px] font-semibold border cursor-pointer transition-all ${isDark ? "bg-[rgba(40,150,251,0.15)] border-[rgba(40,150,251,0.3)] text-[#2896FB]" : "bg-[rgba(255,255,255,0.03)] border-[rgba(255,255,255,0.06)] text-[#64748B] hover:text-[#94A3B8]"}`}>
                   <Moon className="w-[11px] h-[11px]" /> Dark
@@ -282,7 +282,7 @@ export function CustomerJourneyWorkspace() {
             </div>
 
             <div>
-              <div className="text-[10px] font-semibold uppercase tracking-[1px] text-[#94a3b880] mb-[8px]">Export Format</div>
+              <div className="text-[12.5px] font-semibold tracking-[-0.1px] text-[#B4BFD0] mb-[8px]">Export Format</div>
               <div className="flex gap-[4px]">
                 {(["pdf","png"] as const).map(f => (
                   <button key={f} onClick={() => setExportFormat(f)} className={`flex-1 py-[7px] rounded-[8px] text-[11px] font-semibold border cursor-pointer transition-all uppercase ${exportFormat===f ? "bg-[rgba(40,150,251,0.15)] border-[rgba(40,150,251,0.3)] text-[#2896FB]" : "bg-[rgba(255,255,255,0.03)] border-[rgba(255,255,255,0.06)] text-[#64748B] hover:text-[#94A3B8]"}`}>{f}</button>
@@ -293,7 +293,7 @@ export function CustomerJourneyWorkspace() {
             {[{l:"Phase 1 — Trial",items:phase1Items},{l:"Phase 2 — Success",items:phase2Items},{l:"Phase 3 — Growth",items:phase3Items}].map((s,si) => (
               <div key={si}>
                 <button onClick={() => togglePhase(si)} className="w-full flex items-center justify-between py-[6px] cursor-pointer bg-transparent border-none outline-none">
-                  <span className="text-[10px] font-semibold uppercase tracking-[1px] text-[#94a3b880]">{s.l}</span>
+                  <span className="text-[12.5px] font-semibold tracking-[-0.1px] text-[#B4BFD0]">{s.l}</span>
                   <ChevronDown className={`w-[12px] h-[12px] text-[#94a3b880] transition-transform duration-200 ${openPhases[si] ? "rotate-180" : ""}`} />
                 </button>
                 <div className={`overflow-hidden transition-all duration-200 ${openPhases[si] ? "max-h-[600px] opacity-100 mt-[4px]" : "max-h-0 opacity-0"}`}>
@@ -307,7 +307,7 @@ export function CustomerJourneyWorkspace() {
         {isEditing && (
           <>
             <div className="border-t border-[rgba(255,255,255,0.04)] pt-[12px]">
-              <div className="text-[10px] font-semibold uppercase tracking-[1px] text-[#94a3b880] mb-[8px]">Theme</div>
+              <div className="text-[12.5px] font-semibold tracking-[-0.1px] text-[#B4BFD0] mb-[8px]">Theme</div>
               <div className="flex gap-[4px]">
                 <button onClick={() => setIsDark(true)} className={`flex-1 flex items-center justify-center gap-[5px] py-[7px] rounded-[8px] text-[11px] font-semibold border cursor-pointer transition-all ${isDark ? "bg-[rgba(40,150,251,0.15)] border-[rgba(40,150,251,0.3)] text-[#2896FB]" : "bg-[rgba(255,255,255,0.03)] border-[rgba(255,255,255,0.06)] text-[#64748B] hover:text-[#94A3B8]"}`}>
                   <Moon className="w-[11px] h-[11px]" /> Dark
@@ -318,7 +318,7 @@ export function CustomerJourneyWorkspace() {
               </div>
             </div>
             <div>
-              <div className="text-[10px] font-semibold uppercase tracking-[1px] text-[#94a3b880] mb-[8px]">Export Format</div>
+              <div className="text-[12.5px] font-semibold tracking-[-0.1px] text-[#B4BFD0] mb-[8px]">Export Format</div>
               <div className="flex gap-[4px]">
                 {(["pdf","png"] as const).map(f => (
                   <button key={f} onClick={() => setExportFormat(f)} className={`flex-1 py-[7px] rounded-[8px] text-[11px] font-semibold border cursor-pointer transition-all uppercase ${exportFormat===f ? "bg-[rgba(40,150,251,0.15)] border-[rgba(40,150,251,0.3)] text-[#2896FB]" : "bg-[rgba(255,255,255,0.03)] border-[rgba(255,255,255,0.06)] text-[#64748B] hover:text-[#94A3B8]"}`}>{f}</button>

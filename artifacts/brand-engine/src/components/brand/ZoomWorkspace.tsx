@@ -26,7 +26,7 @@ export function ZoomWorkspace() {
         <div className="text-[16px] font-bold text-white mb-[4px]">Zoom Background</div>
         <div className="text-[12px] text-[#64748B] mb-[20px] leading-[1.5]">Branded virtual background for Zoom, Meet & Teams. Pick a background, add your name, and export.</div>
 
-        <div className="text-[10px] font-bold uppercase tracking-[1.5px] text-[#475569] mb-[10px]">Background</div>
+        <div className="text-[12.5px] font-semibold tracking-[-0.1px] text-[#B4BFD0] mb-[10px]">Background</div>
 
         <div className="flex gap-[10px] mb-[24px]">
           {BG_OPTIONS.map((bg) => {
@@ -51,11 +51,11 @@ export function ZoomWorkspace() {
           })}
         </div>
 
-        <div className="text-[10px] font-bold uppercase tracking-[1.5px] text-[#475569] mb-[10px]">Details</div>
+        <div className="text-[12.5px] font-semibold tracking-[-0.1px] text-[#B4BFD0] mb-[10px]">Details</div>
 
         <div className="flex flex-col gap-[12px] pb-[16px]">
           <div className="flex flex-col">
-            <label className="text-[11px] font-semibold uppercase tracking-[1px] text-[#64748B] mb-[8px] block">Full Name</label>
+            <label className="text-[12.5px] font-semibold tracking-[-0.1px] text-[#B4BFD0] mb-[8px] block">Full Name</label>
             <input
               type="text"
               value={name}
@@ -66,7 +66,7 @@ export function ZoomWorkspace() {
             />
           </div>
           <div className="flex flex-col">
-            <label className="text-[11px] font-semibold uppercase tracking-[1px] text-[#64748B] mb-[8px] block">Designation / Title</label>
+            <label className="text-[12.5px] font-semibold tracking-[-0.1px] text-[#B4BFD0] mb-[8px] block">Designation / Title</label>
             <input
               type="text"
               value={designation}

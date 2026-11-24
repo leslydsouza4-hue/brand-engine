@@ -1275,7 +1275,7 @@ export function EmailTemplatesWorkspace() {
       {/* Sidebar / Controls */}
       <div className="w-full md:w-[340px] shrink-0 overflow-y-auto sidebar-scroll border-r border-[rgba(255,255,255,0.06)] p-[24px] flex flex-col gap-[20px]">
         <div>
-          <div className="text-[11px] font-semibold uppercase tracking-[1.2px] text-[#64748B] mb-[10px] flex items-center gap-[6px]">
+          <div className="text-[12.5px] font-semibold tracking-[-0.1px] text-[#B4BFD0] mb-[10px] flex items-center gap-[6px]">
             <FileDown className="w-[12px] h-[12px]" /> Import from Google Doc
           </div>
           <div className="flex flex-col gap-[8px]">
@@ -1317,7 +1317,7 @@ export function EmailTemplatesWorkspace() {
         </div>
 
         <div>
-          <div className="text-[11px] font-semibold uppercase tracking-[1.2px] text-[#64748B] mb-[10px]">Workflow</div>
+          <div className="text-[12.5px] font-semibold tracking-[-0.1px] text-[#B4BFD0] mb-[10px]">Workflow</div>
           <div className="py-[10px] px-[12px] rounded-[10px] border bg-[rgba(40,150,251,0.12)] border-[rgba(40,150,251,0.25)]">
             <div className="text-[12px] font-bold text-[#7CC8FF]">Marketing Email</div>
             <div className="text-[10px] text-[#64748B] mt-[2px]">Editing email {emails.findIndex(e => e.id === activeId) + 1} of {emails.length}</div>
@@ -1326,7 +1326,7 @@ export function EmailTemplatesWorkspace() {
 
         <div>
           <div className="flex items-center justify-between mb-[8px]">
-            <div className="text-[11px] font-semibold uppercase tracking-[1.2px] text-[#64748B]">Headline</div>
+            <div className="text-[12.5px] font-semibold tracking-[-0.1px] text-[#B4BFD0]">Headline</div>
             <div className="text-[9px] text-[#475569] normal-case tracking-normal">Click preview to edit · Enter = new line</div>
           </div>
           <textarea
@@ -1381,7 +1381,7 @@ export function EmailTemplatesWorkspace() {
                 onChange={(e) => patchActive({ showSubhead: e.target.checked })}
                 className="accent-[#2896FB]"
               />
-              <span className="text-[11px] font-semibold uppercase tracking-[1.2px] text-[#64748B]">Subheadline</span>
+              <span className="text-[12.5px] font-semibold tracking-[-0.1px] text-[#B4BFD0]">Subheadline</span>
             </label>
             <div className="text-[9px] text-[#475569] normal-case tracking-normal">Click preview to edit</div>
           </div>
@@ -1415,7 +1415,7 @@ export function EmailTemplatesWorkspace() {
 
         <div>
           <div className="flex items-center justify-between mb-[8px]">
-            <div className="text-[11px] font-semibold uppercase tracking-[1.2px] text-[#64748B]">CTA Button <span className="text-[#475569] font-normal normal-case tracking-normal">(optional)</span></div>
+            <div className="text-[12.5px] font-semibold tracking-[-0.1px] text-[#B4BFD0]">CTA Button <span className="text-[#475569] font-normal normal-case tracking-normal">(optional)</span></div>
             {activeEmail.cta && (
               <button
                 onClick={() => patchActive({ cta: "" })}
@@ -1450,7 +1450,7 @@ export function EmailTemplatesWorkspace() {
         </div>
 
         <div>
-          <div className="text-[11px] font-semibold uppercase tracking-[1.2px] text-[#64748B] mb-[8px]">Right-side Image</div>
+          <div className="text-[12.5px] font-semibold tracking-[-0.1px] text-[#B4BFD0] mb-[8px]">Right-side Image</div>
           <div className="flex gap-[4px] mb-[10px] p-[3px] bg-[rgba(255,255,255,0.04)] rounded-[10px] border border-[rgba(255,255,255,0.06)]">
             {[
               { id: "highly" as const, label: "Highly", icon: Sparkles },
@@ -1516,7 +1516,7 @@ export function EmailTemplatesWorkspace() {
 
               <div className="border-t border-[rgba(255,255,255,0.06)] pt-[12px]">
                 <div className="flex items-center justify-between mb-[6px]">
-                  <div className="text-[10px] font-bold uppercase tracking-[1px] text-[#64748B]">Bundle Size & Position</div>
+                  <div className="text-[12.5px] font-semibold tracking-[-0.1px] text-[#B4BFD0]">Bundle Size & Position</div>
                   <div className="flex items-center gap-[8px]">
                     <span className="text-[11px] font-bold text-[#7CC8FF] tabular-nums">{Math.round(activeEmail.bundleScale * 100)}%</span>
                     <button
@@ -1541,7 +1541,7 @@ export function EmailTemplatesWorkspace() {
               </div>
 
               <div className="border-t border-[rgba(255,255,255,0.06)] pt-[12px]">
-                <div className="text-[10px] font-bold uppercase tracking-[1px] text-[#64748B] mb-[8px]">Person on top (optional)</div>
+                <div className="text-[12.5px] font-semibold tracking-[-0.1px] text-[#B4BFD0] mb-[8px]">Person on top (optional)</div>
                 <input ref={fileRef} type="file" accept="image/*" onChange={handleFile} className="hidden" />
                 {activeEmail.uploadedImage ? (
                   <>
@@ -1694,7 +1694,7 @@ export function EmailTemplatesWorkspace() {
           {activeEmail.imageSource !== "none" && (
             <div className="mt-[12px]">
               <div className="flex items-center justify-between mb-[6px]">
-                <div className="text-[10px] font-semibold uppercase tracking-[1px] text-[#64748B]">Size</div>
+                <div className="text-[12.5px] font-semibold tracking-[-0.1px] text-[#B4BFD0]">Size</div>
                 <div className="flex items-center gap-[8px]">
                   <span className="text-[11px] font-bold text-[#7CC8FF] tabular-nums">{Math.round(activeEmail.imgScale * 100)}%</span>
                   <button

@@ -70,3 +70,30 @@ export function ErrorNote({ message, onRetry }: { message: string; onRetry?: () 
     </div>
   );
 }
+
+export type StepState = "todo" | "active" | "done" | "error";
+
+/** One progress bar for the whole job: Import → Detect → Captions → Export. */
+export function StepProgress({ steps }: { steps: { label: string; state: StepState; progress?: number; detail?: string }[] }) {
+  const current = steps.find(s => s.state === "active" || s.state === "error");
+  return (
+    <div className="flex flex-col gap-[8px]" data-testid="shaun-step-progress">
+      <div className="flex items-center gap-[4px]">
+        {steps.map((s, i) => (
+          <div key={s.label} className="flex-1 min-w-0 flex flex-col gap-[6px]">
+            <div className="h-[4px] rounded-full bg-[rgba(255,255,255,0.07)] overflow-hidden">
+              <div
+                className={`h-full origin-left transition-transform duration-500 ${s.state === "error" ? "bg-[#F87171]" : "bg-[var(--brand-primary,#2896FB)]"} ${s.state === "active" && s.progress == null ? "animate-pulse" : ""}`}
+                style={{ transform: `scaleX(${s.state === "done" || s.state === "error" ? 1 : s.state === "active" ? Math.max(0.15, Math.min(1, s.progress ?? 0.5)) : 0})` }}
+              />
+            </div>
+            <span className={`text-[12px] font-medium truncate ${s.state === "done" ? "text-[#CBD5E1]" : s.state === "active" ? "text-white" : s.state === "error" ? "text-[#F87171]" : "text-[#5B6880]"}`}>
+              {s.state === "done" ? "✓ " : `${i + 1}. `}{s.label}
+            </span>
+          </div>
+        ))}
+      </div>
+      {current?.detail && <div className="text-[12px] text-[#8A97AD] truncate">{current.detail}</div>}
+    </div>
+  );
+}

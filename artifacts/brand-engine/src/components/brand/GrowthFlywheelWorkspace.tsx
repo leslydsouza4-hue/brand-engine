@@ -1842,7 +1842,7 @@ function StagePane({
 
       <div>
         <div className="flex items-center justify-between mb-[6px]">
-          <label className="block text-[10px] font-bold uppercase tracking-[1.2px] text-[#94A3B8]">
+          <label className="block text-[12.5px] font-semibold tracking-[-0.1px] text-[#94A3B8]">
             Bullets
           </label>
           <span
@@ -1908,7 +1908,7 @@ function SidebarFieldLabel({
 }) {
   return (
     <div className="flex items-baseline justify-between mb-[6px]">
-      <label className="block text-[10px] font-bold uppercase tracking-[1.2px] text-[#94A3B8]">
+      <label className="block text-[12.5px] font-semibold tracking-[-0.1px] text-[#94A3B8]">
         {children}
       </label>
       {hint && (

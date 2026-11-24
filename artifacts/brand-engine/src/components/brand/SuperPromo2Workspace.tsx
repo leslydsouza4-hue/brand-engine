@@ -1,5 +1,6 @@
 import { useState, useRef, useCallback, useEffect } from "react";
 import { useSessionState } from "./sessions/useSessionState";
+import { useDragSurface } from "./useDragOffset";
 import {
   UploadCloud, X, Loader2, Download, Check, Sparkles, ZoomIn, ArrowUpDown, RefreshCw, PackageOpen, Eraser
 } from "lucide-react";
@@ -243,7 +244,7 @@ function HorizontalTemplate({
       }}>
         {guestImage ? (
           <>
-            <img src={guestImage} alt="" crossOrigin="anonymous" style={{
+            <img data-drag-photo src={guestImage} alt="" crossOrigin="anonymous" style={{
               maxWidth: "100%", maxHeight: "100%", objectFit: "contain", objectPosition: "bottom center",
               transform: `scale(${guestSettings.scale}) translate(${guestSettings.offsetX}%, ${guestSettings.offsetY}%)`,
               filter: blueTint ? "sepia(0.28) hue-rotate(175deg) saturate(1.35) brightness(0.97)" : undefined,
@@ -414,7 +415,7 @@ function VerticalTemplate({
       }}>
         {guestImage ? (
           <>
-            <img src={guestImage} alt="" crossOrigin="anonymous" style={{
+            <img data-drag-photo src={guestImage} alt="" crossOrigin="anonymous" style={{
               maxWidth: "100%", maxHeight: "100%", objectFit: "contain", objectPosition: "bottom center",
               transform: `scale(${guestSettings.scale}) translate(${guestSettings.offsetX}%, ${guestSettings.offsetY}%)`,
               filter: blueTint ? "sepia(0.28) hue-rotate(175deg) saturate(1.35) brightness(0.97)" : undefined,
@@ -585,7 +586,7 @@ function PortraitTemplate({
       }}>
         {guestImage ? (
           <>
-            <img src={guestImage} alt="" crossOrigin="anonymous" style={{
+            <img data-drag-photo src={guestImage} alt="" crossOrigin="anonymous" style={{
               maxWidth: "100%", maxHeight: "100%", objectFit: "contain", objectPosition: "bottom center",
               transform: `scale(${guestSettings.scale}) translate(${guestSettings.offsetX}%, ${guestSettings.offsetY}%)`,
               filter: blueTint ? "sepia(0.28) hue-rotate(175deg) saturate(1.35) brightness(0.97)" : undefined,
@@ -756,7 +757,7 @@ function QuickLinksTemplate({
       }}>
         {guestImage ? (
           <>
-            <img src={guestImage} alt="" crossOrigin="anonymous" style={{
+            <img data-drag-photo src={guestImage} alt="" crossOrigin="anonymous" style={{
               maxWidth: "100%", maxHeight: "100%", objectFit: "contain", objectPosition: "bottom center",
               transform: `scale(${guestSettings.scale}) translate(${guestSettings.offsetX}%, ${guestSettings.offsetY}%)`,
               filter: blueTint ? "sepia(0.28) hue-rotate(175deg) saturate(1.35) brightness(0.97)" : undefined,
@@ -823,6 +824,7 @@ export function SuperPromo2Workspace() {
   const [guestTitle, setGuestTitle] = useSessionState("superpromo2.guestTitle", "");
   const [guestImage, setGuestImage] = useSessionState<string | null>("superpromo2.guestImage", null);
   const [guestSettings, setGuestSettings] = useSessionState<ImageSettings>("superpromo2.guestSettings", { scale: 1, offsetX: 0, offsetY: 0 });
+  const photoDrag = useDragSurface({ x: guestSettings.offsetX, y: guestSettings.offsetY, onChange: (x, y) => setGuestSettings((s) => ({ ...s, offsetX: x, offsetY: y })), rangeX: [-30, 30], rangeY: [-30, 30] });
   const [blueTint, setBlueTint] = useSessionState("superpromo2.blueTint", false);
   const [headlineScale, setHeadlineScale] = useSessionState("superpromo2.headlineScale", 1);
   // Per-template headline scale overrides (keyed by template id) for the gallery;
@@ -1001,7 +1003,7 @@ export function SuperPromo2Workspace() {
   }, [guestName, triggerDownload, stripOuterRadius, restoreOuterRadius]);
 
   const inputCls = "w-full py-[10px] px-[14px] bg-[rgba(0,0,0,0.15)] border border-[rgba(255,255,255,0.06)] rounded-[12px] font-['Poppins'] text-[13px] text-[#E2E8F0] outline-none focus:border-[rgba(0,178,169,0.3)] focus:bg-[rgba(0,0,0,0.25)] placeholder:text-[#475569] transition-all";
-  const labelCls = "text-[11px] font-semibold uppercase tracking-[1px] text-[#64748B] mb-[6px]";
+  const labelCls = "text-[12.5px] font-semibold tracking-[-0.1px] text-[#B4BFD0] mb-[6px]";
 
   const renderImageUpload = (
     label: string,
@@ -1063,17 +1065,11 @@ export function SuperPromo2Workspace() {
               <input type="range" min="0.5" max="2" step="0.02" value={settings.scale} onChange={(e) => setSettings((s) => ({ ...s, scale: parseFloat(e.target.value) }))} className="flex-1 h-[3px] appearance-none bg-[rgba(255,255,255,0.08)] rounded-full cursor-pointer accent-[#00B2A9] [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-[10px] [&::-webkit-slider-thumb]:h-[10px] [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-[#00B2A9]" />
               <span className="text-[8px] text-[#94A3B8] w-[24px] text-right tabular-nums">{Math.round(settings.scale * 100)}%</span>
             </div>
-            <div className="flex items-center gap-[6px]">
-              <ArrowUpDown className="w-[10px] h-[10px] text-[#64748B] shrink-0 rotate-90" />
-              <span className="text-[8px] text-[#64748B] w-[20px] shrink-0">X</span>
-              <input type="range" min="-30" max="30" step="1" value={settings.offsetX} onChange={(e) => setSettings((s) => ({ ...s, offsetX: parseFloat(e.target.value) }))} className="flex-1 h-[3px] appearance-none bg-[rgba(255,255,255,0.08)] rounded-full cursor-pointer accent-[#00B2A9] [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-[10px] [&::-webkit-slider-thumb]:h-[10px] [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-[#00B2A9]" />
-              <span className="text-[8px] text-[#94A3B8] w-[24px] text-right tabular-nums">{settings.offsetX > 0 ? "+" : ""}{settings.offsetX}</span>
-            </div>
-            <div className="flex items-center gap-[6px]">
-              <ArrowUpDown className="w-[10px] h-[10px] text-[#64748B] shrink-0" />
-              <span className="text-[8px] text-[#64748B] w-[20px] shrink-0">Y</span>
-              <input type="range" min="-30" max="30" step="1" value={settings.offsetY} onChange={(e) => setSettings((s) => ({ ...s, offsetY: parseFloat(e.target.value) }))} className="flex-1 h-[3px] appearance-none bg-[rgba(255,255,255,0.08)] rounded-full cursor-pointer accent-[#00B2A9] [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-[10px] [&::-webkit-slider-thumb]:h-[10px] [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-[#00B2A9]" />
-              <span className="text-[8px] text-[#94A3B8] w-[24px] text-right tabular-nums">{settings.offsetY > 0 ? "+" : ""}{settings.offsetY}</span>
+            <div className="flex items-center justify-between gap-[8px] text-[12px] text-[#8A97AD]">
+              <span>Drag the photo on the preview to move it.</span>
+              {(guestSettings.offsetX !== 0 || guestSettings.offsetY !== 0) && (
+                <button type="button" onClick={() => setGuestSettings((s) => ({ ...s, offsetX: 0, offsetY: 0 }))} className="text-[12px] font-medium text-[#2896FB] bg-transparent border-none p-0 cursor-pointer">Reset position</button>
+              )}
             </div>
             <button onClick={() => setSettings({ scale: 1, offsetX: 0, offsetY: 0 })} className="text-[8px] text-[#64748B] hover:text-[#94A3B8] cursor-pointer bg-transparent border-none p-0 self-end transition-all">Reset</button>
           </div>
@@ -1086,10 +1082,6 @@ export function SuperPromo2Workspace() {
   return (
     <div className="flex flex-col md:flex-row flex-1 overflow-hidden p-0 gap-0">
       <div className="w-full md:w-[340px] md:min-w-[340px] overflow-y-auto pt-[20px] px-[16px] md:px-[24px] pb-[28px] border-b md:border-b-0 md:border-r border-[rgba(255,255,255,0.06)] flex flex-col max-h-[50vh] md:max-h-none">
-        <div className="mb-[16px]">
-          <h2 className="text-[16px] font-bold text-white mb-[4px]">Super Promo</h2>
-          <p className="text-[11px] text-[#64748B]">Guest-only campaign templates. Fill in details, preview live, then generate all.</p>
-        </div>
 
         <div className="flex flex-col gap-[12px]">
           <div className="flex flex-col">
@@ -1230,7 +1222,7 @@ export function SuperPromo2Workspace() {
       <div className="flex-1 flex flex-col overflow-hidden">
         {!showGallery ? (
           <LivePreview>
-            <div className={`w-full ${currentConfig.size === "horizontal" ? "max-w-[560px]" : currentConfig.size === "vertical" ? "max-w-[320px]" : currentConfig.size === "portrait" ? "max-w-[380px]" : "max-w-[440px]"}`} ref={previewRef}>
+            <div {...photoDrag} className={`w-full ${currentConfig.size === "horizontal" ? "max-w-[560px]" : currentConfig.size === "vertical" ? "max-w-[320px]" : currentConfig.size === "portrait" ? "max-w-[380px]" : "max-w-[440px]"}`} ref={previewRef}>
               <TemplatePreview config={currentConfig} headline={headline} dateText={dateText} ctaText={ctaText} hostName={hostName} hostTitle={hostTitle} hostImage={hostImage} guestName={guestName} guestTitle={guestTitle} guestImage={guestImage} hostSettings={hostSettings} guestSettings={guestSettings} blueTint={blueTint} headlineScale={headlineScale} />
             </div>
           </LivePreview>

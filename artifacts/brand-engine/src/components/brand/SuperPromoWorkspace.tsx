@@ -1100,7 +1100,7 @@ export function SuperPromoWorkspace() {
   }, [hostName, triggerDownload, stripOuterRadius, restoreOuterRadius]);
 
   const inputCls = "w-full py-[10px] px-[14px] bg-[rgba(0,0,0,0.15)] border border-[rgba(255,255,255,0.06)] rounded-[12px] font-['Poppins'] text-[13px] text-[#E2E8F0] outline-none focus:border-[rgba(0,178,169,0.3)] focus:bg-[rgba(0,0,0,0.25)] placeholder:text-[#475569] transition-all";
-  const labelCls = "text-[11px] font-semibold uppercase tracking-[1px] text-[#64748B] mb-[6px]";
+  const labelCls = "text-[12.5px] font-semibold tracking-[-0.1px] text-[#B4BFD0] mb-[6px]";
 
   const renderImageUpload = (
     label: string,
@@ -1177,10 +1177,6 @@ export function SuperPromoWorkspace() {
   return (
     <div className="flex flex-col md:flex-row flex-1 overflow-hidden p-0 gap-0">
       <div className="w-full md:w-[340px] md:min-w-[340px] overflow-y-auto pt-[20px] px-[16px] md:px-[24px] pb-[28px] border-b md:border-b-0 md:border-r border-[rgba(255,255,255,0.06)] flex flex-col max-h-[50vh] md:max-h-none">
-        <div className="mb-[16px]">
-          <h2 className="text-[16px] font-bold text-white mb-[4px]">Super Promo</h2>
-          <p className="text-[11px] text-[#64748B]">Host + Guest campaign templates. Fill in details, preview live, then generate all.</p>
-        </div>
 
         <div className="flex flex-col gap-[12px]">
           <div className="flex flex-col">

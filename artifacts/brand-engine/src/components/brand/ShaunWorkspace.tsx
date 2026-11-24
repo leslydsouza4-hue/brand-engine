@@ -1,5 +1,6 @@
 import { useState, useMemo, useRef, useCallback, useEffect, useLayoutEffect } from "react";
 import { Check, Image as ImageIcon, UploadCloud, X, Monitor, Move, RotateCcw, Link2, Loader2, Sparkles, Crop } from "lucide-react";
+import { useDragOffset } from "./useDragOffset";
 import { CropModal } from "./CropModal";
 import { LivePreview } from "./LivePreview";
 import { DownloadButton } from "./DownloadButton";
@@ -44,6 +45,7 @@ export function ShaunWorkspace() {
   const [screenshotRadius, setScreenshotRadius] = useState(16);
   const [screenshotOffsetX, setScreenshotOffsetX] = useState(0);
   const [screenshotOffsetY, setScreenshotOffsetY] = useState(0);
+  const dragShot = useDragOffset({ x: screenshotOffsetX, y: screenshotOffsetY, onChange: (x, y) => { setScreenshotOffsetX(x); setScreenshotOffsetY(y); }, rangeX: [-40, 40], rangeY: [-30, 30] });
   const [screenshotStyle, setScreenshotStyle] = useState<"glow" | "float" | "neon" | "minimal">("glow");
 
   const [descriptUrl, setDescriptUrl] = useState("");
@@ -243,7 +245,7 @@ export function ShaunWorkspace() {
       <div className="w-full md:w-[380px] md:min-w-[380px] overflow-y-auto pt-[20px] px-[16px] md:px-[28px] pb-[28px] border-b md:border-b-0 md:border-r border-[rgba(255,255,255,0.06)] flex flex-col max-h-[50vh] md:max-h-none">
         <div className="pt-[20px]">{modeSwitch}</div>
         <div className="pt-[20px] pb-[16px]">
-          <div className="text-[11px] font-semibold uppercase tracking-[1.2px] text-[#64748B] mb-[12px]">Select Shaun</div>
+          <div className="text-[12.5px] font-semibold tracking-[-0.1px] text-[#B4BFD0] mb-[12px]">Select Shaun</div>
           
           <div className="flex gap-[12px] overflow-x-auto pb-[6px] snap-x scroll-p-[12px] hide-scrollbar">
             {SHAUN_IMAGES.map((img, i) => {
@@ -276,7 +278,7 @@ export function ShaunWorkspace() {
           {activeImage && (
             <div className="mt-[12px] animate-in fade-in duration-300">
               <div className="flex items-center justify-between mb-[8px]">
-                <span className="text-[11px] font-semibold uppercase tracking-[1px] text-[#64748B] flex items-center gap-[5px]">
+                <span className="text-[12.5px] font-semibold tracking-[-0.1px] text-[#B4BFD0] flex items-center gap-[5px]">
                   <Move className="w-[11px] h-[11px]" />
                   Position & Size
                 </span>
@@ -325,7 +327,7 @@ export function ShaunWorkspace() {
         </div>
         
         <div className="border-t border-[rgba(255,255,255,0.04)] pt-[16px] pb-[12px]">
-          <div className="text-[11px] font-semibold uppercase tracking-[1.2px] text-[#64748B] mb-[10px] flex items-center gap-[6px]">
+          <div className="text-[12.5px] font-semibold tracking-[-0.1px] text-[#B4BFD0] mb-[10px] flex items-center gap-[6px]">
             <Sparkles className="w-[12px] h-[12px] text-[#2896FB]" />
             Descript Auto-Fill
           </div>
@@ -379,7 +381,7 @@ export function ShaunWorkspace() {
 
         <div className="flex flex-col gap-[12px] py-[8px] pb-[20px]">
           <div className="flex flex-col">
-            <label className="text-[11px] font-semibold uppercase tracking-[1px] text-[#64748B] mb-[8px] flex items-center justify-between">
+            <label className="text-[12.5px] font-semibold tracking-[-0.1px] text-[#B4BFD0] mb-[8px] flex items-center justify-between">
               Headline
               <span className="text-[10px] font-medium text-[#475569] normal-case tracking-normal">{wordCount} words</span>
             </label>
@@ -392,7 +394,7 @@ export function ShaunWorkspace() {
               className="w-full py-[14px] px-[18px] bg-[rgba(0,0,0,0.15)] border border-[rgba(255,255,255,0.06)] rounded-[12px] font-['Poppins'] text-[18px] font-bold text-[#E2E8F0] outline-none focus:border-[rgba(0,178,169,0.3)] focus:bg-[rgba(0,0,0,0.25)] placeholder:text-[#475569]"
             />
             <div className="flex items-center gap-[6px] mt-[8px]">
-              <span className="text-[10px] font-semibold uppercase tracking-[1px] text-[#475569]">Lines:</span>
+              <span className="text-[12.5px] font-semibold tracking-[-0.1px] text-[#B4BFD0]">Lines:</span>
               <div className="flex gap-[3px] p-[2px] bg-[rgba(255,255,255,0.04)] rounded-[8px] border border-[rgba(255,255,255,0.06)] flex-1">
                 {(["auto", 1, 2, 3] as const).map(opt => (
                   <button
@@ -411,7 +413,7 @@ export function ShaunWorkspace() {
             </div>
           </div>
           <div className="flex flex-col">
-            <label className="text-[11px] font-semibold uppercase tracking-[1px] text-[#64748B] mb-[8px] flex items-center justify-between">
+            <label className="text-[12.5px] font-semibold tracking-[-0.1px] text-[#B4BFD0] mb-[8px] flex items-center justify-between">
               Subtext
             </label>
             <input 
@@ -424,7 +426,7 @@ export function ShaunWorkspace() {
             />
           </div>
           <div className="flex flex-col">
-            <label className="text-[11px] font-semibold uppercase tracking-[1px] text-[#64748B] mb-[8px] flex items-center justify-between">
+            <label className="text-[12.5px] font-semibold tracking-[-0.1px] text-[#B4BFD0] mb-[8px] flex items-center justify-between">
               Strip Banner
             </label>
             <input 
@@ -439,7 +441,7 @@ export function ShaunWorkspace() {
         </div>
 
         <div className="border-t border-[rgba(255,255,255,0.04)] pt-[16px]">
-          <div className="text-[11px] font-semibold uppercase tracking-[1.2px] text-[#64748B] mb-[12px]">Screenshot / Image</div>
+          <div className="text-[12.5px] font-semibold tracking-[-0.1px] text-[#B4BFD0] mb-[12px]">Screenshot / Image</div>
           
           <input 
             type="file" 
@@ -542,30 +544,12 @@ export function ShaunWorkspace() {
                     className="w-full h-[4px] rounded-[4px] bg-[rgba(255,255,255,0.06)] outline-none appearance-none"
                   />
                 </div>
-                <div className="flex-1">
-                  <div className="flex justify-between text-[11px] font-medium text-[#64748B] mb-[6px]">
-                    Offset X <span className="font-semibold text-[#94A3B8]">{screenshotOffsetX}</span>
-                  </div>
-                  <input 
-                    type="range" min="-40" max="40" value={screenshotOffsetX}
-                    onChange={e => setScreenshotOffsetX(Number(e.target.value))}
-                    className="w-full h-[4px] rounded-[4px] bg-[rgba(255,255,255,0.06)] outline-none appearance-none"
-                  />
-                </div>
               </div>
-
-              <div className="flex gap-[14px]">
-                <div className="flex-1">
-                  <div className="flex justify-between text-[11px] font-medium text-[#64748B] mb-[6px]">
-                    Offset Y <span className="font-semibold text-[#94A3B8]">{screenshotOffsetY}</span>
-                  </div>
-                  <input 
-                    type="range" min="-30" max="30" value={screenshotOffsetY}
-                    onChange={e => setScreenshotOffsetY(Number(e.target.value))}
-                    className="w-full h-[4px] rounded-[4px] bg-[rgba(255,255,255,0.06)] outline-none appearance-none"
-                  />
-                </div>
-                <div className="flex-1"></div>
+              <div className="flex items-center justify-between gap-[10px] text-[12.5px] text-[#8A97AD]">
+                <span>Drag the screenshot on the preview to move it.</span>
+                {(screenshotOffsetX !== 0 || screenshotOffsetY !== 0) && (
+                  <button type="button" onClick={() => { setScreenshotOffsetX(0); setScreenshotOffsetY(0); }} className="text-[12.5px] font-medium text-[#2896FB] bg-transparent border-none p-0 cursor-pointer">Reset position</button>
+                )}
               </div>
             </div>
           )}
@@ -636,7 +620,8 @@ export function ShaunWorkspace() {
                 const s = styleMap[screenshotStyle];
                 return (
                   <div 
-                    className="absolute z-[1] transition-all duration-300"
+                    className="absolute z-[1] transition-[opacity,transform] duration-300"
+                    {...dragShot}
                     style={{
                       top: `${50 + screenshotOffsetY}%`,
                       left: `${50 + screenshotOffsetX}%`,

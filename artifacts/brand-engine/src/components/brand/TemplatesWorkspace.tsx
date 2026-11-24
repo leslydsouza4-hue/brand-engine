@@ -2353,7 +2353,7 @@ export function TemplatesWorkspace({ seedPrompt, onConsumeSeed }: { seedPrompt?:
             <div className="text-[14px] font-bold text-white mb-[1px]">Generate with Claude</div>
             <div className="text-[11.5px] text-[#475569] mb-[14px]">Trained on HighLevel brand. Describe what you want.</div>
 
-            <div className="text-[10px] font-bold uppercase tracking-[1.5px] text-[#475569] mb-[6px]">Model</div>
+            <div className="text-[12.5px] font-semibold tracking-[-0.1px] text-[#B4BFD0] mb-[6px]">Model</div>
             <div className="flex gap-[4px] p-[3px] mb-[12px] bg-[rgba(255,255,255,0.025)] rounded-[10px] border border-[rgba(255,255,255,0.05)]">
               {([
                 { id: "claude-sonnet-4-6", label: "Sonnet 4.6", hint: "Fast" },
@@ -2373,7 +2373,7 @@ export function TemplatesWorkspace({ seedPrompt, onConsumeSeed }: { seedPrompt?:
               ))}
             </div>
 
-            <div className="text-[10px] font-bold uppercase tracking-[1.5px] text-[#475569] mb-[6px]">Format</div>
+            <div className="text-[12.5px] font-semibold tracking-[-0.1px] text-[#B4BFD0] mb-[6px]">Format</div>
             <div className="grid grid-cols-4 gap-[6px] mb-[14px]">
               {AI_FORMATS.map(fmt => {
                 const Icon = fmt.icon;
@@ -2407,7 +2407,7 @@ export function TemplatesWorkspace({ seedPrompt, onConsumeSeed }: { seedPrompt?:
               })}
             </div>
 
-            <div className="text-[10px] font-bold uppercase tracking-[1.5px] text-[#475569] mb-[6px]">Creative Intensity</div>
+            <div className="text-[12.5px] font-semibold tracking-[-0.1px] text-[#B4BFD0] mb-[6px]">Creative Intensity</div>
             <div className="flex gap-[4px] p-[3px] mb-[14px] bg-[rgba(255,255,255,0.025)] rounded-[10px] border border-[rgba(255,255,255,0.05)]">
               {([
                 { id: "safe", label: "Safe", hint: "Predictable, balanced layouts" },
@@ -2434,7 +2434,7 @@ export function TemplatesWorkspace({ seedPrompt, onConsumeSeed }: { seedPrompt?:
             </div>
 
             {/* PROMPT FIRST — this is the main thing the user does, no scrolling required */}
-            <div className="mb-[8px] text-[10px] font-bold uppercase tracking-[1.5px] text-[#475569]">
+            <div className="mb-[8px] text-[12.5px] font-semibold tracking-[-0.1px] text-[#B4BFD0]">
               {aiSlideCount > 1 ? "Overall Theme" : "Prompt"}
             </div>
             <textarea
@@ -2528,7 +2528,7 @@ export function TemplatesWorkspace({ seedPrompt, onConsumeSeed }: { seedPrompt?:
                     <div className="w-[22px] h-[22px] flex items-center justify-center rounded-[6px] bg-[rgba(23,217,75,0.12)] border border-[rgba(23,217,75,0.3)]">
                       <LayoutGrid className="w-[12px] h-[12px] text-[#17D94B]" />
                     </div>
-                    <span className="text-[11px] font-bold uppercase tracking-[1.5px] text-[#17D94B]">Per-Slide Prompts</span>
+                    <span className="text-[12.5px] font-semibold tracking-[-0.1px] text-[#17D94B]">Per-Slide Prompts</span>
                   </div>
                   <span className="text-[9.5px] text-[#64748B]">Blank = Claude decides</span>
                 </div>
@@ -2557,7 +2557,7 @@ export function TemplatesWorkspace({ seedPrompt, onConsumeSeed }: { seedPrompt?:
               <div className="flex-1 h-px bg-[rgba(255,255,255,0.06)]" />
             </div>
 
-            <div className="text-[10px] font-bold uppercase tracking-[1.5px] text-[#475569] mb-[6px]">Size</div>
+            <div className="text-[12.5px] font-semibold tracking-[-0.1px] text-[#B4BFD0] mb-[6px]">Size</div>
             <select
               value={aiAspect}
               onChange={(e) => setAiAspect(e.target.value)}
@@ -2608,7 +2608,7 @@ export function TemplatesWorkspace({ seedPrompt, onConsumeSeed }: { seedPrompt?:
 
             <div className="grid grid-cols-2 gap-[10px] mb-[14px]">
               <div>
-                <div className="text-[10px] font-bold uppercase tracking-[1.5px] text-[#475569] mb-[6px]">Scene</div>
+                <div className="text-[12.5px] font-semibold tracking-[-0.1px] text-[#B4BFD0] mb-[6px]">Scene</div>
                 <select
                   value={aiSceneId}
                   onChange={(e) => setAiSceneId(e.target.value)}
@@ -2620,7 +2620,7 @@ export function TemplatesWorkspace({ seedPrompt, onConsumeSeed }: { seedPrompt?:
                 </select>
               </div>
               <div>
-                <div className="text-[10px] font-bold uppercase tracking-[1.5px] text-[#475569] mb-[6px]">Slides</div>
+                <div className="text-[12.5px] font-semibold tracking-[-0.1px] text-[#B4BFD0] mb-[6px]">Slides</div>
                 <div className="flex items-center gap-[6px] py-[5px] pl-[6px] pr-[6px] bg-[rgba(255,255,255,0.025)] border border-[rgba(255,255,255,0.06)] rounded-[10px]">
                   <button
                     onClick={() => setAiSlideCount(c => Math.max(1, c - 1))}
@@ -2640,7 +2640,7 @@ export function TemplatesWorkspace({ seedPrompt, onConsumeSeed }: { seedPrompt?:
               </div>
             </div>
 
-            <div className="text-[10px] font-bold uppercase tracking-[1.5px] text-[#475569] mb-[6px]">Brand Assets</div>
+            <div className="text-[12.5px] font-semibold tracking-[-0.1px] text-[#B4BFD0] mb-[6px]">Brand Assets</div>
             <div className="flex flex-col gap-[6px] mb-[14px]">
               <label className="flex items-center gap-[10px] py-[8px] px-[12px] bg-[rgba(255,255,255,0.025)] border border-[rgba(255,255,255,0.06)] rounded-[10px] cursor-pointer hover:bg-[rgba(255,255,255,0.04)]">
                 <input
@@ -2656,7 +2656,7 @@ export function TemplatesWorkspace({ seedPrompt, onConsumeSeed }: { seedPrompt?:
 
             {aiIncludeLogo && (
               <>
-                <div className="text-[10px] font-bold uppercase tracking-[1.5px] text-[#475569] mb-[6px]">Logo Variant</div>
+                <div className="text-[12.5px] font-semibold tracking-[-0.1px] text-[#B4BFD0] mb-[6px]">Logo Variant</div>
                 <div className="relative flex p-[3px] mb-[14px] bg-[rgba(0,0,0,0.25)] border border-[rgba(255,255,255,0.05)] rounded-[10px]">
                   {(() => {
                     const activeIndex = Math.max(0, LOGO_VARIANTS.findIndex(l => l.id === aiLogoId));
@@ -2700,7 +2700,7 @@ export function TemplatesWorkspace({ seedPrompt, onConsumeSeed }: { seedPrompt?:
             )}
 
             {/* Custom Item upload (humans are auto-generated server-side from the prompt) */}
-            <div className="text-[10px] font-bold uppercase tracking-[1.5px] text-[#475569] mb-[6px]">Photo Assets</div>
+            <div className="text-[12.5px] font-semibold tracking-[-0.1px] text-[#B4BFD0] mb-[6px]">Photo Assets</div>
             <div className="text-[9.5px] text-[#17D94B] mb-[8px]">Mention a person in your prompt → a photo-real human is auto-generated with Nano Banana Pro.</div>
             <div className="flex flex-col gap-[8px] mb-[14px]">
               {/* Custom item row */}
@@ -2769,7 +2769,7 @@ export function TemplatesWorkspace({ seedPrompt, onConsumeSeed }: { seedPrompt?:
                 {aiSizePackResults.length > 1 && (
                   <div className="py-[10px] px-[10px] rounded-[10px] bg-[rgba(23,217,75,0.06)] border border-[rgba(23,217,75,0.22)]">
                     <div className="flex items-center justify-between mb-[8px]">
-                      <div className="flex items-center gap-[6px] text-[10px] font-bold uppercase tracking-[1.5px] text-[#17D94B]">
+                      <div className="flex items-center gap-[6px] text-[12.5px] font-semibold tracking-[-0.1px] text-[#17D94B]">
                         <Sparkles className="w-[11px] h-[11px]" />
                         Size Pack
                       </div>
@@ -2957,7 +2957,7 @@ export function TemplatesWorkspace({ seedPrompt, onConsumeSeed }: { seedPrompt?:
           </select>
         </div>
 
-        <div className="text-[10px] font-bold uppercase tracking-[1.5px] text-[#475569] mb-[10px]">Choose a style</div>
+        <div className="text-[12.5px] font-semibold tracking-[-0.1px] text-[#B4BFD0] mb-[10px]">Choose a style</div>
 
         <div className="grid grid-cols-2 gap-[10px] pb-[4px]">
           <AnimatePresence mode="popLayout">
@@ -3004,7 +3004,7 @@ export function TemplatesWorkspace({ seedPrompt, onConsumeSeed }: { seedPrompt?:
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-[6px]">
                 <Bot className="w-[12px] h-[12px] text-[#00B2A9]" />
-                <span className="text-[10px] font-bold uppercase tracking-[1.5px] text-[#475569]">Highly Mascot</span>
+                <span className="text-[12.5px] font-semibold tracking-[-0.1px] text-[#B4BFD0]">Highly Mascot</span>
               </div>
               {selectedHighly && (
                 <motion.button
@@ -3078,7 +3078,7 @@ export function TemplatesWorkspace({ seedPrompt, onConsumeSeed }: { seedPrompt?:
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-[6px]">
                 <ImageIcon className="w-[12px] h-[12px] text-[#2896FB]" />
-                <span className="text-[10px] font-bold uppercase tracking-[1.5px] text-[#475569]">Your Photo</span>
+                <span className="text-[12.5px] font-semibold tracking-[-0.1px] text-[#B4BFD0]">Your Photo</span>
               </div>
               {uploadedPhoto && (
                 <motion.button

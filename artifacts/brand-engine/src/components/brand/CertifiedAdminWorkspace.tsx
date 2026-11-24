@@ -463,7 +463,7 @@ export function CertifiedAdminWorkspace() {
 
   const inputCls =
     "w-full bg-black/25 border border-white/[0.08] rounded-[12px] px-[14px] py-[11px] text-[13.5px] text-white placeholder:text-[#64748B] outline-none focus:border-[#2896FB]/60 transition-colors";
-  const labelCls = "block text-[11px] font-semibold uppercase tracking-[1px] text-[#94A3B8] mb-[7px]";
+  const labelCls = "block text-[12.5px] font-semibold tracking-[-0.1px] text-[#94A3B8] mb-[7px]";
 
   return (
     <div className="flex flex-col md:flex-row flex-1 overflow-hidden">
@@ -505,7 +505,7 @@ export function CertifiedAdminWorkspace() {
 
         {/* Bulk import from Google Drive */}
         <div className="flex flex-col gap-[10px] rounded-[14px] border border-white/[0.08] bg-white/[0.03] p-[14px]">
-          <div className="text-[11px] font-semibold uppercase tracking-[1px] text-[#64748B]">
+          <div className="text-[12.5px] font-semibold tracking-[-0.1px] text-[#B4BFD0]">
             Bulk from Google Drive
           </div>
           <p className="m-0 text-[11.5px] text-[#94A3B8] leading-[1.4]">
@@ -536,7 +536,7 @@ export function CertifiedAdminWorkspace() {
         {/* Active card editor */}
         {active && (
           <div className="flex flex-col gap-[18px]">
-            <div className="text-[11px] font-semibold uppercase tracking-[1px] text-[#64748B]">
+            <div className="text-[12.5px] font-semibold tracking-[-0.1px] text-[#B4BFD0]">
               Editing card {cards.findIndex((c) => c.id === active.id) + 1} of {cards.length}
             </div>
 
@@ -589,7 +589,7 @@ export function CertifiedAdminWorkspace() {
                   </button>
                   <div className="mt-[14px]">
                     <div className="flex items-center justify-between mb-[6px]">
-                      <span className="text-[11px] font-semibold uppercase tracking-[1px] text-[#94A3B8]">Photo size</span>
+                      <span className="text-[12.5px] font-semibold tracking-[-0.1px] text-[#94A3B8]">Photo size</span>
                       <span className="text-[11px] text-[#94A3B8]">{Math.round(active.photoScale * 100)}%</span>
                     </div>
                     <input
@@ -633,7 +633,7 @@ export function CertifiedAdminWorkspace() {
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-[10px]">
                     <span className="text-[12px] font-semibold text-[#94A3B8]">#{i + 1}</span>
-                    {isActive && <span className="text-[10px] font-bold uppercase tracking-[0.5px] px-[8px] py-[3px] rounded-full bg-[#2896FB]/20 text-[#7CC8FF]">Editing</span>}
+                    {isActive && <span className="text-[12.5px] font-semibold tracking-[-0.1px] px-[8px] py-[3px] rounded-full bg-[#2896FB]/20 text-[#7CC8FF]">Editing</span>}
                   </div>
                   <div className="flex items-center gap-[6px]">
                     <button onClick={() => duplicateCard(card.id)} title="Duplicate" className="w-[30px] h-[30px] flex items-center justify-center rounded-[9px] text-[#94A3B8] hover:text-white hover:bg-white/10 transition-colors cursor-pointer"><Copy size={15} /></button>

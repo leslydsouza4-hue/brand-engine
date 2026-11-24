@@ -251,7 +251,7 @@ export function LandingPageWorkspace() {
         <div className="text-[11.5px] text-[#475569] mb-[14px]">Cook up full HTML landing pages — hero, features, pricing, the works.</div>
 
         {/* Width preset */}
-        <div className="text-[10px] font-bold uppercase tracking-[1.5px] text-[#475569] mb-[6px]">Device Width</div>
+        <div className="text-[12.5px] font-semibold tracking-[-0.1px] text-[#B4BFD0] mb-[6px]">Device Width</div>
         <div className="grid grid-cols-3 gap-[6px] mb-[14px]">
           {WIDTH_PRESETS.map(p => {
             const Icon = p.icon;
@@ -275,7 +275,7 @@ export function LandingPageWorkspace() {
         </div>
 
         {/* Length preset */}
-        <div className="text-[10px] font-bold uppercase tracking-[1.5px] text-[#475569] mb-[6px]">Page Length</div>
+        <div className="text-[12.5px] font-semibold tracking-[-0.1px] text-[#B4BFD0] mb-[6px]">Page Length</div>
         <div className="grid grid-cols-2 gap-[6px] mb-[14px]">
           {LENGTH_PRESETS.map(p => {
             const active = height === p.h;
@@ -298,7 +298,7 @@ export function LandingPageWorkspace() {
         </div>
 
         {/* Model + Creative Intensity */}
-        <div className="text-[10px] font-bold uppercase tracking-[1.5px] text-[#475569] mb-[6px]">Model</div>
+        <div className="text-[12.5px] font-semibold tracking-[-0.1px] text-[#B4BFD0] mb-[6px]">Model</div>
         <div className="flex gap-[4px] p-[3px] mb-[12px] bg-[rgba(255,255,255,0.025)] rounded-[10px] border border-[rgba(255,255,255,0.05)]">
           {([
             { id: "claude-sonnet-4-6", label: "Sonnet 4.6" },
@@ -317,7 +317,7 @@ export function LandingPageWorkspace() {
           ))}
         </div>
 
-        <div className="text-[10px] font-bold uppercase tracking-[1.5px] text-[#475569] mb-[6px]">Creative Intensity</div>
+        <div className="text-[12.5px] font-semibold tracking-[-0.1px] text-[#B4BFD0] mb-[6px]">Creative Intensity</div>
         <div className="flex gap-[4px] p-[3px] mb-[14px] bg-[rgba(255,255,255,0.025)] rounded-[10px] border border-[rgba(255,255,255,0.05)]">
           {([
             { id: "safe", label: "Safe" },
@@ -343,7 +343,7 @@ export function LandingPageWorkspace() {
         </div>
 
         {/* Vibe */}
-        <div className="text-[10px] font-bold uppercase tracking-[1.5px] text-[#475569] mb-[6px]">Vibe</div>
+        <div className="text-[12.5px] font-semibold tracking-[-0.1px] text-[#B4BFD0] mb-[6px]">Vibe</div>
         <div className="grid grid-cols-2 gap-[6px] mb-[14px]">
           {VIBES.map(v => {
             const active = vibe === v.id;
@@ -370,7 +370,7 @@ export function LandingPageWorkspace() {
 
         {/* Sections */}
         <div className="flex items-baseline justify-between mb-[6px]">
-          <div className="text-[10px] font-bold uppercase tracking-[1.5px] text-[#475569]">Sections</div>
+          <div className="text-[12.5px] font-semibold tracking-[-0.1px] text-[#B4BFD0]">Sections</div>
           <div className="text-[9.5px] text-[#64748B]">{selectedSections.size} selected</div>
         </div>
         <div className="flex flex-wrap gap-[5px] mb-[14px]">
@@ -395,7 +395,7 @@ export function LandingPageWorkspace() {
         {/* Quick prompts */}
         <div className="flex items-center gap-[6px] mb-[6px]">
           <Wand2 className="w-[10px] h-[10px] text-[#A855F7]" />
-          <div className="text-[10px] font-bold uppercase tracking-[1.5px] text-[#475569]">Quick Prompts</div>
+          <div className="text-[12.5px] font-semibold tracking-[-0.1px] text-[#B4BFD0]">Quick Prompts</div>
         </div>
         <div className="flex flex-wrap gap-[5px] mb-[14px]">
           {QUICK_PROMPTS.map(q => (
@@ -410,7 +410,7 @@ export function LandingPageWorkspace() {
         </div>
 
         {/* Prompt */}
-        <div className="mb-[8px] text-[10px] font-bold uppercase tracking-[1.5px] text-[#475569]">Prompt</div>
+        <div className="mb-[8px] text-[12.5px] font-semibold tracking-[-0.1px] text-[#B4BFD0]">Prompt</div>
         <textarea
           value={prompt}
           onChange={(e) => setPrompt(e.target.value)}

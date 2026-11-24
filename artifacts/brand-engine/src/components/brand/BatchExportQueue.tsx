@@ -95,7 +95,7 @@ export function BatchExportQueue({ queue, onAdd, onRemove, onClear, isCapturing 
   return (
     <div className="mt-[8px]">
       <div className="flex items-center justify-between mb-[8px]">
-        <span className="text-[10px] font-semibold uppercase tracking-[1px] text-[#64748B] flex items-center gap-[5px]">
+        <span className="text-[12.5px] font-semibold tracking-[-0.1px] text-[#B4BFD0] flex items-center gap-[5px]">
           <Package className="w-[10px] h-[10px] text-[#2896FB]" />
           Batch Queue
           <span className="ml-[4px] bg-[#2896FB] text-white text-[8px] font-bold w-[16px] h-[16px] rounded-full flex items-center justify-center">

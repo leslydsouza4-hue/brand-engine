@@ -35,6 +35,8 @@ import { WelcomeIntro, hasSeenIntro } from "@/components/brand/WelcomeIntro";
 import { SaveSessionToolbar } from "@/components/brand/sessions/ui/SaveSessionToolbar";
 import { SessionProvider } from "@/components/brand/sessions/SessionProvider";
 import { useAuth } from "@clerk/react";
+import { HomeWorkspace } from "@/components/brand/HomeWorkspace";
+import { pushRecentTool } from "@/components/brand/navConfig";
 
 const SESSIONS_SUPPORTED_MODES = [
   "bizdev-templates", "master-class", "super-promo", "spotlight-sessions", 
@@ -53,7 +55,7 @@ import { useRef } from "react";
 
 import { SharedSessionsLibrary } from "@/components/brand/sessions/ui/SharedSessionsLibrary";
 
-const VALID_MODES = ["saved-sessions", "brand-brain", "templates", "landing-page", "shaun-thumbnails", "content-army", "did-you-know", "spotlight-sessions", "bizdev-templates", "super-promo", "master-class", "email-templates", "zoom-backgrounds", "swoosh-backgrounds", "brand-directory", "settings", "events", "highly-cutout", "feature-requests", "growth-flywheel", "image-library", "social-composer", "lu26-speakers", "lu26-emails", "lu26-community", "lu26-covers", "affiliate-leaderboard", "affiliate-partner-hero", "affiliate-blurb", "certified-admin-graphics", "summer-sun-drunk", "summer-electric", "summer-feral"];
+const VALID_MODES = ["home", "saved-sessions", "brand-brain", "templates", "landing-page", "shaun-thumbnails", "content-army", "did-you-know", "spotlight-sessions", "bizdev-templates", "super-promo", "master-class", "email-templates", "zoom-backgrounds", "swoosh-backgrounds", "brand-directory", "settings", "events", "highly-cutout", "feature-requests", "growth-flywheel", "image-library", "social-composer", "lu26-speakers", "lu26-emails", "lu26-community", "lu26-covers", "affiliate-leaderboard", "affiliate-partner-hero", "affiliate-blurb", "certified-admin-graphics", "summer-sun-drunk", "summer-electric", "summer-feral"];
 
 function BrandEngineInner({
   currentMode,
@@ -72,6 +74,7 @@ function BrandEngineInner({
   const previousWorkspace = useRef(brandMode === "levelup26" ? "image-library" : brandMode === "summer-of-ai" ? "summer-sun-drunk" : "templates");
   useEffect(() => {
     if (currentMode !== "saved-sessions") previousWorkspace.current = currentMode;
+    pushRecentTool(currentMode);
   }, [currentMode]);
   const [summerSection, setSummerSection] = useSessionState<SummerSection>("summer.section", () => "emailers");
   const prevBrandMode = useRef(brandMode);
@@ -80,7 +83,7 @@ function BrandEngineInner({
   useEffect(() => {
     const onHashChange = (e: HashChangeEvent) => {
       const h = window.location.hash.replace("#", "");
-      const targetMode = VALID_MODES.includes(h) ? h : "templates";
+      const targetMode = VALID_MODES.includes(h) ? h : "home";
       if (targetMode === currentMode) return;
       
       if (!navigateWorkspace(targetMode)) {
@@ -102,8 +105,8 @@ function BrandEngineInner({
     
     let target = currentMode;
     if (brandMode === "levelup26" && notLu.includes(currentMode)) target = "image-library";
-    if (brandMode === "highlevel" && notHl.includes(currentMode)) target = "templates";
-    if (brandMode === "summer-of-ai" && !summerOnly.includes(currentMode) && currentMode !== "saved-sessions") target = "summer-sun-drunk";
+    if (brandMode === "highlevel" && notHl.includes(currentMode)) target = "home";
+    if (brandMode === "summer-of-ai" && !summerOnly.includes(currentMode) && currentMode !== "saved-sessions" && currentMode !== "home") target = "summer-sun-drunk";
     
     if (target !== currentMode) {
       navigateWorkspace(target);
@@ -114,16 +117,20 @@ function BrandEngineInner({
     <div data-brand-mode={brandMode} className="flex h-dvh w-full min-w-0 overflow-hidden relative brand-app-bg" style={themeVars}>
       <div className="absolute inset-0 brand-app-noise pointer-events-none z-0"></div>
       
-      <div className="w-0 md:w-[220px] shrink-0 overflow-visible">
+      <div className="w-0 md:w-[240px] shrink-0 overflow-visible">
         <Sidebar currentMode={currentMode} setMode={navigateWorkspace} summerSection={summerSection} setSummerSection={setSummerSection} mobileOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
       </div>
       
       <div className="flex-1 min-w-0 flex flex-col overflow-hidden relative z-[1]">
-        <Toolbar onMenuToggle={() => setSidebarOpen(true)} />
+        <Toolbar
+          onMenuToggle={() => setSidebarOpen(true)}
+          mode={currentMode}
+          sessionSlot={SESSIONS_SUPPORTED_MODES.includes(currentMode)
+            ? <SaveSessionToolbar workspaceType={currentMode} onOpenLibrary={() => navigateWorkspace("saved-sessions")} />
+            : null}
+        />
 
-        {SESSIONS_SUPPORTED_MODES.includes(currentMode) && (
-          <SaveSessionToolbar workspaceType={currentMode} onOpenLibrary={() => navigateWorkspace("saved-sessions")} />
-        )}
+        {currentMode === "home" && <HomeWorkspace onOpen={navigateWorkspace} onPrompt={sendToCraft} />}
 
         {currentMode === "saved-sessions" && (
           <SharedSessionsLibrary
@@ -182,7 +189,7 @@ function BrandEngineInner({
 export default function BrandEngine() {
   const parseHash = () => {
     const h = window.location.hash.replace("#", "");
-    return VALID_MODES.includes(h) ? h : "templates";
+    return VALID_MODES.includes(h) ? h : "home";
   };
   const [currentMode, _setCurrentMode] = useState(() => parseHash());
   const [summerSection, setSummerSection] = useState<SummerSection>("emailers");
@@ -193,7 +200,7 @@ export default function BrandEngine() {
       setBrandMode(mode.startsWith("summer-") ? "summer-of-ai" : mode.startsWith("lu26-") || mode === "social-composer" ? "levelup26" : "highlevel");
     }
     _setCurrentMode(mode);
-    window.location.hash = mode === "templates" ? "" : mode;
+    window.location.hash = mode === "home" ? "" : mode;
   };
 
   const [sidebarOpen, setSidebarOpen] = useState(false);

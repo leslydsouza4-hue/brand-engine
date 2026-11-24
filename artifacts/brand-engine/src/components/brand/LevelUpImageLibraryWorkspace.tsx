@@ -210,13 +210,13 @@ export function LevelUpImageLibraryWorkspace() {
       )}
 
       <div className="flex-1 overflow-y-auto px-[28px] py-[18px]">
-        <div className="text-[11px] font-bold uppercase tracking-[1.4px] text-[#8adff0] mb-3">LevelUp Figma assets · {figmaPhotos.filter(p => `${p.name} ${p.category}`.toLowerCase().includes(search.toLowerCase())).length}</div>
+        <div className="text-[12.5px] font-semibold tracking-[-0.1px] text-[#8adff0] mb-3">LevelUp Figma assets · {figmaPhotos.filter(p => `${p.name} ${p.category}`.toLowerCase().includes(search.toLowerCase())).length}</div>
         <p className="text-xs text-slate-400 mb-3">Partial import: {figmaPhotos.filter(p => /portrait|headshot/i.test(p.category)).length} portraits/headshots and {figmaPhotos.filter(p => !/portrait|headshot/i.test(p.category)).length} logos/backgrounds from the supplied file. The separate 26Photos page could not be enumerated. Add photos using a public Drive folder above.</p>
         {figmaError && <div role="alert" className="text-amber-300 text-xs mb-3">{figmaError}</div>}
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-[12px] mb-6">
           {figmaPhotos.filter(p => `${p.name} ${p.category}`.toLowerCase().includes(search.toLowerCase())).map((photo, index) => <button key={`${photo.url}-${index}`} data-testid={`button-figma26photo-${index}`} onClick={() => setFigmaSelected(photo)} className="rounded-xl overflow-hidden bg-white/[.04] border border-white/10 hover:border-cyan-300/50 text-left"><img loading="lazy" src={photo.url} alt={photo.name} className="aspect-square w-full object-contain bg-black/20" /><div className="px-2 py-2 text-xs text-white truncate">{photo.name}</div><div className="px-2 pb-2 text-[10px] text-slate-400 truncate">{photo.category}</div></button>)}
         </div>
-        <div className="text-[11px] font-bold uppercase tracking-[1.4px] text-[#8adff0] mb-3">Drive photos · {filtered.length}</div>
+        <div className="text-[12.5px] font-semibold tracking-[-0.1px] text-[#8adff0] mb-3">Drive photos · {filtered.length}</div>
         {lib.images.length === 0 && !ingesting && (
           <div className="flex items-center justify-center text-center py-6">
             <div className="max-w-[420px]">
@@ -277,7 +277,7 @@ export function LevelUpImageLibraryWorkspace() {
                   <Field label="Colors (comma)" value={selected.dominantColors.join(", ")} onChange={(v) => updateImage(selected.id, { dominantColors: v.split(",").map((s) => s.trim()).filter(Boolean) })} />
                 </div>
                 <div>
-                  <div className="text-[10px] font-bold uppercase tracking-[1.4px] text-[#94A3B8] mb-[6px] flex items-center gap-[6px]"><TagIcon className="w-[10px] h-[10px]" /> Tags</div>
+                  <div className="text-[12.5px] font-semibold tracking-[-0.1px] text-[#94A3B8] mb-[6px] flex items-center gap-[6px]"><TagIcon className="w-[10px] h-[10px]" /> Tags</div>
                   <div className="flex flex-wrap gap-[5px] mb-[6px]">
                     {selected.tags.map((t) => (
                       <span key={t} className="inline-flex items-center gap-[5px] text-[11px] px-[8px] py-[3px] rounded-full" style={{ background: `${theme.primary}25`, color: "#fff" }}>
@@ -330,7 +330,7 @@ export function LevelUpImageLibraryWorkspace() {
 function Field({ label, value, onChange }: { label: string; value: string; onChange: (v: string) => void }) {
   return (
     <label className="block">
-      <div className="text-[10px] font-bold uppercase tracking-[1.4px] text-[#94A3B8] mb-[4px]">{label}</div>
+      <div className="text-[12.5px] font-semibold tracking-[-0.1px] text-[#94A3B8] mb-[4px]">{label}</div>
       <input
         value={value}
         onChange={(e) => onChange(e.target.value)}

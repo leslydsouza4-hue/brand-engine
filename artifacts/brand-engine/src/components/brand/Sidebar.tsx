@@ -1,48 +1,20 @@
-import { 
-  Sparkles,
-  User, 
-  Video, 
-  Gift, 
-  FolderOpen,
-  MonitorPlay,
-  Lightbulb,
-  X,
-  FileText,
-  Map,
-  CalendarDays,
-  Mic2,
-  Award,
-  Clock,
-  Trophy,
-  Megaphone,
-  MessageSquarePlus,
-  Mail,
-  RefreshCw,
-  GraduationCap,
-  Folder,
-  ChevronDown,
-  Check,
-  Scissors,
-  Share2,
-  Users
-} from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { X, ChevronDown, Check, Search, Mail, Megaphone, Share2, Users } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useBrandMode, BRAND_THEMES, type BrandMode } from "./brandModeStore";
 import { SUMMER_THEMES, SUMMER_THEME_ORDER, SUMMER_SECTIONS, type SummerSection } from "./summerThemes";
-import { useAuth } from "@clerk/react";
-import { useSessions } from "@/components/brand/sessions/SessionProvider";
+import { groupsFor, HOME_TOOL, UTILITY_TOOLS, type NavTool } from "./navConfig";
 
 const SUMMER_SECTION_ICON = { emailers: Mail, ads: Megaphone, social: Share2, community: Users } as const;
 
 const BASE = import.meta.env.BASE_URL;
 
-const activeClass = 'text-white bg-gradient-to-br from-[rgba(0,178,169,0.12)] to-[rgba(40,150,251,0.08)] shadow-[0_4px_24px_rgba(0,178,169,0.1),inset_0_1px_0_rgba(255,255,255,0.06),inset_0_0_0_1px_rgba(0,178,169,0.1)] before:content-[""] before:absolute before:-left-[12px] before:top-1/2 before:-translate-y-1/2 before:w-[3px] before:h-[22px] before:bg-gradient-to-b before:from-[#00B2A9] before:to-[#2896FB] before:rounded-r-[4px] before:shadow-[0_0_16px_rgba(0,178,169,0.3)]';
-const inactiveClass = 'text-[#94A3B8] hover:text-[#E2E8F0] hover:bg-white/5 hover:translate-x-[2px]';
-const disabledClass = 'text-[#94A3B8] opacity-40 cursor-not-allowed pointer-events-none';
-const btnBase = 'w-full flex items-center gap-[12px] py-[11px] px-[14px] rounded-[16px] transition-all duration-250 relative text-[13.5px] font-medium mb-[2px]';
+// Text-first nav: readable 13.5px labels, quiet icons, one clear active state.
+const activeClass = 'text-white bg-white/[0.07] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.06)] before:content-[""] before:absolute before:-left-[10px] before:top-1/2 before:-translate-y-1/2 before:w-[3px] before:h-[18px] before:bg-[var(--brand-primary,#2896FB)] before:rounded-r-[3px]';
+const inactiveClass = 'text-[#A8B3C7] hover:text-white hover:bg-white/[0.04]';
+const btnBase = 'w-full flex items-center gap-[10px] h-[36px] px-[10px] rounded-[10px] transition-colors duration-150 relative text-[13.5px] font-medium text-left';
 
 function iconCls(active: boolean) {
-  return `w-[18px] h-[18px] shrink-0 transition-all duration-250 ${active ? 'opacity-100 drop-shadow-[0_0_4px_rgba(0,178,169,0.4)]' : 'opacity-60'}`;
+  return `w-[16px] h-[16px] shrink-0 ${active ? 'opacity-100' : 'opacity-55'}`;
 }
 
 interface SidebarProps {
@@ -54,6 +26,24 @@ interface SidebarProps {
   onClose?: () => void;
 }
 
+function NavButton({ tool, active, onClick }: { tool: NavTool; active: boolean; onClick: () => void }) {
+  const Icon = tool.icon;
+  return (
+    <button
+      data-testid={`button-sidebar-${tool.id}`}
+      aria-current={active ? "page" : undefined}
+      onClick={onClick}
+      className={`${btnBase} cursor-pointer ${active ? activeClass : inactiveClass}`}
+    >
+      <Icon className={iconCls(active)} />
+      <span className="flex-1 truncate">{tool.label}</span>
+      {tool.badge && (
+        <span className="text-[10.5px] font-semibold text-[#FFD000] bg-[rgba(255,208,0,0.1)] px-[6px] py-[1px] rounded-full">{tool.badge}</span>
+      )}
+    </button>
+  );
+}
+
 export function Sidebar({ currentMode, setMode, summerSection = "emailers", setSummerSection, mobileOpen, onClose }: SidebarProps) {
   const [brandMode, setBrandMode] = useBrandMode();
   const theme = BRAND_THEMES[brandMode];
@@ -63,6 +53,15 @@ export function Sidebar({ currentMode, setMode, summerSection = "emailers", setS
   };
   const isLU = brandMode === "levelup26";
   const isSummer = brandMode === "summer-of-ai";
+  const [query, setQuery] = useState("");
+  const groups = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    const all = groupsFor(brandMode);
+    if (!q) return all;
+    return all
+      .map((g) => ({ ...g, tools: g.tools.filter((t) => `${t.label} ${t.description} ${g.label}`.toLowerCase().includes(q)) }))
+      .filter((g) => g.tools.length);
+  }, [brandMode, query]);
 
   const [brandMenuOpen, setBrandMenuOpen] = useState(false);
   const brandMenuRef = useRef<HTMLDivElement | null>(null);
@@ -94,18 +93,14 @@ export function Sidebar({ currentMode, setMode, summerSection = "emailers", setS
         <button aria-label="Close navigation" data-testid="button-sidebar-backdrop" className="fixed inset-0 bg-black/60 z-40 md:hidden" onClick={onClose} />
       )}
       <nav className={`
-        bg-[#030b17f0] backdrop-blur-[28px] saturate-[150%] flex-col shrink-0 z-50 border-r border-white/5
-        before:content-[''] before:absolute before:inset-0 before:bg-[radial-gradient(ellipse_at_50%_0%,rgba(0,178,169,0.06)_0%,transparent_50%),linear-gradient(180deg,rgba(255,255,255,0.02)_0%,transparent_30%)] before:pointer-events-none
-        after:content-[''] after:absolute after:top-0 after:right-0 after:w-[1px] after:h-full after:bg-[linear-gradient(to_bottom,rgba(0,178,169,0.2),rgba(40,150,251,0.08),transparent_80%)]
+        bg-[#060d1a] flex-col shrink-0 z-50 border-r border-white/[0.06]
         fixed inset-y-0 left-0 w-[260px] transition-transform duration-300 ease-out
         ${mobileOpen ? 'flex translate-x-0' : 'hidden -translate-x-full'}
-        md:flex md:relative md:translate-x-0 md:w-[220px] md:h-screen
+        md:flex md:relative md:translate-x-0 md:w-[240px] md:h-screen
       `}>
-        <div className="pt-[22px] px-[20px] pb-[12px] flex items-center gap-[11px] relative shrink-0">
-          <div className="w-[30px] h-[30px] rounded-[9px] flex items-center justify-center shrink-0 relative bg-white/[0.04] backdrop-blur-[12px] border border-white/[0.08]">
-            <img src={BRAND_THEMES.highlevel.logoIconUrl} alt="HighLevel" className="w-[18px] h-[18px] object-contain" />
-          </div>
-          <div className="text-[17px] font-bold text-white tracking-[-0.4px] flex-1">Brand<span className="text-[#94A3B8] font-normal ml-[1px]">Engine</span></div>
+        <div className="h-[60px] px-[18px] flex items-center gap-[10px] relative shrink-0">
+          <img src={BRAND_THEMES.highlevel.logoIconUrl} alt="HighLevel" className="w-[22px] h-[22px] object-contain" />
+          <div className="text-[16px] font-bold text-white tracking-[-0.3px] flex-1">Brand Engine</div>
           <button aria-label="Close navigation" data-testid="button-sidebar-close" onClick={onClose} className="md:hidden w-[28px] h-[28px] flex items-center justify-center rounded-[8px] text-[#94A3B8] hover:text-white hover:bg-white/10 transition-all cursor-pointer">
             <X className="w-[18px] h-[18px]" />
           </button>
@@ -215,20 +210,33 @@ export function Sidebar({ currentMode, setMode, summerSection = "emailers", setS
           </div>
         </div>
         
-        <div className="flex-1 overflow-y-auto overflow-x-hidden sidebar-scroll">
-        {isLU && (
-          <>
-            {([
-              ["Create", [["lu26-speakers", "Speaker Graphics", Mic2], ["social-composer", "Social Posts", Share2], ["lu26-community", "Community Posts", Users]]],
-              ["Email Templates", [["lu26-emails", "Marketing Emails", Mail]]],
-              ["Backgrounds", [["lu26-covers", "Social Covers", MonitorPlay]]],
-              ["Library", [["image-library", "Image Library", Folder]]],
-            ] as const).map(([group, links]) => <div key={group} className="px-[12px] mb-[10px] relative">
-              <div className="text-[10px] font-semibold uppercase tracking-[1.4px] text-[#94a3b880] pt-[8px] px-[12px] pb-[12px]">{group}</div>
-              {links.map(([mode, label, Icon]) => <button key={mode} data-testid={`button-sidebar-${mode}`} onClick={() => handleSetMode(mode)} className={`${btnBase} cursor-pointer ${currentMode === mode ? activeClass : inactiveClass}`}><Icon className={iconCls(currentMode === mode)} />{label}</button>)}
-            </div>)}
-          </>
-        )}
+        <div className="px-[14px] pb-[10px] shrink-0 flex flex-col gap-[2px]">
+          <NavButton tool={HOME_TOOL} active={currentMode === "home"} onClick={() => handleSetMode("home")} />
+          {!isSummer && (
+            <label className="mt-[6px] flex items-center gap-[8px] h-[34px] px-[10px] rounded-[10px] bg-white/[0.03] border border-white/[0.06] focus-within:border-white/[0.16] transition-colors">
+              <Search className="w-[14px] h-[14px] text-[#64748B] shrink-0" />
+              <input
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                onKeyDown={(e) => { if (e.key === "Enter" && groups[0]?.tools[0]) { handleSetMode(groups[0].tools[0].id); setQuery(""); } if (e.key === "Escape") setQuery(""); }}
+                placeholder="Find a tool"
+                aria-label="Find a tool"
+                className="flex-1 min-w-0 bg-transparent border-none outline-none text-[13px] text-white placeholder:text-[#64748B]"
+              />
+            </label>
+          )}
+        </div>
+
+        <div className="flex-1 overflow-y-auto overflow-x-hidden sidebar-scroll pb-[8px]">
+        {!isSummer && groups.map((g) => (
+          <div key={g.label} className="px-[14px] mb-[6px]">
+            <div className="text-[12px] font-medium text-[#64748B] px-[10px] pt-[10px] pb-[6px]">{g.label}</div>
+            <div className="flex flex-col gap-[2px]">
+              {g.tools.map((t) => <NavButton key={t.id} tool={t} active={currentMode === t.id} onClick={() => { handleSetMode(t.id); setQuery(""); }} />)}
+            </div>
+          </div>
+        ))}
+        {!isSummer && !groups.length && <div className="px-[24px] py-[12px] text-[13px] text-[#64748B]">No tool matches "{query}"</div>}
         {isSummer && (
           <>
           {SUMMER_THEME_ORDER.map((id) => {
@@ -270,278 +278,10 @@ export function Sidebar({ currentMode, setMode, summerSection = "emailers", setS
           })}
           </>
         )}
-        {!isLU && !isSummer && <>
-        <div className="px-[12px] mb-[10px] relative">
-          <div className="text-[10px] font-semibold uppercase tracking-[1.4px] text-[#94a3b880] pt-[8px] px-[12px] pb-[12px]">Create</div>
-
-          {/* Brand Brain hidden from nav (route still reachable via #brand-brain) */}
-
-          <button
-            onClick={() => handleSetMode('templates')}
-            className={`group relative w-full flex items-center gap-[10px] px-[14px] py-[10px] rounded-[12px] cursor-pointer border-none transition-all duration-250 ${
-              currentMode === 'templates'
-                ? 'bg-white/[0.05] text-white'
-                : 'text-[#CBD5E1] hover:bg-white/[0.03] hover:text-white hover:translate-x-[2px]'
-            }`}
-          >
-            {currentMode === 'templates' && (
-              <span aria-hidden className="absolute -left-[12px] top-1/2 -translate-y-1/2 w-[3px] h-[20px] bg-gradient-to-b from-[#00B2A9] to-[#2896FB] rounded-r-[4px]" />
-            )}
-            <span className="w-[24px] h-[24px] rounded-[7px] flex items-center justify-center bg-gradient-to-br from-[#00B2A9] via-[#2896FB] to-[#A855F7] shadow-[0_2px_8px_rgba(40,150,251,0.3),inset_0_1px_0_rgba(255,255,255,0.2)] shrink-0">
-              <Sparkles className="w-[12px] h-[12px] text-white" />
-            </span>
-            <span className="flex-1 text-left text-[13px] font-semibold tracking-[-0.1px]">
-              Craft Magic
-            </span>
-          </button>
-
-          {/* Page Lab entry hidden per request — keep workspace + route wired so we can re-enable later by restoring this button. */}
         </div>
 
-        <div className="px-[12px] mb-[10px] relative">
-          <div className="text-[10px] font-semibold uppercase tracking-[1.4px] text-[#94a3b880] pt-[8px] px-[12px] pb-[12px]">Thumbnails</div>
-          
-          <button 
-            onClick={() => handleSetMode('shaun-thumbnails')}
-            className={`${btnBase} cursor-pointer ${currentMode === 'shaun-thumbnails' ? activeClass : inactiveClass}`}
-          >
-            <User className={iconCls(currentMode === 'shaun-thumbnails')} />
-            Shaun Comin Atcha
-          </button>
-
-          <button 
-            onClick={() => handleSetMode('content-army')}
-            className={`${btnBase} cursor-pointer ${currentMode === 'content-army' ? activeClass : inactiveClass}`}
-          >
-            <MonitorPlay className={iconCls(currentMode === 'content-army')} />
-            Content Army
-          </button>
-
-          <button 
-            onClick={() => handleSetMode('did-you-know')}
-            className={`${btnBase} cursor-pointer ${currentMode === 'did-you-know' ? activeClass : inactiveClass}`}
-          >
-            <Lightbulb className={iconCls(currentMode === 'did-you-know')} />
-            Did You Know
-          </button>
-
-          <button
-            onClick={() => handleSetMode('spotlight-sessions')}
-            className={`${btnBase} cursor-pointer ${currentMode === 'spotlight-sessions' ? activeClass : inactiveClass}`}
-          >
-            <Mic2 className={iconCls(currentMode === 'spotlight-sessions')} />
-            Spotlight Sessions
-          </button>
-        </div>
-
-        <div className="px-[12px] mb-[10px] relative">
-          <div className="text-[10px] font-semibold uppercase tracking-[1.4px] text-[#94a3b880] pt-[8px] px-[12px] pb-[12px]">Biz Dev Templates</div>
-
-          <button 
-            onClick={() => handleSetMode('bizdev-templates')}
-            className={`${btnBase} cursor-pointer ${currentMode === 'bizdev-templates' ? activeClass : inactiveClass}`}
-          >
-            <Video className={iconCls(currentMode === 'bizdev-templates')} />
-            Virtual Workshop
-          </button>
-
-          <button 
-            onClick={() => handleSetMode('super-promo')}
-            className={`${btnBase} cursor-pointer ${currentMode === 'super-promo' ? activeClass : inactiveClass}`}
-          >
-            <Gift className={iconCls(currentMode === 'super-promo')} />
-            Super Promo
-          </button>
-
-          <button
-            onClick={() => handleSetMode('master-class')}
-            className={`${btnBase} cursor-pointer ${currentMode === 'master-class' ? activeClass : inactiveClass}`}
-          >
-            <GraduationCap className={iconCls(currentMode === 'master-class')} />
-            Master Class
-            <span className="text-[8.5px] font-bold tracking-[0.12em] uppercase text-[#FFC328] bg-[rgba(255,195,40,0.12)] border border-[rgba(255,195,40,0.30)] px-[6px] py-[2px] rounded-[4px] ml-auto">
-              New
-            </span>
-          </button>
-        </div>
-
-        <div className="px-[12px] mb-[10px] relative">
-          <div className="text-[10px] font-semibold uppercase tracking-[1.4px] text-[#94a3b880] pt-[8px] px-[12px] pb-[12px]">Flywheel</div>
-
-          <button
-            onClick={() => handleSetMode('growth-flywheel')}
-            className={`${btnBase} cursor-pointer ${currentMode === 'growth-flywheel' ? activeClass : inactiveClass}`}
-          >
-            <RefreshCw className={iconCls(currentMode === 'growth-flywheel')} />
-            Growth Flywheel
-          </button>
-        </div>
-
-        <div className="px-[12px] mb-[10px] relative">
-          <div className="text-[10px] font-semibold uppercase tracking-[1.4px] text-[#94a3b880] pt-[8px] px-[12px] pb-[12px]">Affiliate</div>
-
-          <button
-            onClick={() => handleSetMode('affiliate-leaderboard')}
-            className={`${btnBase} cursor-pointer ${currentMode === 'affiliate-leaderboard' ? activeClass : inactiveClass}`}
-          >
-            <Trophy className={iconCls(currentMode === 'affiliate-leaderboard')} />
-            <span className="whitespace-nowrap">Leader Board</span>
-          </button>
-
-          <button
-            onClick={() => handleSetMode('affiliate-partner-hero')}
-            className={`${btnBase} cursor-pointer ${currentMode === 'affiliate-partner-hero' ? activeClass : inactiveClass}`}
-          >
-            <Users className={iconCls(currentMode === 'affiliate-partner-hero')} />
-            <span>Partner Hero Builder</span>
-          </button>
-
-          <button
-            disabled
-            className={`${btnBase} opacity-40 cursor-not-allowed ${inactiveClass}`}
-            title="Coming soon"
-          >
-            <Megaphone className={iconCls(false)} />
-            <span className="flex-1 text-left">Affiliate Blurb</span>
-            <span className="text-[9px] font-bold uppercase tracking-[0.08em] text-[#64748B] bg-[rgba(255,255,255,0.04)] border border-[rgba(255,255,255,0.06)] rounded-[4px] px-[6px] py-[2px]">Soon</span>
-          </button>
-        </div>
-
-        <div className="px-[12px] mb-[10px] relative">
-          <div className="text-[10px] font-semibold uppercase tracking-[1.4px] text-[#94a3b880] pt-[8px] px-[12px] pb-[12px]">Email Templates</div>
-
-          <button 
-            onClick={() => handleSetMode('email-templates')}
-            className={`${btnBase} cursor-pointer ${currentMode === 'email-templates' ? activeClass : inactiveClass}`}
-          >
-            <Mail className={iconCls(currentMode === 'email-templates')} />
-            Marketing Email
-          </button>
-        </div>
-
-        <div className="px-[12px] mb-[10px] relative">
-          <div className="text-[10px] font-semibold uppercase tracking-[1.4px] text-[#94a3b880] pt-[8px] px-[12px] pb-[12px]">Backgrounds</div>
-
-          <button 
-            onClick={() => handleSetMode('zoom-backgrounds')}
-            className={`${btnBase} cursor-pointer ${currentMode === 'zoom-backgrounds' ? activeClass : inactiveClass}`}
-          >
-            <svg viewBox="0 0 24 24" fill="currentColor" className={`w-[18px] h-[18px] shrink-0 ${iconCls(currentMode === 'zoom-backgrounds')}`}>
-              <path d="M5.5 7.5C4.12 7.5 3 8.62 3 10v4c0 1.38 1.12 2.5 2.5 2.5h7c1.38 0 2.5-1.12 2.5-2.5v-4c0-1.38-1.12-2.5-2.5-2.5h-7zm12.5 1l3.15-1.9A.5.5 0 0 1 21.9 7v10a.5.5 0 0 1-.75.4L18 15.5V8.5z"/>
-            </svg>
-            Zoom Backgrounds
-          </button>
-
-          <button
-            onClick={() => handleSetMode('swoosh-backgrounds')}
-            className={`${btnBase} cursor-pointer ${currentMode === 'swoosh-backgrounds' ? activeClass : inactiveClass}`}
-          >
-            <Video className={`w-[18px] h-[18px] shrink-0 ${iconCls(currentMode === 'swoosh-backgrounds')}`} />
-            Swoosh
-          </button>
-        </div>
-
-        <div className="px-[12px] mb-[10px] relative">
-          <div className="text-[10px] font-semibold uppercase tracking-[1.4px] text-[#94a3b880] pt-[8px] px-[12px] pb-[12px]">Events</div>
-
-          <button 
-            onClick={() => handleSetMode('events')}
-            className={`${btnBase} cursor-pointer ${currentMode === 'events' ? activeClass : inactiveClass}`}
-          >
-            <Map className={iconCls(currentMode === 'events')} />
-            Customer Journey
-          </button>
-
-          <button 
-            onClick={() => handleSetMode('highly-cutout')}
-            className={`${btnBase} cursor-pointer ${currentMode === 'highly-cutout' ? activeClass : inactiveClass}`}
-          >
-            <Scissors className={iconCls(currentMode === 'highly-cutout')} />
-            Highly Cutout
-          </button>
-
-          <div className={`${btnBase} ${disabledClass}`}>
-            <CalendarDays className="w-[18px] h-[18px] shrink-0" />
-            Event Agenda
-            <span className="text-[7px] font-medium bg-white/5 px-[5px] py-[1px] rounded-[4px] ml-auto text-[#64748B] uppercase tracking-[0.5px]">Soon</span>
-          </div>
-
-          <div className={`${btnBase} ${disabledClass}`}>
-            <Mic2 className="w-[18px] h-[18px] shrink-0" />
-            Speaker Cards
-            <span className="text-[7px] font-medium bg-white/5 px-[5px] py-[1px] rounded-[4px] ml-auto text-[#64748B] uppercase tracking-[0.5px]">Soon</span>
-          </div>
-
-          <div className={`${btnBase} ${disabledClass}`}>
-            <Award className="w-[18px] h-[18px] shrink-0" />
-            Certificates
-            <span className="text-[7px] font-medium bg-white/5 px-[5px] py-[1px] rounded-[4px] ml-auto text-[#64748B] uppercase tracking-[0.5px]">Soon</span>
-          </div>
-
-          <div className={`${btnBase} ${disabledClass}`}>
-            <Clock className="w-[18px] h-[18px] shrink-0" />
-            Event Schedule
-            <span className="text-[7px] font-medium bg-white/5 px-[5px] py-[1px] rounded-[4px] ml-auto text-[#64748B] uppercase tracking-[0.5px]">Soon</span>
-          </div>
-
-          <div className={`${btnBase} ${disabledClass}`}>
-            <FileText className="w-[18px] h-[18px] shrink-0" />
-            Event Flyer
-            <span className="text-[7px] font-medium bg-white/5 px-[5px] py-[1px] rounded-[4px] ml-auto text-[#64748B] uppercase tracking-[0.5px]">Soon</span>
-          </div>
-        </div>
-
-        <div className="px-[12px] mb-[10px] relative">
-          <div className="text-[10px] font-semibold uppercase tracking-[1.4px] text-[#94a3b880] pt-[8px] px-[12px] pb-[12px]">Certified Admin</div>
-
-          <button
-            onClick={() => handleSetMode('certified-admin-graphics')}
-            className={`${btnBase} cursor-pointer ${currentMode === 'certified-admin-graphics' ? activeClass : inactiveClass}`}
-          >
-            <Award className={iconCls(currentMode === 'certified-admin-graphics')} />
-            <span className="whitespace-nowrap">Certified Admin</span>
-          </button>
-        </div>
-        </>}
-
-        </div>
-
-        <div className="mt-auto shrink-0 px-[12px] pt-[12px] pb-[20px] border-t border-white/5">
-          <button
-            data-testid="button-sidebar-brand-directory"
-            aria-current={currentMode === "brand-directory" ? "page" : undefined}
-            onClick={() => handleSetMode('brand-directory')}
-            className={`w-full flex items-center gap-[12px] py-[11px] px-[14px] rounded-[16px] cursor-pointer transition-all duration-250 text-[13px] font-medium mb-[2px]
-              ${currentMode === 'brand-directory'
-                ? 'text-white bg-white/[0.08] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]'
-                : 'text-[#94A3B8] hover:text-[#E2E8F0] hover:bg-white/5 hover:translate-x-[2px]'
-              }`}
-          >
-            <FolderOpen className={`w-[18px] h-[18px] shrink-0 transition-all duration-250 ${currentMode === 'brand-directory' ? 'opacity-100' : 'opacity-60'}`} style={currentMode === 'brand-directory' ? { color: theme.accent } : undefined} />
-            Brand Directory
-          </button>
-
-          <button 
-            data-testid="button-sidebar-saved-sessions"
-            aria-current={currentMode === "saved-sessions" ? "page" : undefined}
-            onClick={() => handleSetMode("saved-sessions")}
-            className={`${btnBase} cursor-pointer ${currentMode === "saved-sessions" ? activeClass : inactiveClass}`}
-          >
-            <FolderOpen className={iconCls(currentMode === "saved-sessions")} />
-            Saved Sessions
-          </button>
-
-          <button 
-            onClick={() => handleSetMode('feature-requests')}
-            className={`w-full flex items-center gap-[12px] py-[11px] px-[14px] rounded-[16px] cursor-pointer transition-all duration-250 text-[13px] font-medium mb-[2px]
-              ${currentMode === 'feature-requests'
-                ? 'text-white bg-gradient-to-br from-[rgba(0,178,169,0.12)] to-[rgba(40,150,251,0.08)] shadow-[0_4px_24px_rgba(0,178,169,0.1),inset_0_1px_0_rgba(255,255,255,0.06),inset_0_0_0_1px_rgba(0,178,169,0.1)]'
-                : 'text-[#94A3B8] hover:text-[#E2E8F0] hover:bg-white/5 hover:translate-x-[2px]'
-              }`}
-          >
-            <MessageSquarePlus className={`w-[18px] h-[18px] shrink-0 transition-all duration-250 ${currentMode === 'feature-requests' ? 'opacity-100 drop-shadow-[0_0_4px_rgba(0,178,169,0.4)]' : 'opacity-60'}`} />
-            Feature Requests
-          </button>
+        <div className="mt-auto shrink-0 px-[14px] pt-[10px] pb-[16px] border-t border-white/[0.06] flex flex-col gap-[2px]">
+          {UTILITY_TOOLS.map((t) => <NavButton key={t.id} tool={t} active={currentMode === t.id} onClick={() => handleSetMode(t.id)} />)}
         </div>
       </nav>
     </>

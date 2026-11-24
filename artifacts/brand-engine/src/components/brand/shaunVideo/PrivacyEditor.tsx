@@ -154,7 +154,7 @@ export function PrivacyEditor(p: Props) {
           <Segmented value={target} onChange={(v) => setTarget(v as Target)} options={[{ value: "screen", label: "Screen" }, { value: "speaker", label: "Speaker" }]} />
           {!active && <div className="text-[10px] text-[#FCD34D] leading-[1.45]">Panels are not located yet, so the full source frame is shown.</div>}
           <div>
-            <div className="text-[10px] font-semibold uppercase tracking-[1px] text-[#64748B] mb-[6px]">Blur interval</div>
+            <div className="text-[12.5px] font-semibold tracking-[-0.1px] text-[#B4BFD0] mb-[6px]">Blur interval</div>
             <div className="flex gap-[8px]">
               <TimeInput label="From (s)" value={range.start} max={p.duration} onChange={v => setRange(r => ({ ...r, start: v }))} />
               <TimeInput label="Until (s)" value={range.end} max={p.duration} onChange={v => setRange(r => ({ ...r, end: v }))} />
@@ -168,7 +168,7 @@ export function PrivacyEditor(p: Props) {
           <div className="flex items-center gap-[6px] text-[10px] text-[#94A3B8]"><Square className="w-[11px] h-[11px]" />Drawn boxes apply to this interval. {remaining > 0 ? `${remaining} of ${MAX_BLURS} slots left.` : "Blur limit reached."}</div>
 
           <div className="pt-[12px] border-t border-[rgba(255,255,255,0.05)] flex flex-col gap-[8px]">
-            <div className="text-[10px] font-semibold uppercase tracking-[1px] text-[#64748B]">Auto blur personal details</div>
+            <div className="text-[12.5px] font-semibold tracking-[-0.1px] text-[#B4BFD0]">Auto blur personal details</div>
             <div className="flex gap-[6px] p-[8px] rounded-[10px] bg-[rgba(251,191,36,0.06)] border border-[rgba(251,191,36,0.18)] text-[10px] text-[#FCD34D] leading-[1.45]">
               <AlertTriangle className="w-[12px] h-[12px] shrink-0 mt-[1px]" />
               Detection samples frames in this interval and can miss names, emails or numbers. Scrub through and review every frame before export. Nothing is added until you accept it.

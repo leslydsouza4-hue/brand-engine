@@ -1,5 +1,6 @@
 import { useState, useRef, useCallback, useEffect } from "react";
 import { useSessionState } from "./sessions/useSessionState";
+import { useDragSurface } from "./useDragOffset";
 import {
   UploadCloud, X, Loader2, Download, Check, Sparkles, ZoomIn, ArrowUpDown, RefreshCw, PackageOpen
 } from "lucide-react";
@@ -66,6 +67,7 @@ function GuestPill({ guestName, pillSettings, onDrag, isDragging, baseX = 50 }: 
   return (
     <div
       onMouseDown={onDrag}
+      data-no-photo-drag
       style={{
         position: "absolute",
         left: `${baseX + pillSettings.offsetX}%`,
@@ -175,7 +177,7 @@ function HorizontalTemplate({
           position: "absolute", right: "3%", bottom: 0, width: "50%", height: "100%",
           display: "flex", alignItems: "flex-end", justifyContent: "center", overflow: "hidden", zIndex: 2,
         }}>
-          <img src={personImage} alt="" crossOrigin="anonymous" style={{
+          <img data-drag-photo src={personImage} alt="" crossOrigin="anonymous" style={{
             height: `${88 * imgSettings.scale}%`,
             transform: `translate(${imgSettings.offsetX}%, ${imgSettings.offsetY}%)`,
             objectFit: "contain", objectPosition: "bottom center",
@@ -310,7 +312,7 @@ function SquarePortraitTemplate({
           position: "absolute", left: 0, right: 0, bottom: 0, height: `${(baseH + 15) * imgSettings.scale}%`,
           display: "flex", alignItems: "flex-end", justifyContent: "center", overflow: "hidden", zIndex: 2,
         }}>
-          <img src={personImage} alt="" crossOrigin="anonymous" style={{
+          <img data-drag-photo src={personImage} alt="" crossOrigin="anonymous" style={{
             height: `${baseH * imgSettings.scale}%`,
             transform: `translate(${imgSettings.offsetX}%, ${imgSettings.offsetY}%)`,
             objectFit: "contain", objectPosition: "bottom center",
@@ -393,6 +395,7 @@ export function BizDevWorkspace() {
   const [ctaText, setCtaText] = useSessionState("bizdev.ctaText", "");
   const [personImage, setPersonImage] = useSessionState<string | null>("bizdev.personImage", null);
   const [imgSettings, setImgSettings] = useSessionState<ImageSettings>("bizdev.imgSettings", { scale: 1, offsetX: 0, offsetY: 0 });
+  const photoDrag = useDragSurface({ x: imgSettings.offsetX, y: imgSettings.offsetY, onChange: (x, y) => setImgSettings((s) => ({ ...s, offsetX: x, offsetY: y })), rangeX: [-40, 40], rangeY: [-30, 30] });
   const [pillSettings, setPillSettings] = useSessionState<PillSettings>("bizdev.pillSettings", { offsetX: 0, offsetY: 0 });
   const [isDraggingPill, setIsDraggingPill] = useState(false);
   const [isRemovingBg, setIsRemovingBg] = useState(false);
@@ -627,15 +630,11 @@ export function BizDevWorkspace() {
   }, [activeTemplates, guestName, triggerDownload, prepareExport, stripRadii, restoreRadii]);
 
   const inputCls = "w-full py-[10px] px-[14px] bg-[rgba(0,0,0,0.15)] border border-[rgba(255,255,255,0.06)] rounded-[12px] font-['Poppins'] text-[13px] text-[#E2E8F0] outline-none focus:border-[rgba(0,178,169,0.3)] focus:bg-[rgba(0,0,0,0.25)] placeholder:text-[#475569] transition-all";
-  const labelCls = "text-[11px] font-semibold uppercase tracking-[1px] text-[#64748B] mb-[6px]";
+  const labelCls = "text-[12.5px] font-semibold tracking-[-0.1px] text-[#B4BFD0] mb-[6px]";
 
   return (
     <div className="flex flex-col md:flex-row flex-1 overflow-hidden p-0 gap-0">
       <div className="w-full md:w-[340px] md:min-w-[340px] overflow-y-auto pt-[20px] px-[16px] md:px-[24px] pb-[28px] border-b md:border-b-0 md:border-r border-[rgba(255,255,255,0.06)] flex flex-col max-h-[50vh] md:max-h-none">
-        <div className="mb-[16px]">
-          <h2 className="text-[16px] font-bold text-white mb-[4px]">Biz Dev Templates</h2>
-          <p className="text-[11px] text-[#64748B]">Fill in details, preview live, then generate all.</p>
-        </div>
 
         <div className="flex flex-col gap-[12px]">
           <div className="flex flex-col">
@@ -768,27 +767,11 @@ export function BizDevWorkspace() {
                     />
                     <span className="text-[9px] text-[#94A3B8] w-[28px] text-right tabular-nums">{Math.round(imgSettings.scale * 100)}%</span>
                   </div>
-                  <div className="flex items-center gap-[8px]">
-                    <svg className="w-[12px] h-[12px] text-[#64748B] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-                    <span className="text-[9px] text-[#64748B] w-[28px] shrink-0">X</span>
-                    <input
-                      type="range" min="-40" max="40" step="1"
-                      value={imgSettings.offsetX}
-                      onChange={(e) => setImgSettings((s) => ({ ...s, offsetX: parseFloat(e.target.value) }))}
-                      className="flex-1 h-[3px] appearance-none bg-[rgba(255,255,255,0.08)] rounded-full cursor-pointer accent-[#00B2A9] [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-[12px] [&::-webkit-slider-thumb]:h-[12px] [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-[#00B2A9] [&::-webkit-slider-thumb]:shadow-[0_0_6px_rgba(0,178,169,0.4)]"
-                    />
-                    <span className="text-[9px] text-[#94A3B8] w-[28px] text-right tabular-nums">{imgSettings.offsetX > 0 ? "+" : ""}{imgSettings.offsetX}</span>
-                  </div>
-                  <div className="flex items-center gap-[8px]">
-                    <ArrowUpDown className="w-[12px] h-[12px] text-[#64748B] shrink-0" />
-                    <span className="text-[9px] text-[#64748B] w-[28px] shrink-0">Y</span>
-                    <input
-                      type="range" min="-30" max="30" step="1"
-                      value={imgSettings.offsetY}
-                      onChange={(e) => setImgSettings((s) => ({ ...s, offsetY: parseFloat(e.target.value) }))}
-                      className="flex-1 h-[3px] appearance-none bg-[rgba(255,255,255,0.08)] rounded-full cursor-pointer accent-[#00B2A9] [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-[12px] [&::-webkit-slider-thumb]:h-[12px] [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-[#00B2A9] [&::-webkit-slider-thumb]:shadow-[0_0_6px_rgba(0,178,169,0.4)]"
-                    />
-                    <span className="text-[9px] text-[#94A3B8] w-[28px] text-right tabular-nums">{imgSettings.offsetY > 0 ? "+" : ""}{imgSettings.offsetY}</span>
+                  <div className="flex items-center justify-between gap-[8px] text-[12px] text-[#8A97AD]">
+                    <span>Drag the photo on the preview to move it.</span>
+                    {(imgSettings.offsetX !== 0 || imgSettings.offsetY !== 0) && (
+                      <button type="button" onClick={() => setImgSettings((s) => ({ ...s, offsetX: 0, offsetY: 0 }))} className="text-[12px] font-medium text-[#2896FB] bg-transparent border-none p-0 cursor-pointer">Reset position</button>
+                    )}
                   </div>
                   <button
                     onClick={() => setImgSettings({ scale: 1, offsetX: 0, offsetY: 0 })}
@@ -831,7 +814,7 @@ export function BizDevWorkspace() {
       <div className="flex-1 flex flex-col overflow-hidden">
         {!showGallery ? (
           <LivePreview>
-            <div className="w-full max-w-[560px]" ref={previewRef}>
+            <div {...photoDrag} className="w-full max-w-[560px]" ref={previewRef}>
               <TemplatePreview config={currentConfig} headline={headline} dateText={dateText} guestName={guestName} ctaText={ctaText} personImage={personImage} imgSettings={imgSettings} pillSettings={pillSettings} onPillDrag={handlePillDragStart} isDraggingPill={isDraggingPill} />
             </div>
           </LivePreview>

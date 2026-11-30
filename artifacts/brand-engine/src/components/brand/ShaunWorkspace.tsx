@@ -1,8 +1,7 @@
 import { useState, useMemo, useRef, useCallback, useEffect, useLayoutEffect } from "react";
-import { Check, Image as ImageIcon, UploadCloud, X, Monitor, Move, RotateCcw, Link2, Loader2, Sparkles, Crop } from "lucide-react";
+import { Check, Image as ImageIcon, UploadCloud, Move, RotateCcw, Loader2, Sparkles, Crop, Type, Trash2, User as UserIcon, Layers, WandSparkles } from "lucide-react";
 import { useDragOffset } from "./useDragOffset";
 import { CropModal } from "./CropModal";
-import { LivePreview } from "./LivePreview";
 import { DownloadButton } from "./DownloadButton";
 import { BatchExportQueue } from "./BatchExportQueue";
 import { useExport, type QueuedThumbnail } from "./useExport";
@@ -239,338 +238,127 @@ export function ShaunWorkspace() {
     );
   }
 
+  const LINE_OPTS = [
+    { v: "auto" as const, g: "A", l: "Auto" },
+    { v: 1 as const, g: "—", l: "1 line" },
+    { v: 2 as const, g: "=", l: "2 lines" },
+    { v: 3 as const, g: "≡", l: "3 lines" },
+  ];
+  const STYLE_OPTS = ["glow", "float", "neon", "minimal"] as const;
+
   return (
-    <div className="flex flex-col md:flex-row flex-1 overflow-hidden p-0 gap-0">
-      
-      <div className="w-full md:w-[380px] md:min-w-[380px] overflow-y-auto pt-[20px] px-[16px] md:px-[28px] pb-[28px] border-b md:border-b-0 md:border-r border-[rgba(255,255,255,0.06)] flex flex-col max-h-[50vh] md:max-h-none">
-        <div className="pt-[20px]">{modeSwitch}</div>
-        <div className="pt-[20px] pb-[16px]">
-          <div className="text-[12.5px] font-semibold tracking-[-0.1px] text-[#B4BFD0] mb-[12px]">Select Shaun</div>
-          
-          <div className="flex gap-[12px] overflow-x-auto pb-[6px] snap-x scroll-p-[12px] hide-scrollbar">
-            {SHAUN_IMAGES.map((img, i) => {
-              const isActive = activeImage === img;
-              const url = `${BASE_URL}${img}`;
-              return (
-                <div 
-                  key={img}
-                  onClick={() => setActiveImage(img)}
-                  className={`shrink-0 w-[88px] h-[88px] rounded-[16px] overflow-hidden cursor-pointer relative transition-all duration-250 border-[2px] bg-[rgba(255,255,255,0.02)] snap-start
-                    ${isActive 
-                      ? 'border-[#00B2A9] shadow-[0_0_0_2px_rgba(3,11,23,0.8),0_0_0_4px_rgba(0,178,169,0.4)]' 
-                      : 'border-[rgba(255,255,255,0.06)] hover:border-[rgba(0,178,169,0.2)] hover:-translate-y-[2px]'}`}
-                >
-                  <img src={url} alt={`Shaun ${i+1}`} className="w-full h-full object-cover" />
-                  
-                  <div className={`absolute top-[6px] right-[6px] w-[20px] h-[20px] rounded-full bg-[#00B2A9] flex items-center justify-center transition-all duration-250
-                    ${isActive ? 'opacity-100 scale-100' : 'opacity-0 scale-[0.6]'}`}>
-                    <Check className="w-[12px] h-[12px] text-white stroke-[3px]" />
-                  </div>
-                  
-                  <div className="absolute bottom-0 left-0 right-0 pt-[16px] px-[6px] pb-[5px] bg-gradient-to-t from-[rgba(0,0,0,0.7)] to-transparent text-[9px] font-semibold text-[rgba(255,255,255,0.8)] text-center uppercase">
-                    Pose {i+1}
-                  </div>
-                </div>
-              );
-            })}
+    <div className="tl-wrap">
+      {/* ---------- left: all styling, always visible ---------- */}
+      <div className="tl-side">
+        <div className="tl-card">
+          <h6><i className="tl-ic"><Type size={14} /></i>Text</h6>
+          <label className="tl-f"><span>Strip</span>
+            <input value={stripText} onChange={e => setStripText(e.target.value)} placeholder="e.g. FEATURE UPDATES" maxLength={30} style={{ textTransform: "uppercase" }} />
+          </label>
+          <label className="tl-f tl-big"><span>Headline<em>{wordCount} words</em></span>
+            <textarea rows={2} value={headline} onChange={e => setHeadline(e.target.value.replace(/\n/g, " "))} placeholder="Enter bold headline..." maxLength={60} />
+          </label>
+          <div className="tl-lines">
+            {LINE_OPTS.map(o => (
+              <button key={String(o.v)} className={headlineMaxLines === o.v ? "on" : ""} onClick={() => setHeadlineMaxLines(o.v)}><b>{o.g}</b>{o.l}</button>
+            ))}
           </div>
-          
-          {activeImage && (
-            <div className="mt-[12px] animate-in fade-in duration-300">
-              <div className="flex items-center justify-between mb-[8px]">
-                <span className="text-[12.5px] font-semibold tracking-[-0.1px] text-[#B4BFD0] flex items-center gap-[5px]">
-                  <Move className="w-[11px] h-[11px]" />
-                  Position & Size
-                </span>
-                <button
-                  onClick={resetShaunPosition}
-                  className="flex items-center gap-[4px] py-[3px] px-[8px] rounded-[6px] border border-[rgba(255,255,255,0.06)] bg-transparent text-[10px] font-medium text-[#64748B] cursor-pointer hover:text-[#00B2A9] hover:border-[rgba(0,178,169,0.2)] transition-all"
-                >
-                  <RotateCcw className="w-[9px] h-[9px]" />
-                  Reset
-                </button>
-              </div>
-              <div className="flex items-center gap-[6px] mb-[6px] p-[8px] rounded-[10px] bg-[rgba(0,178,169,0.04)] border border-[rgba(0,178,169,0.1)]">
-                <Move className="w-[12px] h-[12px] text-[#00B2A9] shrink-0" />
-                <span className="text-[10px] text-[#00B2A9] font-medium">Drag Shaun in the live preview to reposition</span>
-              </div>
-              <div className="flex gap-[6px] mb-[6px]">
-                {[
-                  { label: "Left", x: 22, y: 50 },
-                  { label: "Center", x: 50, y: 50 },
-                  { label: "Right", x: 75, y: 50 },
-                ].map((preset) => (
-                  <button
-                    key={preset.label}
-                    onClick={() => { setShaunX(preset.x); setShaunY(preset.y); }}
-                    className={`flex-1 py-[6px] px-[8px] border rounded-[8px] font-inherit text-[10px] font-semibold cursor-pointer text-center capitalize transition-all
-                      ${Math.abs(shaunX - preset.x) < 5 && Math.abs(shaunY - preset.y) < 5
-                        ? 'border-[rgba(0,178,169,0.25)] text-[#00B2A9] bg-[rgba(0,178,169,0.08)]' 
-                        : 'border-[rgba(255,255,255,0.06)] bg-[rgba(255,255,255,0.02)] text-[#64748B] hover:border-[rgba(0,178,169,0.15)] hover:text-[#CBD5E1]'}`}
-                  >
-                    {preset.label}
-                  </button>
-                ))}
-              </div>
-              <div>
-                <div className="flex justify-between text-[11px] font-medium text-[#64748B] mb-[4px]">
-                  Scale <span className="font-semibold text-[#94A3B8]">{shaunScale}%</span>
-                </div>
-                <input 
-                  type="range" min="40" max="150" value={shaunScale}
-                  onChange={e => setShaunScale(Number(e.target.value))}
-                  className="w-full h-[4px] rounded-[4px] bg-[rgba(255,255,255,0.06)] outline-none appearance-none"
-                />
-              </div>
-            </div>
-          )}
-        </div>
-        
-        <div className="border-t border-[rgba(255,255,255,0.04)] pt-[16px] pb-[12px]">
-          <div className="text-[12.5px] font-semibold tracking-[-0.1px] text-[#B4BFD0] mb-[10px] flex items-center gap-[6px]">
-            <Sparkles className="w-[12px] h-[12px] text-[#2896FB]" />
-            Descript Auto-Fill
-          </div>
-          <div className="flex gap-[6px]">
-            <div className="relative flex-1">
-              <Link2 className="absolute left-[12px] top-1/2 -translate-y-1/2 w-[14px] h-[14px] text-[#475569] pointer-events-none" />
-              <input
-                type="text"
-                value={descriptUrl}
-                onChange={e => { setDescriptUrl(e.target.value); setDescriptLoaded(false); setDescriptError(null); }}
-                onKeyDown={e => { if (e.key === "Enter") handleDescriptFetch(); }}
-                placeholder="Paste Descript share link..."
-                className="w-full py-[10px] pl-[34px] pr-[10px] bg-[rgba(0,0,0,0.15)] border border-[rgba(255,255,255,0.06)] rounded-[10px] text-[12px] text-[#E2E8F0] outline-none focus:border-[rgba(40,150,251,0.3)] focus:bg-[rgba(0,0,0,0.25)] placeholder:text-[#475569]"
-                disabled={descriptLoading}
-              />
-            </div>
-            {descriptLoaded ? (
-              <button
-                onClick={clearDescript}
-                className="shrink-0 w-[36px] h-[36px] rounded-[10px] bg-[rgba(0,178,169,0.1)] border border-[rgba(0,178,169,0.2)] flex items-center justify-center cursor-pointer text-[#00B2A9] hover:bg-[rgba(0,178,169,0.15)] transition-all"
-              >
-                <Check className="w-[14px] h-[14px]" />
-              </button>
-            ) : (
-              <button
-                onClick={handleDescriptFetch}
-                disabled={descriptLoading || !descriptUrl.trim()}
-                className="shrink-0 h-[36px] px-[14px] rounded-[10px] bg-gradient-to-r from-[#095DC3] to-[#2896FB] border-none flex items-center gap-[6px] cursor-pointer text-white text-[11px] font-semibold transition-all hover:shadow-[0_4px_16px_rgba(40,150,251,0.3)] disabled:opacity-40 disabled:cursor-not-allowed"
-              >
-                {descriptLoading ? (
-                  <Loader2 className="w-[13px] h-[13px] animate-spin" />
-                ) : (
-                  <>
-                    <Sparkles className="w-[12px] h-[12px]" />
-                    Fetch
-                  </>
-                )}
-              </button>
-            )}
-          </div>
-          {descriptError && (
-            <div className="mt-[6px] text-[10px] text-[#FF6B6B] font-medium">{descriptError}</div>
-          )}
-          {descriptLoaded && (
-            <div className="mt-[6px] text-[10px] text-[#00B2A9] font-medium flex items-center gap-[4px]">
-              <Check className="w-[10px] h-[10px]" />
-              Title & thumbnail loaded from Descript
-            </div>
-          )}
+          <label className="tl-f"><span>Supporting text</span>
+            <input value={subtext} onChange={e => setSubtext(e.target.value)} placeholder="Supporting text..." maxLength={40} />
+          </label>
         </div>
 
-        <div className="flex flex-col gap-[12px] py-[8px] pb-[20px]">
-          <div className="flex flex-col">
-            <label className="text-[12.5px] font-semibold tracking-[-0.1px] text-[#B4BFD0] mb-[8px] flex items-center justify-between">
-              Headline
-              <span className="text-[10px] font-medium text-[#475569] normal-case tracking-normal">{wordCount} words</span>
-            </label>
-            <input 
-              type="text"
-              value={headline}
-              onChange={e => setHeadline(e.target.value)}
-              placeholder="Enter bold headline..."
-              maxLength={60}
-              className="w-full py-[14px] px-[18px] bg-[rgba(0,0,0,0.15)] border border-[rgba(255,255,255,0.06)] rounded-[12px] font-['Poppins'] text-[18px] font-bold text-[#E2E8F0] outline-none focus:border-[rgba(0,178,169,0.3)] focus:bg-[rgba(0,0,0,0.25)] placeholder:text-[#475569]"
-            />
-            <div className="flex items-center gap-[6px] mt-[8px]">
-              <span className="text-[12.5px] font-semibold tracking-[-0.1px] text-[#B4BFD0]">Lines:</span>
-              <div className="flex gap-[3px] p-[2px] bg-[rgba(255,255,255,0.04)] rounded-[8px] border border-[rgba(255,255,255,0.06)] flex-1">
-                {(["auto", 1, 2, 3] as const).map(opt => (
-                  <button
-                    key={String(opt)}
-                    onClick={() => setHeadlineMaxLines(opt)}
-                    className={`flex-1 py-[5px] px-[8px] rounded-[6px] text-[11px] font-bold cursor-pointer transition-all border-none ${
-                      headlineMaxLines === opt
-                        ? "bg-[rgba(0,178,169,0.18)] text-[#5EE6DE]"
-                        : "bg-transparent text-[#64748B] hover:text-[#94A3B8]"
-                    }`}
-                  >
-                    {opt === "auto" ? "Auto" : opt}
-                  </button>
-                ))}
-              </div>
-            </div>
-          </div>
-          <div className="flex flex-col">
-            <label className="text-[12.5px] font-semibold tracking-[-0.1px] text-[#B4BFD0] mb-[8px] flex items-center justify-between">
-              Subtext
-            </label>
-            <input 
-              type="text"
-              value={subtext}
-              onChange={e => setSubtext(e.target.value)}
-              placeholder="Supporting text..."
-              maxLength={40}
-              className="w-full py-[10px] px-[14px] bg-[rgba(0,0,0,0.15)] border border-[rgba(255,255,255,0.06)] rounded-[12px] font-inherit text-[13.5px] text-[#E2E8F0] outline-none focus:border-[rgba(0,178,169,0.3)] focus:bg-[rgba(0,0,0,0.25)] placeholder:text-[#475569]"
-            />
-          </div>
-          <div className="flex flex-col">
-            <label className="text-[12.5px] font-semibold tracking-[-0.1px] text-[#B4BFD0] mb-[8px] flex items-center justify-between">
-              Strip Banner
-            </label>
-            <input 
-              type="text"
-              value={stripText}
-              onChange={e => setStripText(e.target.value)}
-              placeholder="e.g. FEATURE UPDATES"
-              maxLength={30}
-              className="w-full py-[10px] px-[14px] bg-[rgba(0,0,0,0.15)] border border-[rgba(255,255,255,0.06)] rounded-[12px] font-['Poppins'] text-[13.5px] font-bold text-[#E2E8F0] uppercase outline-none focus:border-[rgba(0,178,169,0.3)] focus:bg-[rgba(0,0,0,0.25)] placeholder:text-[#475569] placeholder:normal-case placeholder:font-normal"
-            />
-          </div>
-        </div>
-
-        <div className="border-t border-[rgba(255,255,255,0.04)] pt-[16px]">
-          <div className="text-[12.5px] font-semibold tracking-[-0.1px] text-[#B4BFD0] mb-[12px]">Screenshot / Image</div>
-          
-          <input 
-            type="file" 
-            ref={fileInputRef}
-            onChange={handleScreenshotUpload}
-            accept="image/*" 
-            className="hidden" 
-          />
-
-          <div 
-            onClick={() => !screenshotImage && fileInputRef.current?.click()}
-            className={`flex items-center gap-[14px] py-[14px] px-[16px] rounded-[16px] transition-all duration-250 relative overflow-hidden mb-[14px]
-              ${screenshotImage 
-                ? 'border-solid border border-[rgba(0,178,169,0.15)] bg-[rgba(0,178,169,0.04)] cursor-default' 
-                : 'border-dashed border border-[rgba(255,255,255,0.08)] bg-[rgba(255,255,255,0.025)] hover:border-[rgba(0,178,169,0.2)] hover:bg-[rgba(0,178,169,0.03)] cursor-pointer'}`}
-          >
-            <div className={`w-[36px] h-[36px] rounded-[10px] flex items-center justify-center shrink-0
-              ${screenshotImage ? 'bg-[rgba(0,178,169,0.1)]' : 'bg-[rgba(255,255,255,0.04)]'}`}>
-              {screenshotImage 
-                ? <Monitor className="w-[16px] h-[16px] text-[#00B2A9]" />
-                : <UploadCloud className="w-[16px] h-[16px] text-[#64748B]" />
-              }
-            </div>
-            <div className="text-[12.5px] font-medium text-[#94A3B8] flex-1">
-              {screenshotImage ? 'Image uploaded' : 'Upload screenshot or image'}
-              <span className="block text-[10.5px] text-[#64748B] mt-[2px]">
-                {screenshotImage ? 'Renders behind Shaun as a depth layer' : 'PNG, JPG — renders behind Shaun'}
-              </span>
-            </div>
+        <div className="tl-card">
+          <h6><i className="tl-ic"><ImageIcon size={14} /></i>Screenshot style
             {screenshotImage && (
-              <div className="ml-auto flex items-center gap-[4px] shrink-0">
-                <button
-                  onClick={(e) => { e.stopPropagation(); setCropModalImage(screenshotImage); }}
-                  className="w-[24px] h-[24px] border-none bg-[rgba(255,255,255,0.06)] rounded-[6px] text-[#64748B] flex items-center justify-center cursor-pointer hover:bg-[rgba(40,150,251,0.15)] hover:text-[#2896FB] transition-all"
-                  title="Crop image"
-                >
-                  <Crop className="w-[12px] h-[12px]" />
-                </button>
-                <button 
-                  onClick={(e) => { e.stopPropagation(); clearScreenshot(); }}
-                  className="w-[24px] h-[24px] border-none bg-[rgba(255,255,255,0.06)] rounded-[6px] text-[#64748B] flex items-center justify-center cursor-pointer hover:bg-[rgba(255,77,77,0.15)] hover:text-[#FF4D4D] transition-all"
-                >
-                  <X className="w-[12px] h-[12px]" />
-                </button>
-              </div>
+              <span className="tl-hb">
+                <button title="Crop" aria-label="Crop" onClick={() => setCropModalImage(screenshotImage)}><Crop size={15} /></button>
+                <button title="Replace" aria-label="Replace" onClick={() => fileInputRef.current?.click()}><UploadCloud size={15} /></button>
+                <button title="Remove" aria-label="Remove" onClick={clearScreenshot}><Trash2 size={15} /></button>
+              </span>
             )}
-          </div>
-
-          {screenshotImage && (
-            <div className="flex flex-col gap-[14px] animate-in fade-in duration-300">
-              <div>
-                <div className="text-[11px] font-medium text-[#64748B] mb-[6px]">Style</div>
-                <div className="grid grid-cols-4 gap-[4px]">
-                  {(["glow", "float", "neon", "minimal"] as const).map((s) => (
-                    <button
-                      key={s}
-                      onClick={() => setScreenshotStyle(s)}
-                      className={`py-[6px] px-[4px] rounded-[8px] text-[9px] font-semibold border cursor-pointer transition-all capitalize ${
-                        screenshotStyle === s
-                          ? "bg-[rgba(0,178,169,0.15)] border-[rgba(0,178,169,0.3)] text-[#00B2A9]"
-                          : "bg-[rgba(255,255,255,0.03)] border-[rgba(255,255,255,0.06)] text-[#64748B] hover:text-[#94A3B8] hover:border-[rgba(255,255,255,0.1)]"
-                      }`}
-                    >
-                      {s}
-                    </button>
-                  ))}
-                </div>
-              </div>
-              <div className="flex gap-[14px]">
-                <div className="flex-1">
-                  <div className="flex justify-between text-[11px] font-medium text-[#64748B] mb-[6px]">
-                    Opacity <span className="font-semibold text-[#94A3B8]">{screenshotOpacity}%</span>
-                  </div>
-                  <input 
-                    type="range" min="10" max="100" value={screenshotOpacity}
-                    onChange={e => setScreenshotOpacity(Number(e.target.value))}
-                    className="w-full h-[4px] rounded-[4px] bg-[rgba(255,255,255,0.06)] outline-none appearance-none"
-                  />
-                </div>
-                <div className="flex-1">
-                  <div className="flex justify-between text-[11px] font-medium text-[#64748B] mb-[6px]">
-                    Scale <span className="font-semibold text-[#94A3B8]">{screenshotScale}%</span>
-                  </div>
-                  <input 
-                    type="range" min="30" max="120" value={screenshotScale}
-                    onChange={e => setScreenshotScale(Number(e.target.value))}
-                    className="w-full h-[4px] rounded-[4px] bg-[rgba(255,255,255,0.06)] outline-none appearance-none"
-                  />
-                </div>
-              </div>
-
-              <div className="flex gap-[14px]">
-                <div className="flex-1">
-                  <div className="flex justify-between text-[11px] font-medium text-[#64748B] mb-[6px]">
-                    Radius <span className="font-semibold text-[#94A3B8]">{screenshotRadius}px</span>
-                  </div>
-                  <input 
-                    type="range" min="0" max="40" value={screenshotRadius}
-                    onChange={e => setScreenshotRadius(Number(e.target.value))}
-                    className="w-full h-[4px] rounded-[4px] bg-[rgba(255,255,255,0.06)] outline-none appearance-none"
-                  />
-                </div>
-              </div>
-              <div className="flex items-center justify-between gap-[10px] text-[12.5px] text-[#8A97AD]">
-                <span>Drag the screenshot on the preview to move it.</span>
-                {(screenshotOffsetX !== 0 || screenshotOffsetY !== 0) && (
-                  <button type="button" onClick={() => { setScreenshotOffsetX(0); setScreenshotOffsetY(0); }} className="text-[12.5px] font-medium text-[#2896FB] bg-transparent border-none p-0 cursor-pointer">Reset position</button>
-                )}
-              </div>
-            </div>
+          </h6>
+          <input type="file" ref={fileInputRef} onChange={handleScreenshotUpload} accept="image/*" className="hidden" />
+          {!screenshotImage && (
+            <button className="tl-drop" onClick={() => fileInputRef.current?.click()}>
+              <UploadCloud size={18} /><span>Upload screenshot or image<small>PNG, JPG. Renders behind Shaun</small></span>
+            </button>
           )}
-
-          <div className="mt-auto pt-[16px]">
-            <DownloadButton onExport={handleExport} isExporting={isExporting} label="Download Current" />
-            <BatchExportQueue
-              queue={batchQueue}
-              onAdd={async () => {
-                const item = await captureToQueue();
-                if (item) setBatchQueue(prev => [...prev, item]);
-              }}
-              onRemove={(id) => setBatchQueue(prev => prev.filter(q => q.id !== id))}
-              onClear={() => setBatchQueue([])}
-              isCapturing={isExporting}
-            />
+          <div className="tl-styles">
+            {STYLE_OPTS.map(st => (
+              <button key={st} className={screenshotStyle === st ? "on" : ""} onClick={() => setScreenshotStyle(st)}>
+                <i className={`tl-mini ${st}`}><b /></i>{st[0].toUpperCase() + st.slice(1)}
+              </button>
+            ))}
           </div>
+          <div className="tl-range"><div><span>Opacity</span><b>{screenshotOpacity}%</b></div>
+            <input type="range" min="10" max="100" value={screenshotOpacity} onChange={e => setScreenshotOpacity(Number(e.target.value))} /></div>
+          <div className="tl-range"><div><span>Size</span><b>{screenshotScale}%</b></div>
+            <input type="range" min="30" max="120" value={screenshotScale} onChange={e => setScreenshotScale(Number(e.target.value))} /></div>
+          <div className="tl-range"><div><span>Corners</span><b>{screenshotRadius}</b></div>
+            <input type="range" min="0" max="40" value={screenshotRadius} onChange={e => setScreenshotRadius(Number(e.target.value))} /></div>
+          {(screenshotOffsetX !== 0 || screenshotOffsetY !== 0) && (
+            <button className="tl-link" onClick={() => { setScreenshotOffsetX(0); setScreenshotOffsetY(0); }}>Reset screenshot position</button>
+          )}
+        </div>
+
+        <div className="tl-card">
+          <h6><i className="tl-ic"><UserIcon size={14} /></i>Shaun
+            <span className="tl-hb"><button title="Reset position" aria-label="Reset position" onClick={resetShaunPosition}><RotateCcw size={15} /></button></span>
+          </h6>
+          <div className="tl-seg3">
+            {[{ label: "Left", x: 22, y: 50 }, { label: "Center", x: 50, y: 50 }, { label: "Right", x: 75, y: 50 }].map(p => (
+              <button key={p.label} className={Math.abs(shaunX - p.x) < 5 && Math.abs(shaunY - p.y) < 5 ? "on" : ""} onClick={() => { setShaunX(p.x); setShaunY(p.y); }}>{p.label}</button>
+            ))}
+          </div>
+          <div className="tl-range"><div><span>Size</span><b>{shaunScale}%</b></div>
+            <input type="range" min="40" max="150" value={shaunScale} onChange={e => setShaunScale(Number(e.target.value))} /></div>
+        </div>
+
+        <div className="tl-card">
+          <h6><i className="tl-ic"><Layers size={14} /></i>Queue</h6>
+          <BatchExportQueue
+            queue={batchQueue}
+            onAdd={async () => {
+              const item = await captureToQueue();
+              if (item) setBatchQueue(prev => [...prev, item]);
+            }}
+            onRemove={(id) => setBatchQueue(prev => prev.filter(q => q.id !== id))}
+            onClear={() => setBatchQueue([])}
+            isCapturing={isExporting}
+          />
         </div>
       </div>
 
-      <LivePreview>
+      {/* ---------- center: canvas first ---------- */}
+      <div className="tl-center">
+        <div className="tl-top">
+          {modeSwitch}
+          <div className="tl-dl"><DownloadButton onExport={handleExport} isExporting={isExporting} label="Download" /></div>
+        </div>
+
+        <div className="tl-stage">
+          <div className="tl-magic">
+            <Sparkles size={16} className="tl-mi" />
+            <input
+              value={descriptUrl}
+              onChange={e => { setDescriptUrl(e.target.value); setDescriptLoaded(false); setDescriptError(null); }}
+              onKeyDown={e => { if (e.key === "Enter") handleDescriptFetch(); }}
+              placeholder="Paste a Descript link and we fill everything in…"
+              disabled={descriptLoading}
+            />
+            {descriptLoaded ? (
+              <button className="tl-mb ok" onClick={clearDescript}><Check size={14} />Filled</button>
+            ) : (
+              <button className="tl-mb" onClick={handleDescriptFetch} disabled={descriptLoading || !descriptUrl.trim()}>
+                {descriptLoading ? <Loader2 size={14} className="animate-spin" /> : <WandSparkles size={14} />}Auto-fill
+              </button>
+            )}
+          </div>
+          {descriptError && <div className="tl-msg err">{descriptError}</div>}
+          {descriptLoaded && <div className="tl-msg">Title and screenshot loaded from Descript</div>}
+
+          <div className="tl-canvas" data-output="">
             <div ref={previewRef} data-output="" data-export-preview data-export-name={(() => { const d = new Date(); const datePart = `${d.getMonth()+1}/${d.getDate()}/${String(d.getFullYear()).slice(-2)}`; return headline.trim() ? `${headline.trim()} ${datePart}` : `Shaun Thumbnail ${datePart}`; })()} className={`w-full max-w-[720px] aspect-video relative overflow-hidden shadow-[0_16px_60px_rgba(0,0,0,0.4)] font-['Poppins'] ${activeImage ? 'cursor-grab' : ''} ${isDragging ? '!cursor-grabbing' : ''}`}>
               
               <img 
@@ -696,7 +484,22 @@ export function ShaunWorkspace() {
                 </div>
               )}
             </div>
-      </LivePreview>
+          </div>
+          <div className="tl-hint"><Move size={13} />Drag Shaun or the screenshot on the thumbnail to move them</div>
+
+          <div className="tl-dock">
+            <span>Shaun</span>
+            <div>
+              {SHAUN_IMAGES.map((img, i) => (
+                <button key={img} className={activeImage === img ? "on" : ""} onClick={() => setActiveImage(img)} aria-label={`Pose ${i + 1}`}>
+                  <img src={`${BASE_URL}${img}`} alt="" />
+                  {activeImage === img && <i><Check size={10} strokeWidth={3} /></i>}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
 
       {cropModalImage && (
         <CropModal

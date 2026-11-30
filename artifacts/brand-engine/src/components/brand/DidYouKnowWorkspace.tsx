@@ -292,7 +292,7 @@ export function DidYouKnowWorkspace() {
   return (
     <div className="flex flex-col md:flex-row flex-1 overflow-hidden p-0 gap-0">
 
-      <div className="w-full md:w-[380px] md:min-w-[380px] overflow-y-auto pt-[20px] px-[16px] md:px-[28px] pb-[28px] border-b md:border-b-0 md:border-r border-[rgba(255,255,255,0.06)] flex flex-col max-h-[50vh] md:max-h-none">
+      <div className="ui-form w-full md:w-[380px] md:min-w-[380px] overflow-y-auto pt-[20px] px-[16px] md:px-[28px] pb-[28px] border-b md:border-b-0 md:border-r border-[rgba(255,255,255,0.06)] flex flex-col max-h-[50vh] md:max-h-none">
 
         <div className="pt-[10px] pb-[16px]">
           <div className="text-[12.5px] font-semibold tracking-[-0.1px] text-[#B4BFD0] mb-[12px]">Select Person</div>

@@ -2355,7 +2355,7 @@ export function TemplatesWorkspace({ seedPrompt, onConsumeSeed, autoRun }: { see
   return (
     <div className="flex flex-col md:flex-row flex-1 overflow-hidden p-0 gap-0">
 
-      <div className="w-full md:w-[400px] md:min-w-[400px] overflow-y-auto overflow-x-hidden py-[22px] px-[20px] md:px-[26px] pb-[36px] border-b md:border-b-0 md:border-r border-[rgba(255,255,255,0.04)] flex flex-col gap-[6px] max-h-[50vh] md:max-h-none">
+      <div className="ui-form w-full md:w-[400px] md:min-w-[400px] overflow-y-auto overflow-x-hidden py-[22px] px-[20px] md:px-[26px] pb-[36px] border-b md:border-b-0 md:border-r border-[rgba(255,255,255,0.04)] flex flex-col gap-[6px] max-h-[50vh] md:max-h-none">
         {aiMode ? (
           <>
             <div className="text-[14px] font-bold text-white mb-[1px]">Generate with Claude</div>

@@ -728,7 +728,7 @@ export function SummerOfAiWorkspace({
   return (
     <div className="flex flex-col md:flex-row flex-1 overflow-hidden">
       {/* LEFT — control panel */}
-      <div className="w-full md:w-[400px] md:min-w-[400px] overflow-y-auto overflow-x-hidden py-[22px] px-[20px] md:px-[26px] pb-[40px] border-b md:border-b-0 md:border-r border-white/[0.05] flex flex-col gap-[20px] max-h-[46vh] md:max-h-none">
+      <div className="ui-form w-full md:w-[400px] md:min-w-[400px] overflow-y-auto overflow-x-hidden py-[22px] px-[20px] md:px-[26px] pb-[40px] border-b md:border-b-0 md:border-r border-white/[0.05] flex flex-col gap-[20px] max-h-[46vh] md:max-h-none">
         {/* Theme header */}
         <div className="flex items-center gap-[12px]">
           <div className="w-[46px] h-[46px] rounded-[13px] flex items-center justify-center shrink-0" style={{ background: p.gradient, boxShadow: `0 10px 26px -10px ${p.accent}` }}>

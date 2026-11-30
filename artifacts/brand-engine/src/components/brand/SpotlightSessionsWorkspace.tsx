@@ -112,7 +112,7 @@ export function SpotlightSessionsWorkspace() {
   return (
     <div className="flex flex-col md:flex-row flex-1 overflow-hidden">
       {/* Sidebar */}
-      <div className="w-full md:w-[340px] md:min-w-[340px] shrink-0 border-b md:border-b-0 md:border-r border-white/5 bg-[rgba(255,255,255,0.015)] overflow-y-auto">
+      <div className="ui-form w-full md:w-[340px] md:min-w-[340px] shrink-0 border-b md:border-b-0 md:border-r border-white/5 bg-[rgba(255,255,255,0.015)] overflow-y-auto">
         <div className="p-[20px] flex flex-col gap-[18px]">
 
           {/* Headline */}

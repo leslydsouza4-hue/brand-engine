@@ -241,7 +241,7 @@ export function LandingPageWorkspace() {
   return (
     <div className="flex flex-col md:flex-row flex-1 overflow-hidden p-0 gap-0">
       {/* Left rail */}
-      <div className="w-full md:w-[400px] md:min-w-[400px] overflow-y-auto overflow-x-hidden py-[22px] px-[20px] md:px-[26px] pb-[36px] border-b md:border-b-0 md:border-r border-[rgba(255,255,255,0.04)] flex flex-col gap-[6px] max-h-[50vh] md:max-h-none">
+      <div className="ui-form w-full md:w-[400px] md:min-w-[400px] overflow-y-auto overflow-x-hidden py-[22px] px-[20px] md:px-[26px] pb-[36px] border-b md:border-b-0 md:border-r border-[rgba(255,255,255,0.04)] flex flex-col gap-[6px] max-h-[50vh] md:max-h-none">
         <div className="flex items-center gap-[8px] mb-[1px]">
           <span className="w-[24px] h-[24px] rounded-[7px] flex items-center justify-center bg-gradient-to-br from-[#17D94B] via-[#2896FB] to-[#A855F7] shadow-[0_2px_8px_rgba(40,150,251,0.35)]">
             <FlaskConical className="w-[13px] h-[13px] text-white" strokeWidth={2.5} />

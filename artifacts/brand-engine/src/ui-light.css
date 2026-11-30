@@ -43,32 +43,24 @@
 
 /* ---------- generic remap of the old dark utility classes ---------- */
 /* text */
-:root.ui-light :is([class~="text-white"], [class~="text-zinc-100"], [class~="text-zinc-200"], [class~="text-[#0F172A]"])
-  :not([data-output], [data-output] *):not([class*="bg-[#2896FB]"], [class*="bg-[#00B2A9]"], [class*="bg-[#17D94B]"], [class*="bg-gradient"], [class*="from-["], [class*="bg-red"], [class*="bg-[#1670D6]"], [class*="bg-[#0B1220]"]):not(:is([class*="bg-[#2896FB]"], [class*="bg-[#00B2A9]"], [class*="bg-[#17D94B]"], [class*="bg-gradient"], [class*="from-["], [class*="bg-red"], [class*="bg-[#1670D6]"], [class*="bg-[#0B1220]"], .ui-keep-dark) *) { color: var(--tx); }
-:root.ui-light :is([class~="text-[#E2E8F0]"], [class~="text-[#CBD5E1]"], [class~="text-[#B4BFD0]"], [class~="text-zinc-300"], [class~="text-white/90"], [class~="text-white/80"])
-  :not([data-output], [data-output] *):not(.ui-keep-dark *) { color: var(--tx2); }
-:root.ui-light :is([class~="text-[#94A3B8]"], [class~="text-[#8C9AAE]"], [class~="text-[#8A97AD]"], [class~="text-[#7C8BA5]"], [class~="text-[#A8B3C7]"], [class~="text-zinc-400"], [class~="text-white/70"], [class~="text-white/60"])
-  :not([data-output], [data-output] *):not(.ui-keep-dark *) { color: var(--mu); }
-:root.ui-light :is([class~="text-[#64748B]"], [class~="text-[#475569]"], [class~="text-zinc-500"], [class~="text-white/50"], [class~="text-white/40"])
-  :not([data-output], [data-output] *):not(.ui-keep-dark *) { color: var(--mu2); }
+:root.ui-light :is([class~="text-white"], [class~="text-zinc-100"], [class~="text-zinc-200"], [class~="text-[#0F172A]"]):not([data-output], [data-output] *):not([class*="bg-[#2896FB]"], [class*="bg-[#00B2A9]"], [class*="bg-[#17D94B]"], [class*="bg-gradient"], [class*="from-["], [class*="bg-red"], [class*="bg-[#1670D6]"], [class*="bg-[#0B1220]"]):not(:is([class*="bg-[#2896FB]"], [class*="bg-[#00B2A9]"], [class*="bg-[#17D94B]"], [class*="bg-gradient"], [class*="from-["], [class*="bg-red"], [class*="bg-[#1670D6]"], [class*="bg-[#0B1220]"], .ui-keep-dark) *) { color: var(--tx); }
+:root.ui-light :is([class~="text-[#E2E8F0]"], [class~="text-[#CBD5E1]"], [class~="text-[#B4BFD0]"], [class~="text-zinc-300"], [class~="text-white/90"], [class~="text-white/80"]):not([data-output], [data-output] *):not(.ui-keep-dark *) { color: var(--tx2); }
+:root.ui-light :is([class~="text-[#94A3B8]"], [class~="text-[#8C9AAE]"], [class~="text-[#8A97AD]"], [class~="text-[#7C8BA5]"], [class~="text-[#A8B3C7]"], [class~="text-zinc-400"], [class~="text-white/70"], [class~="text-white/60"]):not([data-output], [data-output] *):not(.ui-keep-dark *) { color: var(--mu); }
+:root.ui-light :is([class~="text-[#64748B]"], [class~="text-[#475569]"], [class~="text-zinc-500"], [class~="text-white/50"], [class~="text-white/40"]):not([data-output], [data-output] *):not(.ui-keep-dark *) { color: var(--mu2); }
 :root.ui-light :is([class~="text-[#7CC8FF]"]):not([data-output], [data-output] *) { color: var(--bd); }
 :root.ui-light :is([class~="text-[#00B2A9]"]):not([data-output], [data-output] *) { color: #00968E; }
 :root.ui-light :is([class~="text-[#FFC328]"], [class~="text-[#FFD000]"]):not([data-output], [data-output] *) { color: #B08900; }
 :root.ui-light :is([class~="text-[#FCA5A5]"], [class~="text-[#FF6B6B]"]):not([data-output], [data-output] *) { color: #D93636; }
 
 /* surfaces: faint white washes become white cards / quiet greys */
-:root.ui-light :is([class~="bg-white/[0.015]"], [class~="bg-white/[0.02]"], [class~="bg-white/[0.025]"], [class~="bg-white/[0.03]"], [class~="bg-white/[0.04]"], [class~="bg-white/[0.05]"], [class~="bg-white/5"], [class~="bg-[rgba(255,255,255,0.015)]"], [class~="bg-[rgba(255,255,255,0.02)]"], [class~="bg-[rgba(255,255,255,0.03)]"], [class~="bg-[rgba(255,255,255,0.04)]"])
-  :not([data-output], [data-output] *) { background-color: #fff; }
-:root.ui-light :is([class~="bg-white/[0.06]"], [class~="bg-white/[0.07]"], [class~="bg-white/[0.08]"], [class~="bg-white/10"], [class~="bg-white/[0.1]"], [class~="bg-white/[0.12]"], [class~="bg-black/20"], [class~="bg-black/30"], [class~="bg-black/40"])
-  :not([data-output], [data-output] *) { background-color: rgba(11,18,32,.05); }
-:root.ui-light :is([class^="bg-[#0"], [class*=" bg-[#0"], [class*="bg-[#18181b]"], [class~="bg-zinc-900"], [class~="bg-zinc-950"], [class~="bg-black"])
-  :not([data-output], [data-output] *):not(.ui-keep-dark, .ui-keep-dark *):not([class*="bg-[#00"], [class*="bg-[#0B1220]"]) { background-color: #fff; }
+:root.ui-light :is([class~="bg-white/[0.015]"], [class~="bg-white/[0.02]"], [class~="bg-white/[0.025]"], [class~="bg-white/[0.03]"], [class~="bg-white/[0.04]"], [class~="bg-white/[0.05]"], [class~="bg-white/5"], [class~="bg-[rgba(255,255,255,0.015)]"], [class~="bg-[rgba(255,255,255,0.02)]"], [class~="bg-[rgba(255,255,255,0.03)]"], [class~="bg-[rgba(255,255,255,0.04)]"]):not([data-output], [data-output] *) { background-color: #fff; }
+:root.ui-light :is([class~="bg-white/[0.06]"], [class~="bg-white/[0.07]"], [class~="bg-white/[0.08]"], [class~="bg-white/10"], [class~="bg-white/[0.1]"], [class~="bg-white/[0.12]"], [class~="bg-black/20"], [class~="bg-black/30"], [class~="bg-black/40"]):not([data-output], [data-output] *) { background-color: rgba(11,18,32,.05); }
+:root.ui-light :is([class^="bg-[#0"], [class*=" bg-[#0"], [class*="bg-[#18181b]"], [class~="bg-zinc-900"], [class~="bg-zinc-950"], [class~="bg-black"]):not([data-output], [data-output] *):not(.ui-keep-dark, .ui-keep-dark *):not([class*="bg-[#00"], [class*="bg-[#0B1220]"]) { background-color: #fff; }
 :root.ui-light :is([class*="hover:bg-white/"]):hover:not([data-output], [data-output] *) { background-color: rgba(11,18,32,.05); }
 :root.ui-light :is([class*="hover:text-white"]):hover:not([data-output], [data-output] *):not([class*="bg-[#2896FB]"], [class*="bg-gradient"], [class*="from-["]) { color: var(--tx); }
 
 /* borders */
-:root.ui-light :is([class*="border-white/"], [class*="border-[rgba(255,255,255"])
-  :not([data-output], [data-output] *) { border-color: var(--line); }
+:root.ui-light :is([class*="border-white/"], [class*="border-[rgba(255,255,255"]):not([data-output], [data-output] *) { border-color: var(--line); }
 
 /* form controls */
 :root.ui-light :is(input, textarea, select):not([type=range], [type=checkbox], [type=radio], [type=color]):not([data-output] *) { color: var(--tx); }
@@ -248,3 +240,23 @@
 .tl-dock button.on { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--b); background: #DCEBFF; }
 .tl-dock button i { position: absolute; top: 4px; right: 4px; width: 16px; height: 16px; border-radius: 50%; background: var(--b); color: #fff; display: grid; place-items: center; }
 @media (max-width: 900px) { .tl-wrap { grid-template-columns: minmax(0,1fr); overflow-y: auto; } .tl-side { order: 2; border-right: 0; overflow: visible; } .tl-center { order: 1; } }
+
+/* ---------- old form columns -> v15 card style (all tools) ---------- */
+:root.ui-light .ui-form { background: rgba(247,250,255,.55); padding: 16px !important; gap: 12px; }
+:root.ui-light .ui-form > div:not(:empty):not(.hidden) { background: #fff; border: 1px solid rgba(11,18,32,.06) !important; border-radius: 16px; padding: 14px !important; box-shadow: 0 1px 2px rgba(20,50,110,.04); }
+:root.ui-light .ui-form > div[class*="mt-auto"] { margin-top: 0; }
+/* section titles */
+:root.ui-light .ui-form [class*="text-[12.5px]"][class*="font-semibold"]:not([data-output] *) { font-size: 13px; color: var(--tx); letter-spacing: -.01em; }
+:root.ui-light .ui-form label[class*="text-[12.5px]"]:not([data-output] *), :root.ui-light .ui-form [class*="text-[11px]"][class*="font-medium"]:not([data-output] *) { color: var(--mu); }
+/* inputs: soft grey fields, white + blue ring on focus (like the Shaun mock) */
+:root.ui-light .ui-form :is(input[type=text], input:not([type]), input[type=url], input[type=email], input[type=number], textarea, select):not([data-output] *) {
+  background: #F6F8FC !important; border-color: transparent !important; border-radius: 12px; color: var(--tx); font-family: Inter, sans-serif; }
+:root.ui-light .ui-form :is(input, textarea, select):focus:not([data-output] *) { background: #fff !important; border-color: rgba(40,150,251,.45) !important; box-shadow: 0 0 0 3px rgba(40,150,251,.1); }
+/* gradient / blue action buttons inside forms -> navy primary */
+:root.ui-light .ui-form button[class*="bg-gradient"]:not([data-output] *) { background-image: none !important; background-color: var(--nv) !important; box-shadow: none !important; color: #fff; }
+:root.ui-light .ui-form button[class*="bg-gradient"] *:not([data-output] *) { color: #fff; }
+/* sliders */
+:root.ui-light .ui-form input[type=range]:not([data-output] *) { -webkit-appearance: none; appearance: none; height: 4px; border-radius: 4px; background: #E6ECF5 !important; }
+:root.ui-light .ui-form input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; border-radius: 50%; background: #fff; border: 2px solid var(--b); box-shadow: 0 1px 4px rgba(20,50,110,.3); cursor: pointer; }
+/* selected chips: blue ring like the mock */
+:root.ui-light .ui-form button[class*="border-[#2896FB]"]:not([data-output] *) { background: #F1F7FF; box-shadow: 0 0 0 3px rgba(40,150,251,.12); }

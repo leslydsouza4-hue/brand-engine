@@ -353,7 +353,7 @@ Deep navy gradient background with a soft green glow orb behind the center card.
   },
 ];
 
-export function TemplatesWorkspace({ seedPrompt, onConsumeSeed }: { seedPrompt?: string | null; onConsumeSeed?: () => void } = {}) {
+export function TemplatesWorkspace({ seedPrompt, onConsumeSeed, autoRun }: { seedPrompt?: string | null; onConsumeSeed?: () => void; autoRun?: boolean } = {}) {
   const { isExporting, handleExport } = useExport();
   const [activeCategory, setActiveCategory] = useState(CATEGORIES[0]);
   const [activeSize, setActiveSize] = useState(CATEGORIES[0].sizes[0]);
@@ -424,10 +424,12 @@ export function TemplatesWorkspace({ seedPrompt, onConsumeSeed }: { seedPrompt?:
 
   const [aiMode, setAiMode] = useState(true);
   const [aiPrompt, setAiPrompt] = useState("");
+  const pendingRun = useRef(false);
   // Receive a prompt handed off from Brand Brain (or anywhere upstream).
   useEffect(() => {
     if (seedPrompt && seedPrompt.trim()) {
       setAiPrompt(seedPrompt);
+      pendingRun.current = !!autoRun;
       onConsumeSeed?.();
       // Scroll the prompt textarea into view so the user sees the handoff.
       requestAnimationFrame(() => {
@@ -2344,6 +2346,12 @@ export function TemplatesWorkspace({ seedPrompt, onConsumeSeed }: { seedPrompt?:
   const effectiveVpos = textVpos || defaultVpos;
   const effectiveStyle = textStyle || activeTemplate?.textStyle || "bold";
 
+  // Prompt sent from the Craft Magic start screen: generate straight away.
+  useEffect(() => {
+    if (pendingRun.current && aiPrompt.trim()) { pendingRun.current = false; handleGenerateAI(); }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [aiPrompt]);
+
   return (
     <div className="flex flex-col md:flex-row flex-1 overflow-hidden p-0 gap-0">
 
@@ -3501,7 +3509,7 @@ export function TemplatesWorkspace({ seedPrompt, onConsumeSeed }: { seedPrompt?:
           <AnimatePresence mode="wait">
             {activeTemplate ? (
               <motion.div
-                ref={previewRef}
+                ref={previewRef} data-output=""
                 key={activeTemplate.id}
                 data-export-preview
                 initial={{ opacity: 0, scale: 0.97 }}

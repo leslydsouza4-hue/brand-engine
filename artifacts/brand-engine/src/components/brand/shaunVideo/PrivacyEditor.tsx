@@ -137,7 +137,7 @@ export function PrivacyEditor(p: Props) {
               }}
               onPointerCancel={() => { dragRef.current = null; setDraft(null); }}
             >
-              <canvas ref={canvasRef} className="absolute inset-0 w-full h-full block pointer-events-none" />
+              <canvas ref={canvasRef} data-output="" className="absolute inset-0 w-full h-full block pointer-events-none" />
               {!size && <div className="absolute inset-0 flex items-center justify-center"><Loader2 className="w-[20px] h-[20px] animate-spin text-[#00B2A9]" /></div>}
               {shownBlurs.map(({ b, i }) => overlay(b, `b${i}`, "border-[2px] border-dashed border-[rgba(255,255,255,0.75)] bg-[rgba(255,255,255,0.1)]", `Blur ${i + 1}`))}
               {suggestions.map((b, i) => time >= b.start && time < b.end ? overlay(b, `s${i}`, auto.picked[i] ? "border-[2px] border-[#00B2A9] bg-[rgba(0,178,169,0.18)]" : "border-[2px] border-dotted border-[#FBBF24] bg-[rgba(251,191,36,0.1)]", `Found ${i + 1}`) : null)}

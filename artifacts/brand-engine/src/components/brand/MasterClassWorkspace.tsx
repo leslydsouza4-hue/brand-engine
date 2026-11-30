@@ -1879,7 +1879,7 @@ export function MasterClassWorkspace() {
       <div className="flex-1 flex flex-col overflow-hidden min-h-0 min-w-0">
         {!showGallery ? (
           <LivePreview>
-            <div {...photoDrag} className="w-full h-full max-w-[640px] flex items-center justify-center min-h-0" ref={previewRef}>
+            <div {...photoDrag} className="w-full h-full max-w-[640px] flex items-center justify-center min-h-0" ref={previewRef} data-output="">
               <TemplatePreview config={currentConfig} headline={headline} subheadline={subheadline} dateText={dateText} guestName={guestName} guestRole={guestRole} personImage={personImage} imgSettings={imgSettings} />
             </div>
           </LivePreview>

@@ -219,7 +219,7 @@ export function VideoStage(p: Props) {
         </div>
         {splitMode && (
           <>
-            <canvas ref={canvasRef} data-testid="canvas-split-preview" className="absolute inset-0 w-full h-full pointer-events-none" />
+            <canvas ref={canvasRef} data-output="" data-testid="canvas-split-preview" className="absolute inset-0 w-full h-full pointer-events-none" />
             <div
               data-testid="split-drag-surface"
               className={`absolute inset-0 select-none ${panDragging ? "cursor-grabbing" : p.onSplitChange ? "cursor-grab" : ""}`}

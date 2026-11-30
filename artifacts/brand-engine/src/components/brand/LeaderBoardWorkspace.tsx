@@ -230,7 +230,7 @@ export function LeaderBoardWorkspace() {
       {/* Preview */}
       <LivePreview>
         <div
-          ref={previewRef}
+          ref={previewRef} data-output=""
           data-export-preview
           data-export-name={board === "rising" ? "Rising Affiliate Leaderboard" : "Leader Board"}
           className="relative rounded-[14px] overflow-hidden shadow-[0_30px_80px_rgba(0,0,0,0.55)] w-full"

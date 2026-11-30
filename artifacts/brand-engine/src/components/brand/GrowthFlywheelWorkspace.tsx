@@ -469,7 +469,7 @@ export function GrowthFlywheelWorkspace() {
       {/* RIGHT PREVIEW AREA — shared LivePreview frame */}
       <LivePreview>
         <div
-          ref={stageRef}
+          ref={stageRef} data-output=""
           className="w-full h-full flex items-center justify-center"
         >
           <div
@@ -480,7 +480,7 @@ export function GrowthFlywheelWorkspace() {
             }}
           >
           <div
-            ref={previewRef}
+            ref={previewRef} data-output=""
             style={{
               width: SLIDE_W,
               height: SLIDE_H,

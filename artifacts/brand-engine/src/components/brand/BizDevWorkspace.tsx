@@ -814,7 +814,7 @@ export function BizDevWorkspace() {
       <div className="flex-1 flex flex-col overflow-hidden">
         {!showGallery ? (
           <LivePreview>
-            <div {...photoDrag} className="w-full max-w-[560px]" ref={previewRef}>
+            <div {...photoDrag} className="w-full max-w-[560px]" ref={previewRef} data-output="">
               <TemplatePreview config={currentConfig} headline={headline} dateText={dateText} guestName={guestName} ctaText={ctaText} personImage={personImage} imgSettings={imgSettings} pillSettings={pillSettings} onPillDrag={handlePillDragStart} isDraggingPill={isDraggingPill} />
             </div>
           </LivePreview>

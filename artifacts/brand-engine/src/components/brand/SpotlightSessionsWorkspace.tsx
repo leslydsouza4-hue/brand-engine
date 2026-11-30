@@ -247,7 +247,7 @@ export function SpotlightSessionsWorkspace() {
       {/* Preview */}
       <LivePreview>
         <div
-          ref={previewRef}
+          ref={previewRef} data-output=""
           data-session-preview
           data-export-preview
           data-export-name="Spotlight Sessions"

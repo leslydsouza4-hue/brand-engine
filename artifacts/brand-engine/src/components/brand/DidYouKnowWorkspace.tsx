@@ -624,7 +624,7 @@ export function DidYouKnowWorkspace() {
 
       <LivePreview>
         <div
-          ref={previewRef}
+          ref={previewRef} data-output=""
           data-session-preview
           data-export-preview
           data-export-name={(() => { const d = new Date(); const datePart = `${d.getMonth()+1}/${d.getDate()}/${String(d.getFullYear()).slice(-2)}`; const t = (headlineWhite || headlineHighlight).trim(); return t ? `Did You Know - ${t.substring(0,40)} ${datePart}` : `Did You Know Thumbnail ${datePart}`; })()}

@@ -910,7 +910,7 @@ function EmailPreview({ email, index, isActive, isExporting, onSelect, onPatch, 
         {/* Preview wrapper — visually rounded but the export target is sharp */}
         <div className="relative overflow-hidden rounded-b-[16px]">
         <div
-          ref={previewRef}
+          ref={previewRef} data-output=""
           data-export-preview
           data-export-name={exportName}
           className="relative w-full overflow-hidden"

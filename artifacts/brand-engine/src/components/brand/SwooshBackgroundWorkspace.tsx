@@ -990,7 +990,7 @@ export function SwooshBackgroundWorkspace() {
           PNG via its data-template-id="swoosh-bg". */}
       <div className="flex-1 flex flex-col overflow-hidden min-h-0 min-w-0">
         <LivePreview>
-          <div className="w-full h-full flex flex-col items-center min-h-0 gap-[12px]" ref={previewRef}>
+          <div className="w-full h-full flex flex-col items-center min-h-0 gap-[12px]" ref={previewRef} data-output="">
             <div className="text-[12.5px] font-semibold tracking-[-0.1px] text-[#94A3B8]">
               Preview · {PREVIEW_W}×{PREVIEW_H}
             </div>

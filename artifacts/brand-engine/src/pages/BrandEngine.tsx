@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { Sidebar } from "@/components/brand/Sidebar";
 import { Toolbar } from "@/components/brand/Toolbar";
+import { CraftStart } from "@/components/brand/CraftStart";
 import { TemplatesWorkspace } from "@/components/brand/TemplatesWorkspace";
 import { ShaunWorkspace } from "@/components/brand/ShaunWorkspace";
 import { ZoomWorkspace } from "@/components/brand/ZoomWorkspace";
@@ -62,6 +63,7 @@ function BrandEngineInner({
   sidebarOpen,
   setSidebarOpen,
   craftSeedPrompt,
+  craftAutoRun,
   sendToCraft,
   setCraftSeedPrompt,
   brandMode,
@@ -71,6 +73,14 @@ function BrandEngineInner({
   themeVars,
 }: any) {
   const { navigateWorkspace } = useSessions();
+  // Light UI lives on <html> so portalled popovers/dialogs pick it up too.
+  useEffect(() => {
+    document.documentElement.classList.add("ui-light");
+    return () => document.documentElement.classList.remove("ui-light");
+  }, []);
+  // Craft Magic opens on the empty prompt screen until something is sent (or the editor is opened).
+  const [craftStarted, setCraftStarted] = useState(false);
+  const showCraftStart = currentMode === "templates" && !craftStarted;
   const previousWorkspace = useRef(brandMode === "levelup26" ? "image-library" : brandMode === "summer-of-ai" ? "summer-sun-drunk" : "templates");
   useEffect(() => {
     if (currentMode !== "saved-sessions") previousWorkspace.current = currentMode;
@@ -83,7 +93,7 @@ function BrandEngineInner({
   useEffect(() => {
     const onHashChange = (e: HashChangeEvent) => {
       const h = window.location.hash.replace("#", "");
-      const targetMode = VALID_MODES.includes(h) ? h : "home";
+      const targetMode = VALID_MODES.includes(h) && h !== "home" ? h : "templates";
       if (targetMode === currentMode) return;
       
       if (!navigateWorkspace(targetMode)) {
@@ -105,7 +115,7 @@ function BrandEngineInner({
     
     let target = currentMode;
     if (brandMode === "levelup26" && notLu.includes(currentMode)) target = "image-library";
-    if (brandMode === "highlevel" && notHl.includes(currentMode)) target = "home";
+    if (brandMode === "highlevel" && (notHl.includes(currentMode) || currentMode === "home")) target = "templates";
     if (brandMode === "summer-of-ai" && !summerOnly.includes(currentMode) && currentMode !== "saved-sessions" && currentMode !== "home") target = "summer-sun-drunk";
     
     if (target !== currentMode) {
@@ -114,14 +124,13 @@ function BrandEngineInner({
   }, [brandMode, currentMode, navigateWorkspace]);
 
   return (
-    <div data-brand-mode={brandMode} className="flex h-dvh w-full min-w-0 overflow-hidden relative brand-app-bg" style={themeVars}>
-      <div className="absolute inset-0 brand-app-noise pointer-events-none z-0"></div>
-      
-      <div className="w-0 md:w-[240px] shrink-0 overflow-visible">
-        <Sidebar currentMode={currentMode} setMode={navigateWorkspace} summerSection={summerSection} setSummerSection={setSummerSection} mobileOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
-      </div>
-      
-      <div className="flex-1 min-w-0 flex flex-col overflow-hidden relative z-[1]">
+    <div data-brand-mode={brandMode} className="ui-shell" style={themeVars}>
+      <Sidebar currentMode={currentMode} setMode={navigateWorkspace} summerSection={summerSection} setSummerSection={setSummerSection} mobileOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
+
+      <main className="ui-panel">
+        {showCraftStart ? (
+          <CraftStart onSend={(p) => { setCraftStarted(true); sendToCraft(p, true); }} onSkip={() => setCraftStarted(true)} />
+        ) : (
         <Toolbar
           onMenuToggle={() => setSidebarOpen(true)}
           mode={currentMode}
@@ -129,6 +138,7 @@ function BrandEngineInner({
             ? <SaveSessionToolbar workspaceType={currentMode} onOpenLibrary={() => navigateWorkspace("saved-sessions")} />
             : null}
         />
+        )}
 
         {currentMode === "home" && <HomeWorkspace onOpen={navigateWorkspace} onPrompt={sendToCraft} />}
 
@@ -141,7 +151,7 @@ function BrandEngineInner({
         )}
 
         {currentMode === "brand-brain" && <BrandBrainWorkspace onSendToCraft={sendToCraft} />}
-        {currentMode === "templates" && <TemplatesWorkspace seedPrompt={craftSeedPrompt} onConsumeSeed={() => setCraftSeedPrompt(null)} />}
+        {currentMode === "templates" && !showCraftStart && <TemplatesWorkspace seedPrompt={craftSeedPrompt} autoRun={craftAutoRun} onConsumeSeed={() => setCraftSeedPrompt(null)} />}
         {currentMode === "landing-page" && <LandingPageWorkspace />}
         {currentMode === "shaun-thumbnails" && <ShaunWorkspace />}
         {currentMode === "content-army" && <ContentArmyWorkspace />}
@@ -178,7 +188,7 @@ function BrandEngineInner({
         {currentMode === "summer-sun-drunk" && <SummerOfAiWorkspace themeId="sun-drunk" section={summerSection} />}
         {currentMode === "summer-electric" && <SummerOfAiWorkspace themeId="electric" section={summerSection} />}
         {currentMode === "summer-feral" && <SummerOfAiWorkspace themeId="feral" section={summerSection} />}
-      </div>
+      </main>
       {showIntro && brandMode === "highlevel" && (
         <WelcomeIntro onDismiss={() => setShowIntro(false)} />
       )}
@@ -189,7 +199,7 @@ function BrandEngineInner({
 export default function BrandEngine() {
   const parseHash = () => {
     const h = window.location.hash.replace("#", "");
-    return VALID_MODES.includes(h) ? h : "home";
+    return VALID_MODES.includes(h) && h !== "home" ? h : "templates";
   };
   const [currentMode, _setCurrentMode] = useState(() => parseHash());
   const [summerSection, setSummerSection] = useState<SummerSection>("emailers");
@@ -214,7 +224,9 @@ export default function BrandEngine() {
     return () => window.removeEventListener("brand-engine:replay-intro", onReplay);
   }, []);
 
-  const sendToCraft = (prompt: string) => {
+  const [craftAutoRun, setCraftAutoRun] = useState(false);
+  const sendToCraft = (prompt: string, autoRun = false) => {
+    setCraftAutoRun(autoRun);
     setCraftSeedPrompt(prompt);
     setCurrentMode("templates");
   };
@@ -225,7 +237,7 @@ export default function BrandEngine() {
   // can opt into the live brand palette via var(--brand-*) without each
   // component having to import the theme object.
   const themeVars: React.CSSProperties = {
-    background: activeTheme.bgDeep,
+    // background comes from the light shell (ui-light.css)
     ['--brand-primary' as never]: activeTheme.primary,
     ['--brand-accent' as never]: activeTheme.accent,
     ['--brand-cta' as never]: activeTheme.cta,
@@ -252,6 +264,7 @@ export default function BrandEngine() {
         sidebarOpen={sidebarOpen}
         setSidebarOpen={setSidebarOpen}
         craftSeedPrompt={craftSeedPrompt}
+        craftAutoRun={craftAutoRun}
         sendToCraft={sendToCraft}
         setCraftSeedPrompt={setCraftSeedPrompt}
         brandMode={brandMode}

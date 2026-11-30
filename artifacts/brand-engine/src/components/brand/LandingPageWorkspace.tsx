@@ -485,7 +485,7 @@ export function LandingPageWorkspace() {
           </div>
         </div>
 
-        <div ref={previewWrapRef} className="flex-1 overflow-auto p-[16px]">
+        <div ref={previewWrapRef} data-output="" className="flex-1 overflow-auto p-[16px]">
           {!html && !loading && (
             <div className="h-full flex flex-col items-center justify-center text-center px-[40px]">
               <div className="w-[64px] h-[64px] rounded-[16px] bg-gradient-to-br from-[rgba(23,217,75,0.15)] via-[rgba(40,150,251,0.12)] to-[rgba(168,85,247,0.10)] border border-[rgba(40,150,251,0.20)] flex items-center justify-center mb-[18px]">

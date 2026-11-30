@@ -531,7 +531,7 @@ export function PartnerHeroWorkspace() {
         ) : (
           <div className="relative w-full h-full flex items-center justify-center p-[24px]">
             <canvas
-              ref={canvasRef}
+              ref={canvasRef} data-output=""
               width={W}
               height={H}
               className="w-full h-auto block object-contain cursor-grab active:cursor-grabbing"

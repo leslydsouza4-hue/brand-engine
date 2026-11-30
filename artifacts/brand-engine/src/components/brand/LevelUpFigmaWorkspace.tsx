@@ -248,14 +248,14 @@ export function LevelUpFigmaWorkspace({ category, social = false }: { category: 
         <p data-testid="warning-lu26-source-font" className="text-[11px] text-amber-200/80 mb-3">Source typography cannot be reproduced exactly: the licensed Monument Extended font file and verified 2026 font specifications were not supplied. Preview and PNG use available fallback fonts.</p>
         {manifestError && <p role="alert" className="text-[11px] text-amber-300 mb-3">{manifestError}</p>}
         {exportError && <p role="alert" className="text-red-300 text-xs mb-3">{exportError}</p>}
-        <div ref={previewRef} className="rounded-[16px] border border-white/[0.07] bg-[#030b17] min-h-[320px] flex items-center justify-center p-4 overflow-hidden">
+        <div ref={previewRef} data-output="" className="rounded-[16px] border border-white/[0.07] bg-[#030b17] min-h-[320px] flex items-center justify-center p-4 overflow-hidden">
           <div data-session-preview style={{ width: layout.width * previewScale, height: layout.height * previewScale, flexShrink: 0, overflow: "hidden" }}>
             <div style={{ transform: `scale(${previewScale})`, transformOrigin: "top left" }}><LevelUpFigmaCanvas layout={layout} edits={edits} /></div>
           </div>
         </div>
       </main>
     </div>
-    <div aria-hidden style={{ position: "fixed", left: -100000, top: 0, pointerEvents: "none" }}><div ref={exportRef}><LevelUpFigmaCanvas layout={layout} edits={edits} /></div></div>
+    <div aria-hidden style={{ position: "fixed", left: -100000, top: 0, pointerEvents: "none" }}><div ref={exportRef} data-output=""><LevelUpFigmaCanvas layout={layout} edits={edits} /></div></div>
     {picker !== null && <div role="dialog" aria-label="Choose LevelUp photo" className="fixed inset-0 z-[100] bg-black/80 p-4 flex items-center justify-center" onClick={() => { imageRun.current++; setPicker(null); }}><div onClick={e => e.stopPropagation()} className="w-full max-w-3xl max-h-[85vh] bg-[#0b1930] border border-white/10 rounded-[16px] p-5 flex flex-col">
       <div className="flex items-center justify-between mb-4"><h2 className="font-bold text-[16px]">Choose a photo</h2><button data-testid="button-close-lu26-picker" aria-label="Close picker" onClick={() => { imageRun.current++; setPicker(null); }}><X size={20} /></button></div>
       <label className="flex items-center gap-2 border border-white/10 rounded-[9px] px-3 mb-3"><Search size={16} /><input data-testid="input-search-lu26-photos" value={search} onChange={e => setSearch(e.target.value)} placeholder="Search sourced LevelUp portraits and Drive images" className="bg-transparent p-3 text-sm flex-1 outline-none" /></label>

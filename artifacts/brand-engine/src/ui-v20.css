@@ -652,3 +652,4 @@
 .cmo { height: 100vh; display: flex; flex-direction: column; padding: 14px; }
 .cmo .cs { flex: 1; min-height: 0; }
 .cmo-start { position: relative; flex: 1; border-radius: 26px; overflow: hidden; }
+.cmo > :not(.ui-aurora) { position: relative; z-index: 1; }

@@ -88,7 +88,7 @@ export function CraftStart({ onSend, onSkip, onBrowse, motion = false }: { motio
             <button className="send" disabled={!value.trim()} onClick={send} aria-label="Craft it"><ArrowUp size={18} /></button>
           </div>
         </div>
-        <div className="cm-posts" role="radiogroup" aria-label="Start from a style">
+        {!motion && <div className="cm-posts" role="radiogroup" aria-label="Start from a style">
           {FEATURED.map((d) => {
             const on = tpl === d.template;
             return (
@@ -98,7 +98,7 @@ export function CraftStart({ onSend, onSkip, onBrowse, motion = false }: { motio
               </button>
             );
           })}
-        </div>
+        </div>}
       </div>
     </div>
   );

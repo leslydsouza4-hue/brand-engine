@@ -9,7 +9,7 @@ import { H, HIGHLY_POSES, SAMPLE, TEMPLATES, W, newId, type CraftDoc, type Craft
 import { getFontEmbedCSS } from "../fontEmbed";
 import { ModelPicker } from "./ModelPicker";
 import { AnimateDialog } from "./AnimateDialog";
-import { Film } from "lucide-react";
+import { Film, Pause, Play } from "lucide-react";
 import { fillLayout, firstText, planReference, readSaved, refineReference, writeSaved, type SavedLayout } from "./refLayout";
 import { Bookmark } from "lucide-react";
 import { modelApi, readModel } from "./craftTypes";
@@ -51,7 +51,7 @@ export function Thumb({ doc, images, w }: { doc: CraftDoc; images: CraftImages; 
   );
 }
 
-export function CraftStudio({ seed, onConsumeSeed, onLegacy }: { seed?: CraftSeed | null; onConsumeSeed?: () => void; onLegacy?: () => void }) {
+export function CraftStudio({ seed, onConsumeSeed, onLegacy, motion = false }: { seed?: CraftSeed | null; onConsumeSeed?: () => void; onLegacy?: () => void; motion?: boolean }) {
   const init = useMemo(load, []);
   const [docs, setDocs] = useState<CraftDoc[]>(init.docs);
   const [cur, setCur] = useState<string | null>(init.cur);
@@ -66,6 +66,16 @@ export function CraftStudio({ seed, onConsumeSeed, onLegacy }: { seed?: CraftSee
   const [cutting, setCutting] = useState(false);
   const [exporting, setExporting] = useState(false);
   const [animOpen, setAnimOpen] = useState(false);
+  // Craft Motion: the stage plays the design's motion on a loop
+  const [playing, setPlaying] = useState(motion);
+  const [pt, setPt] = useState(0);
+  useEffect(() => {
+    if (!playing) return;
+    let raf = 0; const st = performance.now();
+    const tick = (now: number) => { setPt(((now - st) / 1000) % 5.2); raf = requestAnimationFrame(tick); };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [playing, cur]);
   const [mode, setModeS] = useState<CraftMode>(() => (localStorage.getItem("brandEngine.craftMode.v1") as CraftMode) || "single");
   const setMode = (m: CraftMode) => { setModeS(m); localStorage.setItem("brandEngine.craftMode.v1", m); };
   const [slidesN, setSlidesN] = useState(5);
@@ -391,7 +401,8 @@ export function CraftStudio({ seed, onConsumeSeed, onLegacy }: { seed?: CraftSee
                 writeSaved([{ id: newId(), name: firstText(layout), layout, at: Date.now() }, ...saved]);
               }} title="Save this layout as a template"><Bookmark size={15} />Save as template</button>}
               {sel && <button onClick={() => { const off = { ...doc.off }; off[sel] = { x: 0, y: 0, s: 1 }; update({ ...doc, off }); }} title="Reset selected"><Trash2 size={15} /></button>}
-              <button className="anim" onClick={() => setAnimOpen(true)} title="Bring this design to life and save an MP4"><Film size={15} />Animate</button>
+              {motion && <button className={playing ? "on" : ""} onClick={() => setPlaying((p) => !p)} title={playing ? "Stop the motion preview to edit" : "Play the motion"}>{playing ? <Pause size={15} /> : <Play size={15} />}{playing ? "Edit" : "Play"}</button>}
+              <button className="anim" onClick={() => setAnimOpen(true)} title="Bring this design to life and save an MP4"><Film size={15} />{motion ? "Make video" : "Animate"}</button>
               <div className="cs-dl">
                 <button className="dl" onClick={() => void download(false)} disabled={exporting}>{exporting ? <Loader2 size={15} className="animate-spin" /> : <Download size={15} />}Download {size}</button>
                 <button className="dl more" onClick={() => setDlOpen((o) => !o)} aria-label="More download options"><Chev size={15} /></button>
@@ -447,7 +458,9 @@ export function CraftStudio({ seed, onConsumeSeed, onLegacy }: { seed?: CraftSee
           <div className="cs-stage" ref={stageRef}>
             <div style={{ width: SIZES[size].w * scale, height: SIZES[size].h * scale, position: "relative", boxShadow: "0 30px 70px rgba(11,45,94,.25)", borderRadius: 12, overflow: "hidden" }}>
               <div style={{ transform: `scale(${scale})`, transformOrigin: "0 0", width: SIZES[size].w, height: SIZES[size].h }}>
-                <CraftDesign doc={doc} images={images} editable scale={scale} onChange={update} sel={sel} onSel={setSel} size={size} />
+                {playing
+                  ? <CraftDesign doc={doc} images={images} size={size} anim={{ t: pt, dur: 5 }} />
+                  : <CraftDesign doc={doc} images={images} editable scale={scale} onChange={update} sel={sel} onSel={setSel} size={size} />}
               </div>
             </div>
             {groups.reduce((n, g) => n + g.docs.length, 0) > 1 && (
@@ -466,7 +479,7 @@ export function CraftStudio({ seed, onConsumeSeed, onLegacy }: { seed?: CraftSee
               </div>
               </div>
             )}
-            <div className="cs-hint">Drag to move · drag the corner dot to resize · double-click text to edit</div>
+            <div className="cs-hint">{playing ? "Motion preview · press Edit to change text and layout" : "Drag to move · drag the corner dot to resize · double-click text to edit"}</div>
           </div>
         ) : (
           <div className="cs-empty"><Sparkles size={22} /><b>Type what you need and press Generate</b><span>Or browse the templates and start from one.</span></div>

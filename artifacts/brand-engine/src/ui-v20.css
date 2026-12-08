@@ -645,3 +645,10 @@
 .an-prog > div { display: flex; justify-content: space-between; font: 600 13px Inter, sans-serif; color: var(--tx); }
 .an-prog > i { display: block; height: 8px; border-radius: 99px; background: linear-gradient(90deg, #2896FB, #17D94B); transition: width .2s; }
 .an-err { font-size: 12.5px; color: #C2272D; }
+
+/* ---------- Craft Motion (inside Motion Engine) ---------- */
+:root.cm-embed body { background: transparent !important; }
+:root.cm-embed body::before { display: none; }
+.cmo { height: 100vh; display: flex; flex-direction: column; padding: 14px; }
+.cmo .cs { flex: 1; min-height: 0; }
+.cmo-start { position: relative; flex: 1; border-radius: 26px; overflow: hidden; }

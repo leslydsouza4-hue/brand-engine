@@ -19,7 +19,7 @@ const EXAMPLES = [
 ];
 
 /** Empty, Gemini-style first screen of Craft Magic. Sending hands the prompt to the editor and runs it. */
-export function CraftStart({ onSend, onSkip, onBrowse }: { onSend: (prompt: string, image: string | null, template: CraftTemplateId | "auto", refImage: string | null, mode: "single" | "carousel" | "batch") => void; onSkip: () => void; onBrowse?: () => void }) {
+export function CraftStart({ onSend, onSkip, onBrowse, motion = false }: { motion?: boolean; onSend: (prompt: string, image: string | null, template: CraftTemplateId | "auto", refImage: string | null, mode: "single" | "carousel" | "batch") => void; onSkip: () => void; onBrowse?: () => void }) {
   const { user } = useUser();
   const first = user?.firstName || user?.fullName?.split(" ")[0] || "";
   const [value, setValue] = useState("");
@@ -61,7 +61,7 @@ export function CraftStart({ onSend, onSkip, onBrowse }: { onSend: (prompt: stri
       <div className="cm-fx" aria-hidden><div className="dots" /></div>
       <div className="cm-hero">
         <div className="cm-hlx"><img src={BRAND_THEMES.highlevel.logoIconUrl} alt="" /></div>
-        <h1>Hi{first ? ` ${first}` : ""}, <span>what should we craft?</span></h1>
+        <h1>Hi{first ? ` ${first}` : ""}, <span>{motion ? "what should we animate?" : "what should we craft?"}</span></h1>
         <div className="cm-box" onDragOver={(e) => e.preventDefault()} onDrop={(e) => { e.preventDefault(); pick(e.dataTransfer.files?.[0]); }} onPaste={(e) => { const f = [...e.clipboardData.files][0]; if (f) pick(f); }}>
           <textarea
             ref={ta}

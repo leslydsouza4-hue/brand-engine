@@ -6,7 +6,7 @@ import { useBrandMode, BRAND_THEMES, type BrandMode } from "./brandModeStore";
 import { SUMMER_THEMES, SUMMER_THEME_ORDER, SUMMER_SECTIONS, type SummerSection } from "./summerThemes";
 import { groupsFor, UTILITY_TOOLS, type NavTool } from "./navConfig";
 import { useSessions } from "./sessions/SessionProvider";
-import { useUiTheme } from "./uiTheme";
+import { useUiTheme, readUiTheme } from "./uiTheme";
 
 const SUMMER_SECTION_ICON = { emailers: Mail, ads: Megaphone, social: Share2, community: Users } as const;
 const SHOW_BRAND_MODES = false;
@@ -44,35 +44,31 @@ function NavItem({ tool, active, onClick }: { tool: NavTool; active: boolean; on
   );
 }
 
-/** Brand Engine / Motion Engine switch. Motion Engine is a preview for now: it plays the hand-off animation. */
+/** Brand Engine / Motion Engine switch: a blue sweep grows from the tab, then Motion Engine opens in this tab and finishes the move. */
+const MOTION_URL = "https://highlevel-motionengi.vibepreview.app/";
 function EngineSwitch() {
-  const [phase, setPhase] = useState<"off" | "go" | "on">("off");
+  const [at, setAt] = useState<{ x: number; y: number } | null>(null);
   useEffect(() => {
-    if (phase !== "go") return;
-    const t = setTimeout(() => setPhase("on"), 1100);
+    if (!at) return;
+    const t = setTimeout(() => { window.location.href = `${MOTION_URL}?theme=${readUiTheme()}&from=brand`; }, 950);
     return () => clearTimeout(t);
-  }, [phase]);
+  }, [at]);
   return (
     <>
       <div className="eng" role="tablist" aria-label="Engine">
-        <button role="tab" aria-selected={phase === "off"} className={phase === "off" ? "on" : ""} onClick={() => setPhase("off")}>
+        <button role="tab" aria-selected={!at} className={!at ? "on" : ""}>
           <Sparkles size={13} /><span className="l">Brand</span>
         </button>
-        <button role="tab" aria-selected={phase !== "off"} className={phase !== "off" ? "on" : ""} onClick={() => setPhase("go")}>
+        <button role="tab" aria-selected={!!at} className={at ? "on" : ""} onClick={(e) => setAt({ x: e.clientX, y: e.clientY })}>
           <Clapperboard size={13} /><span className="l">Motion</span>
         </button>
       </div>
-      {phase !== "off" && createPortal(
-        <div className={`eng-fx ${phase}`} role="dialog" aria-label="Motion Engine">
-          <div className="eng-sweep" />
+      {at && createPortal(
+        <div className="eng-fx on" role="dialog" aria-label="Opening Motion Engine">
+          <div className="eng-sweep" style={{ left: at.x, top: at.y }} />
           <div className="eng-card">
             <div className="eng-logo"><Clapperboard size={30} /></div>
             <h2>Motion Engine</h2>
-            <p>Release videos, motion graphics and more. It moves in here next.</p>
-            <div className="eng-row">
-              <a href="https://highlevel-motionengi.vibepreview.app" target="_blank" rel="noreferrer" className="eng-go">Open Motion Engine</a>
-              <button className="eng-back" onClick={() => setPhase("off")}>Back to Brand Engine</button>
-            </div>
           </div>
         </div>, document.body
       )}
@@ -228,7 +224,7 @@ export function Sidebar({ currentMode, setMode, summerSection = "emailers", setS
         </div>
 
         <div className="foot">
-          <button className="ni thm" onClick={() => setTheme(theme === "dark" ? "light" : "dark")} title="Dark mode" aria-pressed={theme === "dark"}>
+          <button className="ni thm" onClick={(e) => setTheme(theme === "dark" ? "light" : "dark", { x: e.clientX, y: e.clientY })} title="Dark mode" aria-pressed={theme === "dark"}>
             <Moon /><span className="l">Dark mode</span><i className="sw" />
           </button>
           {/* LevelUp 26 / Summer switch hidden for now (Lesly, 8 Dec); they come back later as plug-ins. */}

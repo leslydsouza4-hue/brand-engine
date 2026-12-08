@@ -15,7 +15,10 @@ export default function AuroraBg({ strong }: { strong: boolean }) {
       if (!reduce) raf = requestAnimationFrame(draw);
       if (ms - last < 40 && last) return; last = ms;
       const t = ms / 1000; x.clearRect(0, 0, W, H);
-      for (const [col, a, y0, sp, ph] of B) {
+      const dark = document.documentElement.classList.contains("ui-dark");
+      for (const [col0, a, y0, sp, ph] of B) {
+        // dark mode: green/yellow ribbons go muddy olive over navy, so use blues only
+        const col = dark ? (col0 === "#9EF0B8" ? "#3E7BFA" : col0 === "#FFE47A" ? "#5AB0FF" : col0) : col0;
         x.beginPath(); const amp = H * .1;
         for (let i = 0; i <= 40; i++) { const px = i / 40 * W, py = H * y0 + Math.sin(i / 40 * Math.PI * 1.8 + t * .35 * sp + ph) * amp + Math.sin(i / 40 * Math.PI * 5 + t * .22 * sp + ph * 2) * amp * .35; i ? x.lineTo(px, py) : x.moveTo(px, py); }
         for (let i = 40; i >= 0; i--) { const px = i / 40 * W, py = H * (y0 + .14) + Math.sin(i / 40 * Math.PI * 1.4 + t * .28 * sp + ph + 1) * amp * 1.1; x.lineTo(px, py); }

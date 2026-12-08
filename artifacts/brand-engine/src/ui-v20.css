@@ -549,7 +549,7 @@
 .cs-side .mp-menu { z-index: 90; }
 .cm-posts .all { width: 120px; }
 .cm-posts .all .ic { width: 100px; height: 186px; }
-.cm-posts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; width: 100%; flex-wrap: nowrap; }
+.cm-posts { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; width: 100%; flex-wrap: nowrap; }
 .cm-posts button { min-width: 0; }
 
 /* ---------- Craft Studio: sizes + brand QC ---------- */

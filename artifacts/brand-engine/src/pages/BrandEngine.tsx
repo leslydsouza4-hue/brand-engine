@@ -27,6 +27,7 @@ import { SwooshBackgroundWorkspace } from "@/components/brand/SwooshBackgroundWo
 import { LeaderBoardWorkspace } from "@/components/brand/LeaderBoardWorkspace";
 import { PartnerHeroWorkspace } from "@/components/brand/PartnerHeroWorkspace";
 import { SpotlightSessionsWorkspace } from "@/components/brand/SpotlightSessionsWorkspace";
+import { ReleaseRadarWorkspace } from "@/components/brand/ReleaseRadarWorkspace";
 import { AffiliateBlurbWorkspace } from "@/components/brand/AffiliateBlurbWorkspace";
 import { LevelUpImageLibraryWorkspace } from "@/components/brand/LevelUpImageLibraryWorkspace";
 import { LevelUpFigmaWorkspace } from "@/components/brand/LevelUpFigmaWorkspace";
@@ -42,7 +43,7 @@ import { HomeWorkspace } from "@/components/brand/HomeWorkspace";
 import { pushRecentTool } from "@/components/brand/navConfig";
 
 const SESSIONS_SUPPORTED_MODES = [
-  "bizdev-templates", "master-class", "super-promo", "spotlight-sessions", 
+  "bizdev-templates", "master-class", "super-promo", "spotlight-sessions", "release-radar", 
   "content-army", "did-you-know", "email-templates", "zoom-backgrounds", 
   "events", "affiliate-leaderboard", "affiliate-partner-hero", 
   "swoosh-backgrounds", "growth-flywheel", 
@@ -58,7 +59,7 @@ import { useRef } from "react";
 
 import { SharedSessionsLibrary } from "@/components/brand/sessions/ui/SharedSessionsLibrary";
 
-const VALID_MODES = ["home", "saved-sessions", "brand-brain", "templates", "landing-page", "shaun-thumbnails", "content-army", "did-you-know", "spotlight-sessions", "bizdev-templates", "super-promo", "master-class", "email-templates", "zoom-backgrounds", "swoosh-backgrounds", "brand-directory", "settings", "events", "highly-cutout", "feature-requests", "growth-flywheel", "image-library", "social-composer", "lu26-speakers", "lu26-emails", "lu26-community", "lu26-covers", "affiliate-leaderboard", "affiliate-partner-hero", "affiliate-blurb", "certified-admin-graphics", "summer-sun-drunk", "summer-electric", "summer-feral"];
+const VALID_MODES = ["home", "saved-sessions", "brand-brain", "templates", "landing-page", "shaun-thumbnails", "content-army", "did-you-know", "spotlight-sessions", "release-radar", "bizdev-templates", "super-promo", "master-class", "email-templates", "zoom-backgrounds", "swoosh-backgrounds", "brand-directory", "settings", "events", "highly-cutout", "feature-requests", "growth-flywheel", "image-library", "social-composer", "lu26-speakers", "lu26-emails", "lu26-community", "lu26-covers", "affiliate-leaderboard", "affiliate-partner-hero", "affiliate-blurb", "certified-admin-graphics", "summer-sun-drunk", "summer-electric", "summer-feral"];
 
 function BrandEngineInner({
   currentMode,
@@ -116,7 +117,7 @@ function BrandEngineInner({
   useEffect(() => {
     const luOnly = ["image-library", "social-composer", "lu26-speakers", "lu26-emails", "lu26-community", "lu26-covers"];
     const summerOnly = ["summer-sun-drunk", "summer-electric", "summer-feral"];
-    const hlOnly = ["templates", "brand-brain", "landing-page", "shaun-thumbnails", "content-army", "did-you-know", "spotlight-sessions", "bizdev-templates", "super-promo", "master-class", "email-templates", "zoom-backgrounds", "swoosh-backgrounds", "events", "highly-cutout", "growth-flywheel", "affiliate-leaderboard", "affiliate-partner-hero", "affiliate-blurb", "certified-admin-graphics"];
+    const hlOnly = ["templates", "brand-brain", "landing-page", "shaun-thumbnails", "content-army", "did-you-know", "spotlight-sessions", "release-radar", "bizdev-templates", "super-promo", "master-class", "email-templates", "zoom-backgrounds", "swoosh-backgrounds", "events", "highly-cutout", "growth-flywheel", "affiliate-leaderboard", "affiliate-partner-hero", "affiliate-blurb", "certified-admin-graphics"];
     const notHl = [...luOnly, ...summerOnly];
     const notLu = [...hlOnly, ...summerOnly];
     
@@ -166,6 +167,7 @@ function BrandEngineInner({
         {currentMode === "content-army" && <ContentArmyWorkspace />}
         {currentMode === "did-you-know" && <DidYouKnowWorkspace />}
         {currentMode === "spotlight-sessions" && <SpotlightSessionsWorkspace />}
+        {currentMode === "release-radar" && <ReleaseRadarWorkspace />}
         {currentMode === "zoom-backgrounds" && <ZoomWorkspace />}
         {currentMode === "swoosh-backgrounds" && <SwooshBackgroundWorkspace />}
         

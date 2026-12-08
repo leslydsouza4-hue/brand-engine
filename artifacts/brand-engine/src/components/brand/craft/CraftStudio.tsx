@@ -4,8 +4,8 @@ import { Download, ImagePlus, LayoutGrid, Loader2, Palette, RotateCcw, Sparkles,
 import { CraftDesign, SIZES, type QCResult, type SizeKey } from "./CraftDesign";
 import JSZip from "jszip";
 import { ShieldCheck, ShieldAlert, ChevronDown as Chev } from "lucide-react";
-import { fallbackCraft, planBatch, planCarousel, planCraft } from "./craftPlan";
-import { H, HIGHLY_POSES, SAMPLE, TEMPLATES, W, newId, type CraftDoc, type CraftFields, type CraftImages, type CraftTemplateId, type CraftTheme } from "./craftTypes";
+import { fallbackCraft, fallbackWeekly, planBatch, planCarousel, planCraft, planWeekly } from "./craftPlan";
+import { H, HIGHLY_POSES, SAMPLE, TEMPLATES, W, newId, type CraftDoc, type CraftFields, type CraftImages, type CraftTemplateId, type CraftTheme, WEEKLY } from "./craftTypes";
 import { getFontEmbedCSS } from "../fontEmbed";
 import { ModelPicker } from "./ModelPicker";
 import { AnimateDialog } from "./AnimateDialog";
@@ -138,8 +138,10 @@ export function CraftStudio({ seed, onConsumeSeed, onLegacy, motion = false }: {
       let nSlides = slidesN;
       const counted = /\b(\d{1,2})\s+(ways?|tips?|steps?|things|reasons|mistakes|ideas|hacks|secrets|workflows|features|benefits)\b/i.exec(p);
       if (m === "carousel" && counted) { nSlides = Math.min(8, Math.max(3, +counted[1] + 2)); setSlidesN(nSlides); }
-      try { out = m === "carousel" ? await planCarousel(p, nSlides, seamless, modelApi(readModel())) : m === "batch" ? await planBatch(p, modelApi(readModel())) : ref ? await planReference(p, ref, modelApi(readModel())) : await planCraft({ prompt: p, template: t }, modelApi(readModel())); }
-      catch (e) { console.warn("[craft] planner failed, using fallback", e); out = fallbackCraft({ prompt: p, template: t }); setErr("AI copy unavailable right now, showing layouts with your words."); }
+      const weekly = t !== "auto" && WEEKLY.includes(t);
+      if (weekly) setSetView(true);
+      try { out = weekly ? await planWeekly(p, modelApi(readModel())) : m === "carousel" ? await planCarousel(p, nSlides, seamless, modelApi(readModel())) : m === "batch" ? await planBatch(p, modelApi(readModel())) : ref ? await planReference(p, ref, modelApi(readModel())) : await planCraft({ prompt: p, template: t }, modelApi(readModel())); }
+      catch (e) { console.warn("[craft] planner failed, using fallback", e); out = weekly ? fallbackWeekly(p) : fallbackCraft({ prompt: p, template: t }); setErr("AI copy unavailable right now, showing layouts with your words."); }
       const gen = newId(); out = out.map((d) => ({ ...d, gen }));
       setDocs((all) => [...all, ...out].slice(-40));
       setCur(out[0].id); setSel(null);
@@ -175,6 +177,8 @@ export function CraftStudio({ seed, onConsumeSeed, onLegacy, motion = false }: {
 
   async function addImage(url: string, kind: "shot" | "photo" | "auto") {
     const k = kind === "auto" ? ((doc && ["course", "photo"].includes(doc.template)) ? "photo" : "shot") : kind;
+    // weekly feature slides each keep their own screenshot
+    if (k === "shot" && doc?.template === "nfslide") { update({ ...doc, fields: { ...doc.fields, shot: url } }); return; }
     if (k === "shot") { setImages((i) => ({ ...i, shot: url })); return; }
     setImages((i) => ({ ...i, photo: url }));
     setCutting(true);
@@ -190,7 +194,7 @@ export function CraftStudio({ seed, onConsumeSeed, onLegacy, motion = false }: {
   // a little attitude when a template clearly does not fit what was asked
   const misfit = (t: CraftTemplateId): boolean => {
     const p = prompt.toLowerCase();
-    if (mode === "carousel" && !["cover", "feature", "steps", "benefits", "bignum", "prompt", "endcard"].includes(t)) return true;
+    if (mode === "carousel" && !["cover", "feature", "steps", "benefits", "bignum", "prompt", "endcard", ...WEEKLY].includes(t)) return true;
     if (t === "offer") return !/(off|%|deal|sale|discount|black friday|cyber|promo|offer|price|free)/.test(p);
     if (t === "course") return !/(course|webinar|event|class|session|host|workshop|live)/.test(p);
     if (t === "quote") return !/(quote|said|testimonial|"|“|customer|client says)/.test(p);
@@ -377,7 +381,9 @@ export function CraftStudio({ seed, onConsumeSeed, onLegacy, motion = false }: {
         <div>
           <h6 className="ca-h"><i className="tl-ic"><ImagePlus size={14} /></i>Images</h6>
           <div className="cs-imgs">
-            <button onClick={() => shotIn.current?.click()}>{images.shot ? <img src={images.shot} alt="" /> : <ImagePlus size={18} />}<b>Screenshot</b><small>{images.shot ? "Replace" : "Product UI"}</small></button>
+            {doc?.template === "nfslide"
+              ? <button onClick={() => shotIn.current?.click()}>{doc.fields.shot ? <img src={doc.fields.shot} alt="" /> : <ImagePlus size={18} />}<b>Slide screenshot</b><small>{doc.fields.shot ? "Replace" : "For this slide"}</small></button>
+              : <button onClick={() => shotIn.current?.click()}>{images.shot ? <img src={images.shot} alt="" /> : <ImagePlus size={18} />}<b>Screenshot</b><small>{images.shot ? "Replace" : "Product UI"}</small></button>}
             <button onClick={() => photoIn.current?.click()}>{images.photo ? <img src={images.photo} alt="" className="ct" /> : <ImagePlus size={18} />}<b>Person photo</b><small>{cutting ? "Removing background…" : images.photo ? "Replace" : "Background removed"}</small></button>
           </div>
           {(images.shot || images.photo) && <button className="cs-link" style={{ marginTop: 8 }} onClick={() => setImages({})}>Clear images</button>}
@@ -511,6 +517,7 @@ function fieldsFor(t: CraftTemplateId): string[] {
     quote: ["highlight", "sub", "highly"], cover: ["kicker", "badge", "sub", "slide"], steps: ["kicker", "highlight", "items", "highly"],
     benefits: ["highlight", "sub", "items", "cta"], stats: ["highlight", "sub", "items"], growth: ["highlight", "sub"],
     words: ["items", "pills", "sub"], endcard: ["highlight", "sub", "cta", "highly"], offer: ["kicker", "tape", "sub", "badge", "cta", "items", "highly"],
+    nfcover: ["kicker", "sub", "highly"], nfslide: ["sub"],
   };
   return m[t];
 }

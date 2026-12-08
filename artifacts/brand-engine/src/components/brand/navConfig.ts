@@ -1,5 +1,5 @@
 import {
-  Sparkles, User, MonitorPlay, Lightbulb, Mic2, Video, Gift, GraduationCap, RefreshCw,
+  Sparkles, User, MonitorPlay, Lightbulb, Mic2, Radar, Video, Gift, GraduationCap, RefreshCw,
   Trophy, Users, Mail, Map, Scissors, Award, FolderOpen, MessageSquarePlus, Folder, Share2,
   Megaphone, Home, Wind, type LucideIcon,
 } from "lucide-react";
@@ -24,6 +24,7 @@ export const HL_GROUPS: NavGroup[] = [
     { id: "content-army", label: "Content Army", icon: MonitorPlay, description: "YouTube thumbnails for Content Army videos." },
     { id: "did-you-know", label: "Did You Know", icon: Lightbulb, description: "Tip-style thumbnails with a product screenshot." },
     { id: "spotlight-sessions", label: "Spotlight Sessions", icon: Mic2, description: "Speaker thumbnails for Spotlight Sessions." },
+    { id: "release-radar", label: "Release Radar", icon: Radar, description: "Weekly Release Radar YouTube thumbnail.", badge: "New" },
   ]},
   { label: "Promo kits", tools: [
     { id: "bizdev-templates", label: "Virtual Workshop", icon: Video, description: "Workshop promos. Fill in details, preview live, then generate all." },

@@ -2,7 +2,7 @@ import { ArrowUp, History, ImagePlus, X, Image as ImageIcon, LayoutGrid } from "
 import { SAMPLE, TEMPLATES, type CraftDoc, type CraftTemplateId } from "./craft/craftTypes";
 import { Thumb } from "./craft/CraftStudio";
 
-const FEATURED: CraftDoc[] = ([["feature", "dark"], ["bignum", "light"], ["prompt", "blue"], ["course", "dark"]] as const).map(([t, th]) => ({ id: `f-${t}`, template: t, theme: th, fields: SAMPLE[t], off: {} }));
+const FEATURED: CraftDoc[] = ([["feature", "dark"], ["bignum", "light"], ["prompt", "blue"], ["course", "dark"], ["nfcover", "dark"]] as const).map(([t, th]) => ({ id: `f-${t}`, template: t, theme: th, fields: SAMPLE[t], off: {} }));
 import { ModelPicker } from "./craft/ModelPicker";
 import { useEffect, useRef, useState } from "react";
 import { useUser } from "@clerk/react";
@@ -67,7 +67,7 @@ export function CraftStart({ onSend, onSkip, onBrowse, motion = false }: { motio
             ref={ta}
             rows={2}
             value={value}
-            placeholder={ph}
+            placeholder={tpl === "nfcover" ? "Paste this week's features: release notes or one per line" : ph}
             aria-label="Describe what to craft"
             onChange={(e) => setValue(e.target.value)}
             onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(); } }}
@@ -93,8 +93,8 @@ export function CraftStart({ onSend, onSkip, onBrowse, motion = false }: { motio
             const on = tpl === d.template;
             return (
               <button key={d.id} role="radio" aria-checked={on} className={on ? "on" : ""} onClick={() => setTpl(on ? "auto" : (d.template as CraftTemplateId))} title={TEMPLATES.find((t) => t.id === d.template)?.hint}>
-                <Thumb doc={d} images={{}} w={166} />
-                <span>{TEMPLATES.find((t) => t.id === d.template)?.name}</span>
+                <Thumb doc={d} images={{}} w={136} />
+                <span>{d.template === "nfcover" ? "New Features" : TEMPLATES.find((t) => t.id === d.template)?.name}</span>
               </button>
             );
           })}

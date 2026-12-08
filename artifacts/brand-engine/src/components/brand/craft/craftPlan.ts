@@ -1,5 +1,5 @@
 import { VDATA_HINT, VISUALS } from "./Mocks";
-import { HIGHLY_POSES, ICON_KEYS, SAMPLE, TEMPLATES, newId, type CraftDoc, type CraftFields, type CraftTemplateId, type CraftTheme } from "./craftTypes";
+import { HIGHLY_POSES, ICON_KEYS, SAMPLE, TEMPLATES, WEEKLY, newId, type CraftDoc, type CraftFields, type CraftTemplateId, type CraftTheme } from "./craftTypes";
 
 const API = `${import.meta.env.BASE_URL}api/`;
 
@@ -39,6 +39,8 @@ const TEMPLATE_FIELDS: Record<CraftTemplateId, string> = {
   growth: "headline (3-5 words), highlight, sub",
   words: "items(4 single words each ending with a period), pills(4 product names), sub",
   endcard: "headline (call to action, 3-6 words), highlight, cta (button, 2-4 words), sub (optional, e.g. Save this post). Do NOT set highly.",
+  nfcover: "fixed cover (NEW / Features / Of the week)",
+  nfslide: "headline (feature title, 3-8 words), sub (2 sentences, max 32 words)",
   offer: "kicker (event, 1-2 words), tape (banner, 2-4 words), headline (3-5 words), sub, badge (the offer), cta (deadline), items(6 product names)",
 };
 
@@ -51,7 +53,7 @@ export interface PlanInput {
 
 function buildMessage(inp: PlanInput) {
   const forced = inp.template && inp.template !== "auto" ? inp.template : null;
-  const list = TEMPLATES.map((t) => `- ${t.id}: ${t.hint}. Fields: ${TEMPLATE_FIELDS[t.id]}`).join("\n");
+  const list = TEMPLATES.filter((t) => !WEEKLY.includes(t.id)).map((t) => `- ${t.id}: ${t.hint}. Fields: ${TEMPLATE_FIELDS[t.id]}`).join("\n");
   const text = `${GUIDE}
 
 IGNORE your usual design-idea format. Reply with ONLY one JSON object, no prose, no code fence.
@@ -93,7 +95,7 @@ function parseJson(text: string): any {
   throw new Error("Could not read the plan");
 }
 
-const isTpl = (t: any): t is CraftTemplateId => TEMPLATES.some((x) => x.id === t);
+const isTpl = (t: any): t is CraftTemplateId => TEMPLATES.some((x) => x.id === t) && !WEEKLY.includes(t);
 const isTheme = (t: any): t is CraftTheme => t === "dark" || t === "blue" || t === "light";
 
 function clean(f: any, tpl: CraftTemplateId): CraftFields {
@@ -212,7 +214,7 @@ Shape: {"slides":[{"template":"...","fields":{...}}]}`, model);
 
 /** Paste release notes or a feature list: one finished post per feature. */
 export async function planBatch(notes: string, model: string, theme?: CraftTheme | "auto"): Promise<CraftDoc[]> {
-  const list = TEMPLATES.filter((t) => t.id !== "endcard").map((t) => `- ${t.id}: ${t.hint}. Fields: ${TEMPLATE_FIELDS[t.id]}`).join("\n");
+  const list = TEMPLATES.filter((t) => t.id !== "endcard" && !WEEKLY.includes(t.id)).map((t) => `- ${t.id}: ${t.hint}. Fields: ${TEMPLATE_FIELDS[t.id]}`).join("\n");
   const text = `${GUIDE}
 
 IGNORE your usual design-idea format. Reply with ONLY one compact JSON object (no spaces or line breaks), no prose.
@@ -233,4 +235,39 @@ Shape: {"posts":[{"feature":"short name","template":"feature","theme":"dark|blue
     const th: CraftTheme = theme && theme !== "auto" ? theme : isTheme(p?.theme) ? p.theme : (["dark", "blue", "light"] as CraftTheme[])[i % 3];
     return { id: newId(), template: tpl, theme: th, fields: clean(p?.fields, tpl), off: {}, set: { ...set, i, title: String(p?.feature || "").slice(0, 40) } };
   });
+}
+
+/* ---------------- New Features of the Week ---------------- */
+const weeklySet = (feats: { title: string; text: string }[]): CraftDoc[] => {
+  const set: CraftSet = { id: newId(), kind: "carousel", i: 0, n: feats.length + 1, title: "New Features of the Week" };
+  return [
+    { id: newId(), template: "nfcover", theme: "dark", fields: { ...SAMPLE.nfcover }, off: {}, set: { ...set, i: 0 } },
+    ...feats.map((f, i): CraftDoc => ({ id: newId(), template: "nfslide", theme: "dark", fields: { headline: f.title, sub: f.text }, off: {}, set: { ...set, i: i + 1 } })),
+  ];
+};
+
+/** Paste this week's features (release notes, a list, rough notes): cover + one slide per feature. */
+export async function planWeekly(notes: string, model: string): Promise<CraftDoc[]> {
+  const text = `${GUIDE}
+
+IGNORE your usual design-idea format. Reply with ONLY one compact JSON object, no prose.
+This is HighLevel's weekly "New Features of the Week" Instagram carousel. From the notes below, pick the features (usually 5, max 8, in the order given) and for each write:
+- title: the feature name plus its status, 3-8 words, title case, like "Loyalty and Referral now in Labs", "Restaurants: Now Live on the Founder's Plan", "Managed Agents: Advanced web search".
+- text: 2 short sentences, max 32 words, benefit first, friendly, may end with "!", like "Set your preferences once and let your meetings do the rest! Automate recordings, transcriptions and more with HighLevel's new Meeting Room Settings."
+VERBATIM RULE: if the notes already give a feature's title and/or paragraph, copy them EXACTLY, word for word (fix only obvious typos). Never add, remove or reword the user's sentences. Write a title or text yourself only when the notes do not have one.
+Use ONLY facts from the notes, never add benefits or phrases that are not there. Skip bug fixes unless nothing else is there.
+Notes:
+"""${notes.slice(0, 12000)}"""
+Shape: {"features":[{"title":"...","text":"..."}]}`;
+  const j = await askJson(text, model);
+  const feats = (Array.isArray(j?.features) ? j.features : []).map((f: any) => ({ title: String(f?.title || "").trim(), text: String(f?.text || "").trim() })).filter((f: { title: string }) => f.title).slice(0, 8);
+  if (!feats.length) throw new Error("No features");
+  return weeklySet(feats);
+}
+
+/** Offline fallback: one slide per non-empty line (or 5 sample slides). */
+export function fallbackWeekly(notes: string): CraftDoc[] {
+  const lines = notes.split(/\n+/).map((l) => l.replace(/^[-*\d.)\s]+/, "").trim()).filter((l) => l.length > 2).slice(0, 8);
+  const feats = lines.length > 1 ? lines.map((l) => { const [t, ...r] = l.split(/[:\u2013\u2014-]\s+/); return { title: t.slice(0, 60), text: r.join(" ").trim() || SAMPLE.nfslide.sub! }; }) : Array.from({ length: 5 }, () => ({ title: SAMPLE.nfslide.headline, text: SAMPLE.nfslide.sub! }));
+  return weeklySet(feats);
 }

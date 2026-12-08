@@ -5,7 +5,8 @@ export type CraftTheme = "dark" | "blue" | "light";
 
 export type CraftTemplateId =
   | "feature" | "course" | "cover" | "offer" | "bignum" | "steps" | "benefits"
-  | "stats" | "quote" | "highly" | "prompt" | "photo" | "words" | "growth" | "endcard";
+  | "stats" | "quote" | "highly" | "prompt" | "photo" | "words" | "growth" | "endcard"
+  | "nfcover" | "nfslide";
 
 export interface CraftItem { title: string; text?: string; icon?: string }
 
@@ -26,6 +27,7 @@ export interface CraftFields {
   visual?: string;      // product mock-up that shows the feature (qr, chat, payment…)
   vdata?: Record<string, any>; // words shown inside that mock-up, written for this post
   center?: boolean;     // centre-aligned variant (carousel slides)
+  shot?: string;        // this slide's own screenshot (weekly features carousel), overrides the shared one
 }
 
 export interface CraftImages { shot?: string | null; photo?: string | null }
@@ -61,6 +63,8 @@ export const TEMPLATES: { id: CraftTemplateId; name: string; hint: string; group
   { id: "growth", name: "Growth bars", hint: "Rising glass bars with a statement", group: "Data", themes: ["light", "blue", "dark"] },
   { id: "words", name: "Word stack", hint: "Short punchy words stacked with chips", group: "Brand", themes: ["blue", "dark", "light"] },
   { id: "offer", name: "Offer / promo", hint: "Sale or limited offer with deadline", group: "Brand", themes: ["dark", "blue", "light"] },
+  { id: "nfcover", name: "New Features of the Week", hint: "Weekly features carousel: cover + one slide per feature", group: "Weekly", themes: ["dark"] },
+  { id: "nfslide", name: "Weekly feature slide", hint: "Feature title, its screenshot and a short paragraph", group: "Weekly", themes: ["dark"] },
   { id: "endcard", name: "End card", hint: "Last carousel slide: call to action", group: "Carousel", themes: ["dark", "blue", "light"] },
 ];
 
@@ -114,5 +118,10 @@ export const SAMPLE: Record<CraftTemplateId, CraftFields> = {
   growth: { headline: "Automate inspiring workflows", highlight: "workflows", sub: "Built into HighLevel." },
   words: { items: [{ title: "Capture." }, { title: "Nurture." }, { title: "Close." }, { title: "Grow." }], pills: ["Workflows", "AI Employee", "Calendars", "Payments"], sub: "All inside HighLevel" },
   endcard: { headline: "Try it in HighLevel today", highlight: "today", cta: "Start free trial", sub: "Save this post for later" },
+  nfcover: { headline: "New", kicker: "Features", sub: "Of the week", highly: "flying" },
+  nfslide: { headline: "Loyalty and Referral now in Labs", sub: "Turn one-time buyers into loyal customers with HighLevel's new Loyalty & Referral programs, now in Labs for Founder plan agencies!" },
   offer: { kicker: "BLACK FRIDAY", tape: "BLACK FRIDAY WEEK", headline: "Free AI to build.", sub: "Become a HighLevel Founder", badge: "50% off your first 3 months!", cta: "ENDS 11:59 PST", items: [{ title: "AI Studio" }, { title: "Ask AI" }, { title: "Content AI" }, { title: "Voice AI" }, { title: "Workflow AI" }, { title: "Reviews AI" }] },
 };
+
+/** Weekly sets (New Features of the Week) are built by their own planner, never picked for single posts. */
+export const WEEKLY: CraftTemplateId[] = ["nfcover", "nfslide"];

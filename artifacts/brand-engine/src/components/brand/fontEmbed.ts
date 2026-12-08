@@ -4,6 +4,7 @@ import poppins500 from "../../assets/fonts/Poppins-500.woff2";
 import poppins600 from "../../assets/fonts/Poppins-600.woff2";
 import poppins700 from "../../assets/fonts/Poppins-700.woff2";
 import poppins800 from "../../assets/fonts/Poppins-800.woff2";
+import poppins900 from "../../assets/fonts/Poppins-900.woff2";
 import poppins400i from "../../assets/fonts/Poppins-400i.woff2";
 import poppins600i from "../../assets/fonts/Poppins-600i.woff2";
 import poppins700i from "../../assets/fonts/Poppins-700i.woff2";
@@ -27,6 +28,7 @@ const FONT_FACES: FontFace[] = [
   { family: "Poppins", weight: 600, url: poppins600 },
   { family: "Poppins", weight: 700, url: poppins700 },
   { family: "Poppins", weight: 800, url: poppins800 },
+  { family: "Poppins", weight: 900, url: poppins900 },
   { family: "Poppins", weight: 400, url: poppins400i, style: "italic" },
   { family: "Poppins", weight: 600, url: poppins600i, style: "italic" },
   { family: "Poppins", weight: 700, url: poppins700i, style: "italic" },

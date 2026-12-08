@@ -810,9 +810,48 @@ function Custom({ layout, pal, img }: { layout: RefLayout; pal: Pal; img: CraftI
   return <><span ref={host} style={{ display: "none" }} />{layout.els.map((e, i) => <RefEl key={i} e={e} i={i} pal={pal} img={img} />)}</>;
 }
 
+
+/* ---------------- New Features of the Week (Isa's weekly carousel) ---------------- */
+const NF_GRAD = "linear-gradient(180deg,#9FD8FF 0%,#4DB0FF 42%,#1F7FEA 100%)";
+function NFCover({ f }: TP) {
+  const ns = fit(f.headline, 330, 4, .45), ks = fit(f.kicker, 180, 8, .5), ss = fit(f.sub, 76, 12, .55);
+  const tx = (size: number, extra: CSSProperties): CSSProperties => ({ fontFamily: FONT, fontWeight: 900, fontSize: size, lineHeight: .9, letterSpacing: "-.03em", textAlign: "center", textTransform: "uppercase", whiteSpace: "nowrap", ...extra });
+  return (<>
+    <Layer id="headline" x={540} y={90} w={1000} center field="headline"><Txt f="headline" value={f.headline} pal={PAL.dark} one style={tx(ns, { backgroundImage: NF_GRAD, WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent", WebkitTextFillColor: "transparent", filter: "drop-shadow(0 10px 30px rgba(40,150,251,.45))" })} /></Layer>
+    {f.kicker && <Layer id="kicker" x={540} y={90 + ns * .86} w={1000} center z={3} field="kicker"><Txt f="kicker" value={f.kicker} pal={PAL.dark} one style={tx(ks, { color: "#FFD000", textTransform: "none", letterSpacing: "-.02em", textShadow: "0 8px 26px rgba(0,8,40,.55)" })} /></Layer>}
+    {f.sub && <Layer id="sub" x={540} y={90 + ns * .86 + ks * .98} w={1000} center field="sub"><Txt f="sub" value={f.sub} pal={PAL.dark} one style={tx(ss, { color: "#FFFFFF", letterSpacing: ".01em" })} /></Layer>}
+    <div style={{ position: "absolute", left: 140, top: 760, width: 800, height: 520, borderRadius: "50%", background: "radial-gradient(closest-side,rgba(40,150,251,.55),rgba(40,150,251,0))", zIndex: 1 }} />
+    <Layer id="highly" x={540} y={700} w={640} center z={2}><Highly pose={f.highly || "flying"} /></Layer>
+  </>);
+}
+function NFSlide({ f, pal, img }: TP) {
+  const hs = fit(f.headline, 74, 32, .6);
+  const lines = Math.min(3, Math.max(1, Math.ceil((f.headline.length * hs * .55) / 940)));
+  const hy = 190;
+  const shotY = Math.round(hy + lines * hs * 1.12 + 48);
+  const subH = f.sub ? Math.min(220, Math.ceil((f.sub.length * 30 * .5) / 900) * 30 * 1.4 + 10) : 0;
+  const shotH = Math.max(380, Math.min(620, H - 80 - (subH ? subH + 50 : 20) - shotY));
+  return (<>
+    <Layer id="logo" x={540} y={78} w={300} center><Logo pal={pal} w={300} /></Layer>
+    <Layer id="headline" x={540} y={hy} w={960} center field="headline"><Txt f="headline" value={f.headline} pal={pal} style={{ ...H1(pal, hs, "center", 700), color: "#FFFFFF", lineHeight: 1.12 }} max={lines * hs * 1.16 + 8} /></Layer>
+    <Layer id="shot" x={540} y={shotY} w={900} h={shotH} center z={1}>
+      {(f.shot || img.shot)
+        // whole screenshot, never cropped: the glass card hugs the image's own shape
+        ? <div style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center" }}>
+            <div style={{ padding: 12, borderRadius: 30, background: "rgba(120,180,255,.12)", border: "2px solid rgba(140,200,255,.55)", boxShadow: "0 0 70px rgba(40,150,251,.55), 0 30px 80px rgba(0,8,30,.55)", maxWidth: "100%", maxHeight: "100%", display: "flex" }}>
+              <img src={(f.shot || img.shot)!} alt="" draggable={false} style={{ display: "block", maxWidth: 876, maxHeight: shotH - 28, width: "auto", height: "auto", borderRadius: 20, background: "#fff" }} />
+            </div>
+          </div>
+        : <Shot src={null} pal={pal} style={{ width: "100%", height: "100%" }} />}
+    </Layer>
+    {f.sub && <Layer id="sub" x={540} y={shotY + shotH + 44} w={900} center field="sub"><Txt f="sub" value={f.sub} pal={pal} style={{ ...P(pal, 30), color: "#FFFFFF", lineHeight: 1.4 }} max={230} /></Layer>}
+  </>);
+}
+
 const RENDER: Record<string, (p: TP) => JSX.Element> = {
   feature: Feature, prompt: Prompt, bignum: BigNum, highly: HighlyHero, course: Course, photo: Photo, quote: Quote,
   cover: Cover, steps: Steps, benefits: Benefits, stats: Stats, growth: Growth, words: Words, offer: Offer, endcard: EndCard,
+  nfcover: NFCover, nfslide: NFSlide,
 };
 
 /** Everything has arrived by this time (s); later frames are identical, so export reuses them. */

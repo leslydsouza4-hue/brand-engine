@@ -26,6 +26,7 @@ type Ctx = {
   editing: string | null; setEditing: (f: string | null) => void; setField: (f: keyof CraftFields, v: string) => void;
   map: Record<string, { tx: number; ty: number; k: number }>;
   cw: number; ch: number; setGuides: (g: { x: number[]; y: number[] }) => void;
+  anim?: { t: number; dur: number };
 };
 const EdCtx = createContext<Ctx | null>(null);
 
@@ -36,7 +37,16 @@ function Layer({ id, x, y, w, h, z = 2, field, style, children, center }: { id: 
   const drag = useRef<{ sx: number; sy: number; o: LayerOffset; mode: "move" | "size"; me?: Box; others?: Box[] } | null>(null);
   const left = center && w ? x - w / 2 : x;
   const m = c?.map[id] ?? { tx: 0, ty: 0, k: 1 };
-  const st: CSSProperties = { position: "absolute", left, top: y, width: w, height: h, zIndex: z, transform: `translate(${o.x + m.tx}px,${o.y + m.ty}px) scale(${o.s * m.k})`, transformOrigin: "center", ...style };
+  // "Animate this": each layer arrives top to bottom (fade + rise); visuals also grow in a touch
+  let rise = 0, grow = 1, fade = 1;
+  if (c?.anim) {
+    const visual = /^(shot|photo|highly|card|recap|bars|number|panel)/.test(id);
+    const d = id === "logo" ? 0.15 : 0.3 + Math.min(1, Math.max(0, y) / H) * 1.1 + (visual ? 0.15 : 0);
+    const p = Math.max(0, Math.min(1, (c.anim.t - d) / (visual ? 0.9 : 0.65)));
+    const e = 1 - Math.pow(1 - p, 3);
+    fade = e; rise = (1 - e) * (visual ? 70 : 42); grow = visual ? 0.94 + 0.06 * e : 1;
+  }
+  const st: CSSProperties = { position: "absolute", left, top: y, width: w, height: h, zIndex: z, transform: `translate(${o.x + m.tx}px,${o.y + m.ty + rise}px) scale(${o.s * m.k * grow})`, transformOrigin: "center", ...style, ...(c?.anim ? { opacity: fade } : null) };
   if (!c?.editable) return <div style={st} data-lid={id}>{children}</div>;
   const isSel = c.sel === id;
   const down = (mode: "move" | "size") => (e: React.PointerEvent) => {
@@ -805,6 +815,9 @@ const RENDER: Record<string, (p: TP) => JSX.Element> = {
   cover: Cover, steps: Steps, benefits: Benefits, stats: Stats, growth: Growth, words: Words, offer: Offer, endcard: EndCard,
 };
 
+/** Everything has arrived by this time (s); later frames are identical, so export reuses them. */
+export const ANIM_SETTLE = 2.6;
+
 /* ---------------- sizes: reflow + QC ---------------- */
 export type SizeKey = "4:5" | "1:1" | "9:16" | "16:9";
 export const SIZES: Record<SizeKey, { w: number; h: number; label: string; use: string }> = {
@@ -890,9 +903,10 @@ function reflow(rects: R4[], size: SizeKey): { map: Record<string, { tx: number;
 }
 
 /* ---------------- public component ---------------- */
-export function CraftDesign({ doc, images, editable = false, scale = 1, onChange, sel, onSel, exportName, size = "4:5", onQC }: {
+export function CraftDesign({ doc, images, editable = false, scale = 1, onChange, sel, onSel, exportName, size = "4:5", onQC, anim }: {
   doc: CraftDoc; images: CraftImages; editable?: boolean; scale?: number; onChange?: (d: CraftDoc) => void;
   sel?: string | null; onSel?: (id: string | null) => void; exportName?: string; size?: SizeKey; onQC?: (r: QCResult) => void;
+  anim?: { t: number; dur: number };
 }) {
   const [editing, setEditing] = useState<string | null>(null);
   const [map, setMap] = useState<Ctx["map"]>({});
@@ -902,7 +916,7 @@ export function CraftDesign({ doc, images, editable = false, scale = 1, onChange
   const R = RENDER[doc.template] ?? Feature;
   const { w: cw, h: ch } = SIZES[size];
   const ctx: Ctx = {
-    editable, scale, off: doc.off, sel: sel ?? null, setSel: (id) => onSel?.(id), map, cw, ch, setGuides: (g) => setGuides((p) => (JSON.stringify(p) === JSON.stringify(g) ? p : g)),
+    editable, scale, off: doc.off, sel: sel ?? null, setSel: (id) => onSel?.(id), map, cw, ch, anim, setGuides: (g) => setGuides((p) => (JSON.stringify(p) === JSON.stringify(g) ? p : g)),
     setOff: (id, o) => onChange?.({ ...doc, off: { ...doc.off, [id]: o } }),
     editing, setEditing: (f) => setEditing(f),
     setField: (f, v) => {
@@ -942,7 +956,9 @@ export function CraftDesign({ doc, images, editable = false, scale = 1, onChange
           <CustomBg layout={doc.layout} theme={doc.theme} />
           <Custom layout={doc.layout} pal={pal} img={images} />
         </> : <>
-          {doc.set?.kind === "carousel" && doc.set.seamless ? <Pano theme={doc.theme} i={doc.set.i} n={doc.set.n} cw={cw} ch={ch} /> : <Bg theme={doc.theme} v={v} />}
+          <div style={{ position: "absolute", inset: 0, transform: anim ? `scale(${1.05 - 0.05 * (1 - Math.pow(1 - Math.min(1, anim.t / ANIM_SETTLE), 3))})` : undefined, transformOrigin: "50% 40%" }}>
+            {doc.set?.kind === "carousel" && doc.set.seamless ? <Pano theme={doc.theme} i={doc.set.i} n={doc.set.n} cw={cw} ch={ch} /> : <Bg theme={doc.theme} v={v} />}
+          </div>
           <R f={doc.set?.kind === "carousel" ? { ...doc.fields, slide: undefined } : doc.fields} pal={pal} theme={doc.theme} img={images} />
           {doc.set?.kind === "carousel" && <SlideChrome i={doc.set.i} n={doc.set.n} pal={pal} />}
         </>}

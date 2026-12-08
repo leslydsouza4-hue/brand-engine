@@ -8,6 +8,8 @@ import { fallbackCraft, planBatch, planCarousel, planCraft } from "./craftPlan";
 import { H, HIGHLY_POSES, SAMPLE, TEMPLATES, W, newId, type CraftDoc, type CraftFields, type CraftImages, type CraftTemplateId, type CraftTheme } from "./craftTypes";
 import { getFontEmbedCSS } from "../fontEmbed";
 import { ModelPicker } from "./ModelPicker";
+import { AnimateDialog } from "./AnimateDialog";
+import { Film } from "lucide-react";
 import { fillLayout, firstText, planReference, readSaved, refineReference, writeSaved, type SavedLayout } from "./refLayout";
 import { Bookmark } from "lucide-react";
 import { modelApi, readModel } from "./craftTypes";
@@ -63,6 +65,7 @@ export function CraftStudio({ seed, onConsumeSeed, onLegacy }: { seed?: CraftSee
   const [sel, setSel] = useState<string | null>(null);
   const [cutting, setCutting] = useState(false);
   const [exporting, setExporting] = useState(false);
+  const [animOpen, setAnimOpen] = useState(false);
   const [mode, setModeS] = useState<CraftMode>(() => (localStorage.getItem("brandEngine.craftMode.v1") as CraftMode) || "single");
   const setMode = (m: CraftMode) => { setModeS(m); localStorage.setItem("brandEngine.craftMode.v1", m); };
   const [slidesN, setSlidesN] = useState(5);
@@ -388,6 +391,7 @@ export function CraftStudio({ seed, onConsumeSeed, onLegacy }: { seed?: CraftSee
                 writeSaved([{ id: newId(), name: firstText(layout), layout, at: Date.now() }, ...saved]);
               }} title="Save this layout as a template"><Bookmark size={15} />Save as template</button>}
               {sel && <button onClick={() => { const off = { ...doc.off }; off[sel] = { x: 0, y: 0, s: 1 }; update({ ...doc, off }); }} title="Reset selected"><Trash2 size={15} /></button>}
+              <button className="anim" onClick={() => setAnimOpen(true)} title="Bring this design to life and save an MP4"><Film size={15} />Animate</button>
               <div className="cs-dl">
                 <button className="dl" onClick={() => void download(false)} disabled={exporting}>{exporting ? <Loader2 size={15} className="animate-spin" /> : <Download size={15} />}Download {size}</button>
                 <button className="dl more" onClick={() => setDlOpen((o) => !o)} aria-label="More download options"><Chev size={15} /></button>
@@ -469,6 +473,7 @@ export function CraftStudio({ seed, onConsumeSeed, onLegacy }: { seed?: CraftSee
         )}
       </div>
 
+      {animOpen && doc && <AnimateDialog doc={doc} images={images} size={size} onClose={() => setAnimOpen(false)} />}
       {/* full-size, clean copy used for export */}
       <div ref={exportRef} style={{ position: "fixed", left: -20000, top: 0, width: W, height: H, pointerEvents: "none" }} aria-hidden>
         {doc && <CraftDesign doc={doc} images={images} />}

@@ -64,12 +64,21 @@ export function engineArrival(title: string) {
   const from = u.searchParams.get("from");
   if (from || u.searchParams.get("theme")) { u.searchParams.delete("from"); u.searchParams.delete("theme"); history.replaceState(null, "", u.pathname + (u.search ? u.search : "") + u.hash); }
   if (reduce) return;
-  html.classList.add("ui-enter");
-  setTimeout(() => html.classList.remove("ui-enter"), 1600);
-  if (!from) return;
-  const o = document.createElement("div");
-  o.className = "eng-in";
-  o.innerHTML = `<div class="eng-in-card"><i></i><b>${title}</b></div>`;
-  document.body.appendChild(o);
-  setTimeout(() => o.remove(), 1500);
+  let o: HTMLDivElement | null = null;
+  if (from) {
+    o = document.createElement("div");
+    o.className = "eng-in";
+    o.innerHTML = `<div class="eng-in-card"><i></i><b>${title}</b></div>`;
+    (document.body || html).appendChild(o);
+  }
+  // hold the hand-off card until the app shell is on screen, then dissolve it while the UI rises in
+  const t0 = performance.now();
+  const wait = () => {
+    if (!document.querySelector(".ui-side") && performance.now() - t0 < 12000) { requestAnimationFrame(wait); return; }
+    html.classList.remove("eng-arriving");
+    html.classList.add("ui-enter");
+    setTimeout(() => html.classList.remove("ui-enter"), 1800);
+    if (o) { o.classList.add("go"); const el = o; setTimeout(() => el.remove(), 1500); }
+  };
+  requestAnimationFrame(wait);
 }

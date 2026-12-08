@@ -3,6 +3,7 @@
 @import "tw-animate-css";
 @plugin "@tailwindcss/typography";
 @import "./ui-light.css";
+@import "./ui-v20.css";
 
 @custom-variant dark (&:is(.dark *));
 

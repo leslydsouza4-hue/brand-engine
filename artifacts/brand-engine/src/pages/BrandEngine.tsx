@@ -2,6 +2,8 @@ import { useState, useEffect } from "react";
 import { Sidebar } from "@/components/brand/Sidebar";
 import { Toolbar } from "@/components/brand/Toolbar";
 import { CraftStart } from "@/components/brand/CraftStart";
+import { CraftStudio, type CraftSeed } from "@/components/brand/craft/CraftStudio";
+import AuroraBg from "@/components/brand/AuroraBg";
 import { TemplatesWorkspace } from "@/components/brand/TemplatesWorkspace";
 import { ShaunWorkspace } from "@/components/brand/ShaunWorkspace";
 import { ZoomWorkspace } from "@/components/brand/ZoomWorkspace";
@@ -80,7 +82,12 @@ function BrandEngineInner({
   }, []);
   // Craft Magic opens on the empty prompt screen until something is sent (or the editor is opened).
   const [craftStarted, setCraftStarted] = useState(false);
+  const [craftSeedImage, setCraftSeedImage] = useState<string | null>(null);
+  const [craftView, setCraftView] = useState<"studio" | "legacy">("studio");
+  const [studioSeed, setStudioSeed] = useState<CraftSeed | null>(null);
   const showCraftStart = currentMode === "templates" && !craftStarted;
+  // Hand-offs from Brand Brain still open the classic editor with the prompt.
+  useEffect(() => { if (craftSeedPrompt) { setCraftView("legacy"); setCraftStarted(true); } }, [craftSeedPrompt]);
   const previousWorkspace = useRef(brandMode === "levelup26" ? "image-library" : brandMode === "summer-of-ai" ? "summer-sun-drunk" : "templates");
   useEffect(() => {
     if (currentMode !== "saved-sessions") previousWorkspace.current = currentMode;
@@ -125,11 +132,12 @@ function BrandEngineInner({
 
   return (
     <div data-brand-mode={brandMode} className="ui-shell" style={themeVars}>
+      <AuroraBg strong={showCraftStart} />
       <Sidebar currentMode={currentMode} setMode={navigateWorkspace} summerSection={summerSection} setSummerSection={setSummerSection} mobileOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
 
       <main className="ui-panel">
         {showCraftStart ? (
-          <CraftStart onSend={(p) => { setCraftStarted(true); sendToCraft(p, true); }} onSkip={() => setCraftStarted(true)} />
+          <CraftStart onSend={(p, img, t, ref, m) => { setStudioSeed({ prompt: p, image: img, template: t, refImage: ref, mode: m }); setCraftView("studio"); setCraftStarted(true); }} onSkip={() => { setCraftView("legacy"); setCraftStarted(true); }} onBrowse={() => { setCraftView("studio"); setCraftStarted(true); }} />
         ) : (
         <Toolbar
           onMenuToggle={() => setSidebarOpen(true)}
@@ -151,7 +159,8 @@ function BrandEngineInner({
         )}
 
         {currentMode === "brand-brain" && <BrandBrainWorkspace onSendToCraft={sendToCraft} />}
-        {currentMode === "templates" && !showCraftStart && <TemplatesWorkspace seedPrompt={craftSeedPrompt} autoRun={craftAutoRun} onConsumeSeed={() => setCraftSeedPrompt(null)} />}
+        {currentMode === "templates" && !showCraftStart && craftView === "studio" && <CraftStudio seed={studioSeed} onConsumeSeed={() => setStudioSeed(null)} onLegacy={() => setCraftView("legacy")} />}
+        {currentMode === "templates" && !showCraftStart && craftView === "legacy" && <TemplatesWorkspace seedPrompt={craftSeedPrompt} seedImage={craftSeedImage} autoRun={craftAutoRun} onConsumeSeed={() => { setCraftSeedPrompt(null); setCraftSeedImage(null); }} />}
         {currentMode === "landing-page" && <LandingPageWorkspace />}
         {currentMode === "shaun-thumbnails" && <ShaunWorkspace />}
         {currentMode === "content-army" && <ContentArmyWorkspace />}

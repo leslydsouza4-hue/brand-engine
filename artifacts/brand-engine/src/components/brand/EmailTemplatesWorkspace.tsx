@@ -382,12 +382,14 @@ function SelectableText({
           whiteSpace: "pre-wrap",
           cursor: isActive ? (isEditing ? "text" : "default") : "default",
           minHeight: isActive && !text ? `${fontPx}px` : undefined,
+          // Empty: the placeholder below holds the space, so the next block never overlaps it.
+          ...(!text ? { position: "absolute" as const, inset: 0, zIndex: 1 } : null),
           ...(isHead ? headColorStyle : subColorStyle),
         }}
       />
       {!text && (
         <div
-          className={isHead ? "absolute top-0 left-0 pointer-events-none font-['Poppins'] font-black leading-[1.05]" : "absolute top-0 left-0 pointer-events-none font-['Poppins'] font-semibold leading-[1.35]"}
+          className={isHead ? "relative pointer-events-none font-['Poppins'] font-black leading-[1.05]" : "relative pointer-events-none font-['Poppins'] font-semibold leading-[1.35]"}
           style={{
             fontSize: `${fontPx}px`,
             color: "rgba(255,255,255,0.25)",
@@ -1273,7 +1275,7 @@ export function EmailTemplatesWorkspace() {
   return (
     <div className="flex flex-col md:flex-row flex-1 overflow-hidden p-0 gap-0">
       {/* Sidebar / Controls */}
-      <div className="w-full md:w-[340px] shrink-0 overflow-y-auto sidebar-scroll border-r border-[rgba(255,255,255,0.06)] p-[24px] flex flex-col gap-[20px]">
+      <div className="ui-form w-full md:w-[340px] shrink-0 overflow-y-auto sidebar-scroll border-r border-[rgba(255,255,255,0.06)] p-[24px] flex flex-col gap-[20px]">
         <div>
           <div className="text-[12.5px] font-semibold tracking-[-0.1px] text-[#B4BFD0] mb-[10px] flex items-center gap-[6px]">
             <FileDown className="w-[12px] h-[12px]" /> Import from Google Doc

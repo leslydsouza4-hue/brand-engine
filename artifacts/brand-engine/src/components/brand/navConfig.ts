@@ -19,8 +19,8 @@ export const HL_GROUPS: NavGroup[] = [
   { label: "Create", tools: [
     { id: "templates", label: "Craft Magic", icon: Sparkles, description: "Describe a design and get social posts, ads and slides on brand." },
   ]},
-  { label: "Thumbnails & video", tools: [
-    { id: "shaun-thumbnails", label: "Shaun Comin Atcha", icon: User, description: "Feature-update thumbnails and vertical Shaun videos." },
+  { label: "Thumbnails", tools: [
+    { id: "shaun-thumbnails", label: "Shaun Comin Atcha", icon: User, description: "Feature-update thumbnails." },
     { id: "content-army", label: "Content Army", icon: MonitorPlay, description: "YouTube thumbnails for Content Army videos." },
     { id: "did-you-know", label: "Did You Know", icon: Lightbulb, description: "Tip-style thumbnails with a product screenshot." },
     { id: "spotlight-sessions", label: "Spotlight Sessions", icon: Mic2, description: "Speaker thumbnails for Spotlight Sessions." },
@@ -99,4 +99,11 @@ export function readRecentTools(): string[] {
 export function pushRecentTool(id: string) {
   if (id === "home" || UTILITY_TOOLS.some((t) => t.id === id)) return;
   try { localStorage.setItem(RECENT_KEY, JSON.stringify([id, ...readRecentTools().filter((x) => x !== id)].slice(0, 6))); } catch { /* storage blocked */ }
+}
+
+/** The sidebar group a tool sits in (for the page header eyebrow). */
+export function groupOf(id: string, mode: BrandMode = "highlevel"): string | undefined {
+  for (const g of groupsFor(mode)) if (g.tools.some((t) => t.id === id)) return g.label === "Create" ? undefined : g.label;
+  if (UTILITY_TOOLS.some((t) => t.id === id)) return "Brand Engine";
+  return undefined;
 }

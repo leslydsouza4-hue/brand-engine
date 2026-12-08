@@ -1,5 +1,5 @@
 import { useState, useMemo, useRef, useCallback, useEffect, useLayoutEffect } from "react";
-import { Check, Image as ImageIcon, UploadCloud, X, Monitor, Move, RotateCcw, Link2, Loader2, Sparkles, Crop, FileText, ChevronDown, LayoutGrid } from "lucide-react";
+import { Check, Image as ImageIcon, UploadCloud, X, Monitor, Move, RotateCcw, Link2, Loader2, Sparkles, Crop, FileText, ChevronDown, LayoutGrid, Type, User as UserIcon } from "lucide-react";
 import { useDragOffset } from "./useDragOffset";
 import { CropModal } from "./CropModal";
 import { LivePreview } from "./LivePreview";
@@ -73,10 +73,13 @@ const BG_URL = `${import.meta.env.BASE_URL}assets/content-army/bg-content-army.p
 type ThumbnailLayout = "classic" | "person-left" | "person-right";
 
 const LAYOUT_PRESETS: Record<ThumbnailLayout, { personX: number; personY: number; label: string; desc: string }> = {
-  "classic": { personX: 75, personY: 50, label: "Classic", desc: "Bottom text" },
-  "person-left": { personX: 22, personY: 55, label: "Left", desc: "Text right" },
-  "person-right": { personX: 78, personY: 50, label: "Right", desc: "Text left" },
+  "classic": { personX: 75, personY: 50, label: "Text bottom", desc: "" },
+  "person-left": { personX: 22, personY: 55, label: "Text right", desc: "" },
+  "person-right": { personX: 78, personY: 50, label: "Text left", desc: "" },
 };
+
+// Support-doc auto-fill hidden (Lesly, 7 Dec 2026): not used for Content Army.
+const SUPPORT_DOC_ENABLED = false;
 
 export function ContentArmyWorkspace() {
   const { isExporting, handleExport, captureToQueue } = useExport();
@@ -289,7 +292,7 @@ export function ContentArmyWorkspace() {
       <div className="ui-form w-full md:w-[380px] md:min-w-[380px] overflow-y-auto pt-[20px] px-[16px] md:px-[28px] pb-[28px] border-b md:border-b-0 md:border-r border-[rgba(255,255,255,0.06)] flex flex-col max-h-[50vh] md:max-h-none">
 
         <div className="pt-[10px] pb-[16px]">
-          <div className="text-[12.5px] font-semibold tracking-[-0.1px] text-[#B4BFD0] mb-[12px]">Select Person</div>
+          <h6 className="ca-h"><i className="tl-ic"><UserIcon size={14} /></i>Select person</h6>
 
           <div className="grid grid-cols-2 gap-[8px] mb-[14px]">
             {TEAM.map((member) => {
@@ -415,31 +418,21 @@ export function ContentArmyWorkspace() {
         </div>
 
         <div className="border-t border-[rgba(255,255,255,0.04)] pt-[16px] pb-[12px]">
-          <div className="text-[12.5px] font-semibold tracking-[-0.1px] text-[#B4BFD0] mb-[10px] flex items-center gap-[6px]">
-            <LayoutGrid className="w-[12px] h-[12px] text-[#2896FB]" />
-            Layout
-          </div>
-          <div className="flex gap-[6px] mb-[4px]">
+          <h6 className="ca-h"><i className="tl-ic"><LayoutGrid size={14} /></i>Layout</h6>
+          <div className="ca-lay">
             {(["classic", "person-left", "person-right"] as ThumbnailLayout[]).map((l) => {
               const preset = LAYOUT_PRESETS[l];
-              const isActive = layout === l;
               return (
-                <button
-                  key={l}
-                  onClick={() => handleLayoutChange(l)}
-                  className={`flex-1 py-[8px] px-[6px] border rounded-[10px] font-inherit cursor-pointer text-center transition-all flex flex-col items-center gap-[2px]
-                    ${isActive
-                      ? 'border-[rgba(40,150,251,0.25)] text-[#2896FB] bg-[rgba(40,150,251,0.08)]'
-                      : 'border-[rgba(255,255,255,0.06)] bg-[rgba(255,255,255,0.02)] text-[#64748B] hover:border-[rgba(40,150,251,0.15)] hover:text-[#CBD5E1]'}`}
-                >
-                  <span className="text-[11px] font-semibold">{preset.label}</span>
-                  <span className="text-[8px] opacity-60">{preset.desc}</span>
+                <button key={l} className={layout === l ? "on" : ""} onClick={() => handleLayoutChange(l)} aria-pressed={layout === l}>
+                  <span className={`ca-mini ${l === "classic" ? "tx-bottom" : l === "person-left" ? "tx-right" : "tx-left"}`}><i className="t1" /><i className="t2" /><i className="t3" /></span>
+                  <b>{preset.label}</b>
                 </button>
               );
             })}
           </div>
         </div>
 
+        {SUPPORT_DOC_ENABLED && (
         <div className="border-t border-[rgba(255,255,255,0.04)] pt-[16px] pb-[12px]">
           <div className="text-[12.5px] font-semibold tracking-[-0.1px] text-[#B4BFD0] mb-[10px] flex items-center gap-[6px]">
             <FileText className="w-[12px] h-[12px] text-[#2896FB]" />
@@ -528,57 +521,25 @@ export function ContentArmyWorkspace() {
             </div>
           )}
         </div>
+        )}
 
-        <div className="flex flex-col gap-[12px] py-[8px] pb-[20px]">
-          <div className="flex flex-col">
-            <label className="text-[12.5px] font-semibold tracking-[-0.1px] text-[#B4BFD0] mb-[8px] flex items-center justify-between">
-              Headline
-              <span className="text-[10px] font-medium text-[#475569] normal-case tracking-normal">{wordCount} words</span>
-            </label>
-            <input
-              type="text"
-              value={headline}
-              onChange={e => setHeadline(e.target.value)}
-              placeholder="Enter bold headline..."
-              maxLength={60}
-              className="w-full py-[14px] px-[18px] bg-[rgba(0,0,0,0.15)] border border-[rgba(255,255,255,0.06)] rounded-[12px] font-['Poppins'] text-[18px] font-bold text-[#E2E8F0] outline-none focus:border-[rgba(40,150,251,0.3)] focus:bg-[rgba(0,0,0,0.25)] placeholder:text-[#475569]"
-            />
-            <div className="flex items-center gap-[6px] mt-[8px]">
-              <span className="text-[12.5px] font-semibold tracking-[-0.1px] text-[#B4BFD0]">Lines:</span>
-              <div className="flex gap-[3px] p-[2px] bg-[rgba(255,255,255,0.04)] rounded-[8px] border border-[rgba(255,255,255,0.06)] flex-1">
-                {(["auto", 1, 2, 3] as const).map(opt => (
-                  <button
-                    key={String(opt)}
-                    onClick={() => setHeadlineMaxLines(opt)}
-                    className={`flex-1 py-[5px] px-[8px] rounded-[6px] text-[11px] font-bold cursor-pointer transition-all border-none ${
-                      headlineMaxLines === opt
-                        ? "bg-[rgba(40,150,251,0.18)] text-[#7CC8FF]"
-                        : "bg-transparent text-[#64748B] hover:text-[#94A3B8]"
-                    }`}
-                  >
-                    {opt === "auto" ? "Auto" : opt}
-                  </button>
-                ))}
-              </div>
-            </div>
+        <div className="ca-text">
+          <h6 className="ca-h"><i className="tl-ic"><Type size={14} /></i>Text</h6>
+          <label className="tl-f tl-big"><span>Headline<em>{wordCount} words</em></span>
+            <textarea rows={2} value={headline} onChange={e => setHeadline(e.target.value.replace(/\n/g, " "))} placeholder="Enter bold headline..." maxLength={60} />
+          </label>
+          <div className="tl-lines">
+            {([{ v: "auto", g: "A", l: "Auto" }, { v: 1, g: "—", l: "1 line" }, { v: 2, g: "=", l: "2 lines" }, { v: 3, g: "≡", l: "3 lines" }] as const).map(o => (
+              <button key={String(o.v)} className={headlineMaxLines === o.v ? "on" : ""} onClick={() => setHeadlineMaxLines(o.v)}><b>{o.g}</b>{o.l}</button>
+            ))}
           </div>
-          <div className="flex flex-col">
-            <label className="text-[12.5px] font-semibold tracking-[-0.1px] text-[#B4BFD0] mb-[8px]">
-              Subtext
-            </label>
-            <input
-              type="text"
-              value={subtext}
-              onChange={e => setSubtext(e.target.value)}
-              placeholder="Supporting text..."
-              maxLength={40}
-              className="w-full py-[10px] px-[14px] bg-[rgba(0,0,0,0.15)] border border-[rgba(255,255,255,0.06)] rounded-[12px] font-inherit text-[13.5px] text-[#E2E8F0] outline-none focus:border-[rgba(40,150,251,0.3)] focus:bg-[rgba(0,0,0,0.25)] placeholder:text-[#475569]"
-            />
-          </div>
+          <label className="tl-f"><span>Subtext</span>
+            <input value={subtext} onChange={e => setSubtext(e.target.value)} placeholder="Supporting text..." maxLength={40} />
+          </label>
         </div>
 
         <div className="border-t border-[rgba(255,255,255,0.04)] pt-[16px]">
-          <div className="text-[12.5px] font-semibold tracking-[-0.1px] text-[#B4BFD0] mb-[12px]">Screenshot / Image</div>
+          <h6 className="ca-h"><i className="tl-ic"><ImageIcon size={14} /></i>Screenshot / image</h6>
 
           <input
             type="file"

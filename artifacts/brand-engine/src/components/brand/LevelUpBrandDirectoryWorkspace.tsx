@@ -52,7 +52,7 @@ export function LevelUpBrandDirectoryWorkspace() {
         <div className="max-w-[1100px] mx-auto">
           <div className="mb-[28px]">
             <div className="text-[11px] uppercase tracking-[.18em] text-[#69DDF4] mb-[6px]">LevelUp 26 / Assets</div>
-            <h1 className="text-[22px] font-bold text-white mb-[4px]">Brand Directory</h1>
+            <h1 className="ui-dup-title text-[22px] font-bold text-white mb-[4px]">Brand Directory</h1>
             <p data-testid="text-levelup-directory-summary" className="text-[13px] text-[#94A3B8]">
               {manifest.assets.length} sourced LevelUp 2026 assets from Figma. Browse, preview and download originals. Collection is partial.
             </p>

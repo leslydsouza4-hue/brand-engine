@@ -181,7 +181,7 @@ export function CustomerJourneyWorkspace() {
   return (
     <div className="flex-1 flex overflow-hidden">
       {/* SIDEBAR */}
-      <div className="w-[280px] shrink-0 border-r border-white/5 bg-[rgba(3,11,23,0.5)] overflow-y-auto sidebar-scroll p-[20px] flex flex-col gap-[16px]">
+      <div className="ui-form w-[280px] shrink-0 border-r border-white/5 bg-[rgba(3,11,23,0.5)] overflow-y-auto sidebar-scroll p-[20px] flex flex-col gap-[16px]">
         <div>
           <h2 className="text-white text-[15px] font-semibold mb-[4px]">Customer Journey</h2>
           <p className="text-[11px] text-[#64748B] leading-[1.5]">Print-ready infographic — 8.5×11". Edit content and export as PDF or PNG.</p>

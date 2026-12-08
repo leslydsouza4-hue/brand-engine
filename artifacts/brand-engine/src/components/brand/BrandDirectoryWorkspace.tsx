@@ -1,6 +1,5 @@
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Download, Search, ChevronDown, ChevronRight, FolderOpen } from "lucide-react";
+import { Download, Search, ChevronRight } from "lucide-react";
 
 const BASE = import.meta.env.BASE_URL;
 
@@ -170,197 +169,79 @@ function downloadAsset(filePath: string, name: string) {
   document.body.removeChild(a);
 }
 
+const darkTile = (item: AssetItem, catId: string) =>
+  catId === "logos" ? /Light|AllWhite|OnDarkBlue/.test(item.file) : catId === "orbits" || catId === "icons";
+
+function Tile({ item, catId }: { item: AssetItem; catId: string }) {
+  const cover = catId === "backgrounds-dark" || catId === "backgrounds-light" || catId === "bundles";
+  return (
+    <button className={`bd-tile ${cover ? "cover" : ""} ${darkTile(item, catId) ? "dk" : ""} ${catId === "highly" ? "hl" : ""}`} onClick={() => downloadAsset(item.file, item.name)} title={`Download ${item.name}`}>
+      <span className="bd-art"><img src={item.preview} alt={item.name} loading="lazy" /></span>
+      <span className="bd-cap"><span>{item.name}</span><i><Download size={14} /></i></span>
+    </button>
+  );
+}
+
 export function BrandDirectoryWorkspace() {
   const [searchQuery, setSearchQuery] = useState("");
-  const [expandedCategories, setExpandedCategories] = useState<Set<string>>(new Set(["logos"]));
-
-  const toggleCategory = (id: string) => {
-    setExpandedCategories(prev => {
-      const next = new Set(prev);
-      if (next.has(id)) next.delete(id);
-      else next.add(id);
-      return next;
-    });
-  };
-
-  const isSearching = searchQuery.trim().length > 0;
-
-  const filteredCategories = CATEGORIES.map(cat => ({
-    ...cat,
-    items: cat.items.filter(item =>
-      !searchQuery || item.name.toLowerCase().includes(searchQuery.toLowerCase()) || cat.title.toLowerCase().includes(searchQuery.toLowerCase())
-    ),
-  })).filter(cat => cat.items.length > 0);
-
+  const [active, setActive] = useState<string>("overview");
+  const [copied, setCopied] = useState<string | null>(null);
+  const q = searchQuery.trim().toLowerCase();
+  const isSearching = q.length > 0;
+  const filtered = CATEGORIES.map(cat => ({ ...cat, items: cat.items.filter(i => !q || i.name.toLowerCase().includes(q) || cat.title.toLowerCase().includes(q)) })).filter(c => c.items.length > 0);
   const totalAssets = CATEGORIES.reduce((sum, cat) => sum + cat.items.length, 0);
+  const cat = CATEGORIES.find(c => c.id === active);
+  const copy = (hex: string) => { navigator.clipboard?.writeText(hex); setCopied(hex); window.setTimeout(() => setCopied(c => (c === hex ? null : c)), 1200); };
 
   return (
-    <div className="flex flex-1 overflow-hidden">
-      <div className="flex-1 overflow-y-auto px-[16px] md:px-[40px] py-[24px]">
-        <div className="max-w-[1100px] mx-auto">
-          <div className="mb-[28px]">
-            <h1 className="text-[22px] font-bold text-white mb-[4px]">Brand Directory</h1>
-            <p className="text-[13px] text-[#64748B]">
-              {totalAssets} official HighLevel brand assets — logos, backgrounds, mascots, icons, and more. Click to download.
-            </p>
-          </div>
+    <div className="bd">
+      <h1 className="ui-dup-title">Brand Directory</h1>
+      <aside className="bd-nav">
+        <label className="bd-search"><Search size={16} /><input value={searchQuery} onChange={e => setSearchQuery(e.target.value)} placeholder="Search assets" /></label>
+        <button className={`bd-ni ${active === "overview" && !isSearching ? "on" : ""}`} onClick={() => { setActive("overview"); setSearchQuery(""); }}>
+          <i className="bd-dot" style={{ background: "linear-gradient(135deg,#2896FB,#17D94B)" }} /><span>Overview</span><em>{totalAssets}</em>
+        </button>
+        {CATEGORIES.map(c => (
+          <button key={c.id} className={`bd-ni ${active === c.id && !isSearching ? "on" : ""}`} onClick={() => { setActive(c.id); setSearchQuery(""); }}>
+            <i className="bd-dot" style={{ background: c.color }} /><span>{c.title}</span><em>{c.items.length}</em>
+          </button>
+        ))}
+      </aside>
 
-          <div className="relative mb-[24px]">
-            <Search className="absolute left-[14px] top-1/2 -translate-y-1/2 w-[16px] h-[16px] text-[#475569]" />
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={e => setSearchQuery(e.target.value)}
-              placeholder="Search assets..."
-              className="w-full py-[11px] pl-[40px] pr-[16px] bg-[rgba(255,255,255,0.03)] border border-[rgba(255,255,255,0.06)] rounded-[12px] text-white font-['Poppins'] text-[13px] outline-none focus:border-[rgba(0,178,169,0.3)] placeholder:text-[#475569] transition-all"
-            />
-          </div>
-
-          {!isSearching && <div className="mb-[32px] p-[20px] bg-[rgba(255,255,255,0.02)] border border-[rgba(255,255,255,0.05)] rounded-[16px]">
-            <div className="text-[12.5px] font-semibold tracking-[-0.1px] text-[#B4BFD0] mb-[14px]">Brand Colors</div>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-[10px]">
-              {BRAND_COLORS.map(c => (
-                <div
-                  key={c.hex}
-                  className="flex items-center gap-[10px] py-[8px] px-[10px] bg-[rgba(255,255,255,0.02)] border border-[rgba(255,255,255,0.04)] rounded-[10px] cursor-pointer hover:border-[rgba(255,255,255,0.1)] transition-all group"
-                  onClick={() => navigator.clipboard.writeText(c.hex)}
-                  title="Click to copy hex"
-                >
-                  <div
-                    className="w-[28px] h-[28px] rounded-[8px] shrink-0 border border-[rgba(255,255,255,0.1)]"
-                    style={{ backgroundColor: c.hex }}
-                  />
-                  <div className="min-w-0">
-                    <div className="text-[11px] font-semibold text-white truncate">{c.name}</div>
-                    <div className="text-[10px] text-[#64748B] font-mono group-hover:text-[#00B2A9] transition-colors">{c.hex}</div>
-                  </div>
-                </div>
-              ))}
-            </div>
-            <div className="mt-[10px] text-[10px] text-[#475569]">
-              Font: Poppins (all weights) — click any swatch to copy hex code
-            </div>
-          </div>}
-
-          <div className="flex flex-col gap-[8px]">
-            {filteredCategories.map(cat => {
-              const isExpanded = isSearching || expandedCategories.has(cat.id);
-              return (
-                <div
-                  key={cat.id}
-                  className="bg-[rgba(255,255,255,0.015)] border border-[rgba(255,255,255,0.05)] rounded-[14px] overflow-hidden"
-                >
-                  <button
-                    onClick={() => toggleCategory(cat.id)}
-                    className="w-full flex items-center gap-[12px] py-[14px] px-[18px] cursor-pointer bg-transparent border-none transition-all hover:bg-[rgba(255,255,255,0.02)]"
-                  >
-                    <div
-                      className="w-[8px] h-[8px] rounded-full shrink-0"
-                      style={{ backgroundColor: cat.color, boxShadow: `0 0 10px ${cat.color}40` }}
-                    />
-                    <div className="flex-1 text-left">
-                      <div className="text-[13px] font-semibold text-white">{cat.title}</div>
-                      <div className="text-[11px] text-[#64748B]">{cat.description}</div>
-                    </div>
-                    <span className="text-[11px] text-[#475569] font-medium mr-[8px]">{cat.items.length} assets</span>
-                    {isExpanded
-                      ? <ChevronDown className="w-[16px] h-[16px] text-[#475569]" />
-                      : <ChevronRight className="w-[16px] h-[16px] text-[#475569]" />
-                    }
+      <div className="bd-main">
+        {isSearching ? (
+          filtered.length ? filtered.map(c => (
+            <section key={c.id} className="bd-sec">
+              <div className="bd-sh"><h2>{c.title}</h2><span>{c.items.length} found</span></div>
+              <div className={`bd-grid g-${c.id}`}>{c.items.map(i => <Tile key={i.file} item={i} catId={c.id} />)}</div>
+            </section>
+          )) : <div className="bd-empty"><b>No assets found</b><span>Try another word, like “icon” or “dark”.</span></div>
+        ) : cat ? (
+          <section className="bd-sec">
+            <div className="bd-sh big"><div><h2>{cat.title}</h2><p>{cat.description}</p></div><span>{cat.items.length} assets · click to download</span></div>
+            <div className={`bd-grid g-${cat.id}`}>{cat.items.map(i => <Tile key={i.file} item={i} catId={cat.id} />)}</div>
+          </section>
+        ) : (
+          <>
+            <section className="bd-card bd-colors">
+              <div className="bd-sh"><h2>Brand colours</h2><span>Font: Poppins · click a colour to copy</span></div>
+              <div className="bd-chips">
+                {BRAND_COLORS.map(c => (
+                  <button key={c.hex} className="bd-chip" onClick={() => copy(c.hex)} title={c.usage}>
+                    <i style={{ background: c.hex }} />
+                    <span><b>{c.name}</b><code>{copied === c.hex ? "Copied" : c.hex}</code></span>
                   </button>
-
-                  <AnimatePresence>
-                    {isExpanded && (
-                      <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.25 }}
-                        className="overflow-hidden"
-                      >
-                        <div className="px-[18px] pb-[16px]">
-                          <div className={`grid gap-[10px] ${
-                            cat.id === "highly"
-                              ? "grid-cols-3 md:grid-cols-5"
-                              : cat.id === "logos"
-                                ? "grid-cols-2 md:grid-cols-4"
-                                : "grid-cols-2 md:grid-cols-3"
-                          }`}>
-                            {cat.items.map(item => (
-                              <motion.div
-                                key={item.file}
-                                initial={{ opacity: 0, y: 8 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                className="group relative rounded-[10px] border border-[rgba(255,255,255,0.05)] bg-[rgba(255,255,255,0.02)] overflow-hidden hover:border-[rgba(255,255,255,0.12)] transition-all cursor-pointer"
-                                onClick={() => downloadAsset(item.file, item.name)}
-                              >
-                                <div className={`w-full flex items-center justify-center p-[8px] ${
-                                  cat.id === "backgrounds-dark"
-                                    ? "aspect-[16/9]"
-                                    : cat.id === "backgrounds-light"
-                                      ? "aspect-[16/9]"
-                                      : cat.id === "highly"
-                                        ? "aspect-square"
-                                        : "aspect-square"
-                                }`}>
-                                  <img
-                                    src={item.preview}
-                                    alt={item.name}
-                                    className={`max-w-full max-h-full object-contain ${
-                                      cat.id === "backgrounds-dark" || cat.id === "backgrounds-light" || cat.id === "bundles"
-                                        ? "w-full h-full object-cover rounded-[4px]"
-                                        : ""
-                                    }`}
-                                    loading="lazy"
-                                  />
-                                </div>
-                                <div className="py-[6px] px-[8px] bg-[rgba(0,0,0,0.2)] flex items-center justify-between gap-[4px]">
-                                  <span className="text-[9px] font-medium text-[#94A3B8] truncate">{item.name}</span>
-                                  <Download className="w-[11px] h-[11px] text-[#475569] shrink-0 group-hover:text-[#00B2A9] transition-colors" />
-                                </div>
-                              </motion.div>
-                            ))}
-                          </div>
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </div>
-              );
-            })}
-          </div>
-
-          {!isSearching && <div className="mt-[32px] mb-[24px] p-[20px] bg-[rgba(255,255,255,0.02)] border border-[rgba(255,255,255,0.05)] rounded-[16px]">
-            <div className="text-[12.5px] font-semibold tracking-[-0.1px] text-[#B4BFD0] mb-[10px]">Brand Guidelines</div>
-            <div className="grid grid-cols-2 gap-[16px] text-[12px] text-[#94A3B8] leading-[1.6]">
-              <div>
-                <div className="text-[11px] font-semibold text-white mb-[4px]">Logo Usage</div>
-                <ul className="list-disc list-inside text-[11px] text-[#64748B] space-y-[2px]">
-                  <li>Use Light version on dark backgrounds</li>
-                  <li>Use Dark version on light backgrounds</li>
-                  <li>Maintain clear space around the logo</li>
-                  <li>Never distort, rotate, or recolor the logo</li>
-                </ul>
+                ))}
               </div>
-              <div>
-                <div className="text-[11px] font-semibold text-white mb-[4px]">Typography</div>
-                <ul className="list-disc list-inside text-[11px] text-[#64748B] space-y-[2px]">
-                  <li>Primary font: Poppins (all weights)</li>
-                  <li>Headlines: Bold/Black, uppercase</li>
-                  <li>Body: Regular/Medium</li>
-                  <li>Tracking: tight for headlines, normal for body</li>
-                </ul>
-              </div>
-            </div>
-          </div>}
-
-          {isSearching && filteredCategories.length === 0 && (
-            <div className="text-center py-[60px]">
-              <div className="text-[15px] text-[#475569] mb-[4px]">No assets found</div>
-              <div className="text-[12px] text-[#334155]">Try a different search term</div>
-            </div>
-          )}
-        </div>
+            </section>
+            {(() => { const logos = CATEGORIES[0]; return (
+              <section className="bd-sec">
+                <div className="bd-sh"><h2>{logos.title}</h2><span>{logos.items.length} assets · click to download</span></div>
+                <div className="bd-grid g-logos">{logos.items.map(i => <Tile key={i.file} item={i} catId={logos.id} />)}</div>
+              </section>
+            ); })()}
+          </>
+        )}
       </div>
     </div>
   );

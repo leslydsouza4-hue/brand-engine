@@ -353,7 +353,7 @@ Deep navy gradient background with a soft green glow orb behind the center card.
   },
 ];
 
-export function TemplatesWorkspace({ seedPrompt, onConsumeSeed, autoRun }: { seedPrompt?: string | null; onConsumeSeed?: () => void; autoRun?: boolean } = {}) {
+export function TemplatesWorkspace({ seedPrompt, seedImage, onConsumeSeed, autoRun }: { seedPrompt?: string | null; seedImage?: string | null; onConsumeSeed?: () => void; autoRun?: boolean } = {}) {
   const { isExporting, handleExport } = useExport();
   const [activeCategory, setActiveCategory] = useState(CATEGORIES[0]);
   const [activeSize, setActiveSize] = useState(CATEGORIES[0].sizes[0]);
@@ -429,6 +429,10 @@ export function TemplatesWorkspace({ seedPrompt, onConsumeSeed, autoRun }: { see
   useEffect(() => {
     if (seedPrompt && seedPrompt.trim()) {
       setAiPrompt(seedPrompt);
+      // An image attached on the Craft start screen becomes the featured item (cut out, then composited).
+      if (seedImage) {
+        void fetch(seedImage).then(r => r.blob()).then(b => handleCustomItemUpload(new File([b], "craft-item.png", { type: b.type || "image/png" })));
+      }
       pendingRun.current = !!autoRun;
       onConsumeSeed?.();
       // Scroll the prompt textarea into view so the user sees the handoff.

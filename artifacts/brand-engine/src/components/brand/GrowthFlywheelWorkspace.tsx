@@ -1490,7 +1490,7 @@ function LeftSidebar({
   isExporting: boolean;
 }) {
   return (
-    <div className="w-[300px] shrink-0 border-r border-white/5 bg-[rgba(3,11,23,0.6)] flex flex-col h-full">
+    <div className="ui-form w-[300px] shrink-0 border-r border-white/5 bg-[rgba(3,11,23,0.6)] flex flex-col h-full">
       {/* TOP — fixed */}
       <div className="p-[18px] pb-[12px] border-b border-white/5 flex flex-col gap-[12px]">
         <div>

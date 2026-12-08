@@ -1,4 +1,5 @@
 import { useState, useRef, useCallback, useEffect, useLayoutEffect, type RefObject } from "react";
+import { SizePicker, VariantPicker } from "./PromoPickers";
 import { useSessionState } from "./sessions/useSessionState";
 import { useDragSurface } from "./useDragOffset";
 import {
@@ -1709,59 +1710,18 @@ export function MasterClassWorkspace() {
 
         <div className="flex flex-col gap-[12px]">
           <div className="flex flex-col">
-            <label className={labelCls}>Size</label>
-            <div className="grid grid-cols-2 gap-[6px]">
-              {SIZE_GROUPS.map((g) => {
-                const isActive = currentGroup === g.key;
-                return (
-                  <button
-                    key={g.key}
-                    onClick={() => {
-                      const first = activeTemplates.find((t) => t.group === g.key);
-                      if (first) setSelectedTemplate(first.id);
-                    }}
-                    className={`flex flex-col items-center gap-[6px] py-[10px] px-[6px] rounded-[10px] cursor-pointer border transition-all duration-200
-                      ${isActive
-                        ? "bg-[rgba(0,178,169,0.06)] border-[rgba(0,178,169,0.25)]"
-                        : "bg-[rgba(255,255,255,0.02)] border-[rgba(255,255,255,0.05)] hover:bg-[rgba(255,255,255,0.04)] hover:border-[rgba(255,255,255,0.1)]"
-                      }`}
-                  >
-                    <div
-                      className={`h-[26px] rounded-[3px] transition-all
-                        ${isActive
-                          ? "bg-gradient-to-br from-[rgba(0,178,169,0.35)] to-[rgba(40,150,251,0.2)] shadow-[inset_0_0_0_1.5px_rgba(0,178,169,0.5)]"
-                          : "bg-[rgba(255,255,255,0.06)] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]"
-                        }`}
-                      style={{ aspectRatio: g.ar }}
-                    />
-                    <div className={`text-[9px] font-semibold transition-all ${isActive ? "text-[#00B2A9]" : "text-[#64748B]"}`}>{g.label}</div>
-                  </button>
-                );
-              })}
-            </div>
+            <label className={labelCls}>Format</label>
+            <SizePicker
+              options={SIZE_GROUPS}
+              value={currentGroup}
+              onPick={(k) => { const first = activeTemplates.find((t) => t.group === k); if (first) setSelectedTemplate(first.id); }}
+            />
           </div>
 
           {groupTemplates.length > 1 && (
             <div className="flex flex-col">
               <label className={labelCls}>Variant</label>
-              <div className="flex items-center gap-[2px] p-[3px] rounded-[10px] bg-[rgba(255,255,255,0.025)] border border-[rgba(255,255,255,0.04)]">
-                {groupTemplates.map((t) => {
-                  const isActive = selectedTemplate === t.id;
-                  return (
-                    <button
-                      key={t.id}
-                      onClick={() => setSelectedTemplate(t.id)}
-                      className={`flex-1 py-[6px] rounded-[7px] text-[10px] font-semibold transition-all duration-200 cursor-pointer border-none
-                        ${isActive
-                          ? "bg-[rgba(0,178,169,0.12)] text-[#00B2A9] shadow-[0_1px_4px_rgba(0,0,0,0.15)]"
-                          : "bg-transparent text-[#64748B] hover:text-[#94A3B8]"
-                        }`}
-                    >
-                      {t.shortName}
-                    </button>
-                  );
-                })}
-              </div>
+              <VariantPicker options={groupTemplates.map((t) => ({ id: t.id, label: t.shortName }))} value={selectedTemplate} onPick={setSelectedTemplate} />
             </div>
           )}
 

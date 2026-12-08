@@ -2,6 +2,7 @@ import { useState, useRef } from "react";
 import { motion } from "framer-motion";
 import { Upload, RotateCcw, Check, X, Palette, Image as ImageIcon, Globe, Monitor, Play } from "lucide-react";
 import { resetIntro } from "./WelcomeIntro";
+import { useUiTheme } from "./uiTheme";
 import {
   loadSettings,
   saveSettings,
@@ -144,6 +145,7 @@ function SettingSection({
 }
 
 export function SettingsWorkspace() {
+  const [uiTheme, setUiTheme] = useUiTheme();
   const [settings, setSettings] = useState<BrandSettings>(loadSettings);
   const [saved, setSaved] = useState(false);
   const [showReset, setShowReset] = useState(false);
@@ -182,7 +184,7 @@ export function SettingsWorkspace() {
         <div className="max-w-[680px] mx-auto">
           <div className="flex items-center justify-between mb-[28px]">
             <div>
-              <h1 className="text-[22px] font-bold text-white mb-[4px]">Settings</h1>
+              <h1 className="ui-dup-title text-[22px] font-bold text-white mb-[4px]">Settings</h1>
               <p className="text-[13px] text-[#64748B]">
                 Customize your Brand Engine experience
               </p>
@@ -278,9 +280,9 @@ export function SettingsWorkspace() {
             <SettingRow label="Theme" description="App interface appearance">
               <div className="flex items-center bg-[rgba(255,255,255,0.04)] rounded-[10px] border border-[rgba(255,255,255,0.06)] p-[3px]">
                 <button
-                  onClick={() => update("theme", "dark")}
+                  onClick={() => setUiTheme("dark")}
                   className={`py-[6px] px-[14px] rounded-[8px] text-[12px] font-medium transition-all cursor-pointer border-none ${
-                    settings.theme === "dark"
+                    uiTheme === "dark"
                       ? "bg-gradient-to-br from-[#095DC3] to-[#2896FB] text-white shadow-md"
                       : "text-[#64748B] hover:text-[#94A3B8] bg-transparent"
                   }`}
@@ -289,9 +291,9 @@ export function SettingsWorkspace() {
                   Dark
                 </button>
                 <button
-                  onClick={() => update("theme", "light")}
+                  onClick={() => setUiTheme("light")}
                   className={`py-[6px] px-[14px] rounded-[8px] text-[12px] font-medium transition-all cursor-pointer border-none ${
-                    settings.theme === "light"
+                    uiTheme === "light"
                       ? "bg-gradient-to-br from-[#095DC3] to-[#2896FB] text-white shadow-md"
                       : "text-[#64748B] hover:text-[#94A3B8] bg-transparent"
                   }`}

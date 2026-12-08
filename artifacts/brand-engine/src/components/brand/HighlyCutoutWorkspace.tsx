@@ -344,7 +344,7 @@ export function HighlyCutoutWorkspace() {
   return (
     <div className="flex flex-col lg:flex-row gap-[24px] h-full">
       {/* Controls */}
-      <div className="w-full lg:w-[340px] shrink-0 flex flex-col gap-[16px]">
+      <div className="ui-form w-full lg:w-[340px] shrink-0 flex flex-col gap-[16px]">
         <div>
           <div className="flex items-center gap-[10px] mb-[6px]">
             <div className="w-[34px] h-[34px] rounded-[10px] bg-[rgba(237,28,36,0.12)] border border-[rgba(237,28,36,0.25)] flex items-center justify-center">

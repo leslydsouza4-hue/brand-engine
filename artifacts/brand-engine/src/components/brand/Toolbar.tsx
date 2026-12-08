@@ -5,7 +5,8 @@ import { Button } from "@/components/ui/button";
 import { useSessions } from "@/components/brand/sessions/SessionProvider";
 import { useToast } from "@/hooks/use-toast";
 import type { ReactNode } from "react";
-import { findTool } from "./navConfig";
+import { findTool, groupOf } from "./navConfig";
+import { useBrandMode } from "./brandModeStore";
 
 interface ToolbarProps {
   onMenuToggle?: () => void;
@@ -17,6 +18,8 @@ interface ToolbarProps {
 
 export function Toolbar({ onMenuToggle, mode, sessionSlot }: ToolbarProps) {
   const tool = mode ? findTool(mode) : undefined;
+  const [brandMode] = useBrandMode();
+  const eyebrow = mode ? groupOf(mode, brandMode) : undefined;
   const { isSignedIn, isLoaded } = useAuth();
   const [, setLocation] = useLocation();
   const { prepareSignIn } = useSessions();
@@ -62,9 +65,9 @@ export function Toolbar({ onMenuToggle, mode, sessionSlot }: ToolbarProps) {
         <Menu className="w-[18px] h-[18px]" />
       </button>
       {tool && (
-        <div className="min-w-0 flex items-baseline gap-[12px]">
+        <div className="min-w-0 ui-head">
+          {eyebrow && <small>{eyebrow}</small>}
           <h1>{tool.label}</h1>
-          <p className="hidden lg:block">{tool.description}</p>
         </div>
       )}
       <div className="flex items-center gap-2 ml-auto shrink-0">

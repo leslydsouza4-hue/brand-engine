@@ -1,5 +1,5 @@
 import { useState, useMemo, useRef, useCallback, useEffect } from "react";
-import { Check, Image as ImageIcon, UploadCloud, X, Monitor, Move, RotateCcw, Crop, Lightbulb, LayoutGrid } from "lucide-react";
+import { Check, Image as ImageIcon, UploadCloud, X, Monitor, Move, RotateCcw, Crop, Lightbulb, LayoutGrid, Type, User as UserIcon } from "lucide-react";
 import { useDragOffset } from "./useDragOffset";
 import { CropModal } from "./CropModal";
 import { LivePreview } from "./LivePreview";
@@ -62,7 +62,7 @@ interface LayoutPreset {
 const LAYOUT_PRESETS: Record<ThumbnailLayout, LayoutPreset> = {
   "text-left": {
     personX: 78, personY: 55, orbitX: 78, orbitY: 85,
-    label: "Text Left", desc: "Person right",
+    label: "Text left", desc: "",
     textPos: { top: "35%", left: "5%", right: "auto", textAlign: "left", width: "50%" },
     badgePos: { top: "12%", left: "4%", right: "auto" },
     logoPos: { bottom: "6%", left: "4%", right: "auto" },
@@ -70,7 +70,7 @@ const LAYOUT_PRESETS: Record<ThumbnailLayout, LayoutPreset> = {
   },
   "text-right": {
     personX: 22, personY: 55, orbitX: 22, orbitY: 85,
-    label: "Text Right", desc: "Person left",
+    label: "Text right", desc: "",
     textPos: { top: "35%", left: "auto", right: "5%", textAlign: "right", width: "50%" },
     badgePos: { top: "12%", left: "auto", right: "4%" },
     logoPos: { bottom: "6%", left: "auto", right: "4%" },
@@ -295,7 +295,7 @@ export function DidYouKnowWorkspace() {
       <div className="ui-form w-full md:w-[380px] md:min-w-[380px] overflow-y-auto pt-[20px] px-[16px] md:px-[28px] pb-[28px] border-b md:border-b-0 md:border-r border-[rgba(255,255,255,0.06)] flex flex-col max-h-[50vh] md:max-h-none">
 
         <div className="pt-[10px] pb-[16px]">
-          <div className="text-[12.5px] font-semibold tracking-[-0.1px] text-[#B4BFD0] mb-[12px]">Select Person</div>
+          <h6 className="ca-h"><i className="tl-ic"><UserIcon size={14} /></i>Select person</h6>
 
           <div className="grid grid-cols-2 gap-[8px] mb-[14px]">
             {TEAM.map((member) => {
@@ -394,25 +394,14 @@ export function DidYouKnowWorkspace() {
         </div>
 
         <div className="border-t border-[rgba(255,255,255,0.04)] pt-[16px] pb-[12px]">
-          <div className="text-[12.5px] font-semibold tracking-[-0.1px] text-[#B4BFD0] mb-[10px] flex items-center gap-[6px]">
-            <LayoutGrid className="w-[12px] h-[12px] text-[#2896FB]" />
-            Layout
-          </div>
-          <div className="flex gap-[6px] mb-[4px]">
+          <h6 className="ca-h"><i className="tl-ic"><LayoutGrid size={14} /></i>Layout</h6>
+          <div className="ca-lay two">
             {(Object.keys(LAYOUT_PRESETS) as ThumbnailLayout[]).map((l) => {
               const preset = LAYOUT_PRESETS[l];
-              const isActive = layout === l;
               return (
-                <button
-                  key={l}
-                  onClick={() => handleLayoutChange(l)}
-                  className={`flex-1 py-[8px] px-[6px] border rounded-[10px] font-inherit cursor-pointer text-center transition-all flex flex-col items-center gap-[2px]
-                    ${isActive
-                      ? 'border-[rgba(40,150,251,0.25)] text-[#2896FB] bg-[rgba(40,150,251,0.08)]'
-                      : 'border-[rgba(255,255,255,0.06)] bg-[rgba(255,255,255,0.02)] text-[#64748B] hover:border-[rgba(40,150,251,0.15)] hover:text-[#CBD5E1]'}`}
-                >
-                  <span className="text-[11px] font-semibold">{preset.label}</span>
-                  <span className="text-[8px] opacity-60">{preset.desc}</span>
+                <button key={l} className={layout === l ? "on" : ""} onClick={() => handleLayoutChange(l)} aria-pressed={layout === l}>
+                  <span className={`ca-mini ${l === "text-left" ? "tx-left" : "tx-right"}`}><i className="t1" /><i className="t2" /><i className="t3" /></span>
+                  <b>{preset.label}</b>
                 </button>
               );
             })}
@@ -420,7 +409,7 @@ export function DidYouKnowWorkspace() {
         </div>
 
         <div className="border-t border-[rgba(255,255,255,0.04)] pt-[16px] pb-[12px]">
-          <div className="text-[12.5px] font-semibold tracking-[-0.1px] text-[#B4BFD0] mb-[10px]">Badge Style</div>
+          <h6 className="ca-h"><i className="tl-ic"><Lightbulb size={14} /></i>Badge style</h6>
           <div className="grid grid-cols-3 gap-[6px]">
             {BADGE_STYLES.map((style, i) => (
               <button
@@ -439,60 +428,23 @@ export function DidYouKnowWorkspace() {
           </div>
         </div>
 
-        <div className="flex flex-col gap-[12px] border-t border-[rgba(255,255,255,0.04)] pt-[16px] pb-[12px]">
-          <div className="flex flex-col">
-            <label className="text-[12.5px] font-semibold tracking-[-0.1px] text-[#B4BFD0] mb-[8px] flex items-center justify-between">
-              <span className="flex items-center gap-[6px]">
-                <span className="w-[8px] h-[8px] rounded-full bg-white inline-block" />
-                White Lines
-              </span>
-              <span className="text-[10px] font-medium text-[#475569] normal-case tracking-normal">{wordCount} words total</span>
-            </label>
-            <textarea
-              value={headlineWhite}
-              onChange={e => setHeadlineWhite(e.target.value)}
-              placeholder="YOU CAN ADD TERMS & CONDITIONS"
-              maxLength={80}
-              rows={2}
-              className="w-full py-[12px] px-[16px] bg-[rgba(0,0,0,0.15)] border border-[rgba(255,255,255,0.06)] rounded-[12px] font-['Poppins'] text-[14px] font-bold text-[#E2E8F0] outline-none focus:border-[rgba(40,150,251,0.3)] focus:bg-[rgba(0,0,0,0.25)] placeholder:text-[#475569] resize-none"
-            />
-          </div>
-          <div className="flex flex-col">
-            <label className="text-[12.5px] font-semibold tracking-[-0.1px] text-[#B4BFD0] mb-[8px] flex items-center gap-[6px]">
-              <span className="w-[8px] h-[8px] rounded-full bg-[#7CC8FF] inline-block" />
-              Highlight Lines
-            </label>
-            <textarea
-              value={headlineHighlight}
-              onChange={e => setHeadlineHighlight(e.target.value)}
-              placeholder="DIRECTLY TO PAYMENT FORMS IN HIGHLEVEL?"
-              maxLength={80}
-              rows={2}
-              className="w-full py-[12px] px-[16px] bg-[rgba(0,0,0,0.15)] border border-[rgba(255,255,255,0.06)] rounded-[12px] font-['Poppins'] text-[14px] font-bold text-[#7CC8FF] outline-none focus:border-[rgba(40,150,251,0.3)] focus:bg-[rgba(0,0,0,0.25)] placeholder:text-[rgba(124,200,255,0.35)] resize-none"
-            />
-          </div>
-          <div className="flex items-center gap-[6px]">
-            <span className="text-[12.5px] font-semibold tracking-[-0.1px] text-[#B4BFD0]">Lines:</span>
-            <div className="flex gap-[3px] p-[2px] bg-[rgba(255,255,255,0.04)] rounded-[8px] border border-[rgba(255,255,255,0.06)] flex-1">
-              {(["auto", 1, 2, 3, 4] as const).map(opt => (
-                <button
-                  key={String(opt)}
-                  onClick={() => setHeadlineMaxLines(opt)}
-                  className={`flex-1 py-[5px] px-[8px] rounded-[6px] text-[11px] font-bold cursor-pointer transition-all border-none ${
-                    headlineMaxLines === opt
-                      ? "bg-[rgba(40,150,251,0.18)] text-[#7CC8FF]"
-                      : "bg-transparent text-[#64748B] hover:text-[#94A3B8]"
-                  }`}
-                >
-                  {opt === "auto" ? "Auto" : opt}
-                </button>
-              ))}
-            </div>
+        <div className="ca-text">
+          <h6 className="ca-h"><i className="tl-ic"><Type size={14} /></i>Text<em className="ca-wc">{wordCount} words</em></h6>
+          <label className="tl-f tl-big"><span><span className="ca-k"><i className="w" />White lines</span></span>
+            <textarea rows={2} value={headlineWhite} onChange={e => setHeadlineWhite(e.target.value)} placeholder="YOU CAN ADD TERMS & CONDITIONS" maxLength={80} />
+          </label>
+          <label className="tl-f tl-big ca-hlf"><span><span className="ca-k"><i className="h" />Highlight lines</span></span>
+            <textarea rows={2} value={headlineHighlight} onChange={e => setHeadlineHighlight(e.target.value)} placeholder="DIRECTLY TO PAYMENT FORMS IN HIGHLEVEL?" maxLength={80} />
+          </label>
+          <div className="tl-lines five">
+            {([{ v: "auto", g: "A", l: "Auto" }, { v: 1, g: "1", l: "line" }, { v: 2, g: "2", l: "lines" }, { v: 3, g: "3", l: "lines" }, { v: 4, g: "4", l: "lines" }] as const).map(o => (
+              <button key={String(o.v)} className={headlineMaxLines === o.v ? "on" : ""} onClick={() => setHeadlineMaxLines(o.v)}><b>{o.g}</b>{o.l}</button>
+            ))}
           </div>
         </div>
 
         <div className="border-t border-[rgba(255,255,255,0.04)] pt-[16px]">
-          <div className="text-[12.5px] font-semibold tracking-[-0.1px] text-[#B4BFD0] mb-[12px]">Screenshot / Image</div>
+          <h6 className="ca-h"><i className="tl-ic"><ImageIcon size={14} /></i>Screenshot / image</h6>
 
           <input
             type="file"

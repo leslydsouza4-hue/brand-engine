@@ -1,11 +1,13 @@
 import { useState, useMemo, useRef, useCallback, useEffect, useLayoutEffect } from "react";
-import { Check, Image as ImageIcon, UploadCloud, Move, RotateCcw, Loader2, Sparkles, Crop, Type, Trash2, User as UserIcon, Layers, WandSparkles } from "lucide-react";
+import { Check, Image as ImageIcon, UploadCloud, Move, RotateCcw, Loader2, Sparkles, Crop, Type, Trash2, User as UserIcon, Layers, WandSparkles, Link2 } from "lucide-react";
 import { useDragOffset } from "./useDragOffset";
 import { CropModal } from "./CropModal";
 import { DownloadButton } from "./DownloadButton";
 import { BatchExportQueue } from "./BatchExportQueue";
 import { useExport, type QueuedThumbnail } from "./useExport";
 import { ShaunVideoEditor } from "./ShaunVideoEditor";
+
+const VIDEO_ENABLED = false;
 import { useSessionState } from "./sessions/useSessionState";
 import { Segmented } from "./shaunVideo/ui";
 
@@ -230,7 +232,8 @@ export function ShaunWorkspace() {
     setCropModalImage(dataUrl);
   };
 
-  if (mode === "video") {
+  // Video is retired from Brand Engine (Lesly, 7 Dec 2026): thumbnails only.
+  if (VIDEO_ENABLED && mode === "video") {
     return (
       <div className="flex flex-col md:flex-row flex-1 overflow-hidden p-0 gap-0">
         <ShaunVideoEditor modeSwitch={modeSwitch} onUseFrame={handleUseFrame} />
@@ -250,6 +253,28 @@ export function ShaunWorkspace() {
     <div className="tl-wrap">
       {/* ---------- left: all styling, always visible ---------- */}
       <div className="tl-side">
+        <div className="tl-card tl-desc">
+          <h6><i className="tl-ic tl-mi"><Sparkles size={14} /></i>Start from Descript<em>Auto-fill</em></h6>
+          <p className="tl-dp">Paste the Descript link. Title and screenshot fill in for you.</p>
+          <div className="tl-magic">
+            <Link2 size={16} className="tl-li" />
+            <input
+              value={descriptUrl}
+              onChange={e => { setDescriptUrl(e.target.value); setDescriptLoaded(false); setDescriptError(null); }}
+              onKeyDown={e => { if (e.key === "Enter") handleDescriptFetch(); }}
+              placeholder="https://share.descript.com/…"
+              disabled={descriptLoading}
+            />
+          </div>
+          {descriptLoaded ? (
+            <button className="tl-mb ok" onClick={clearDescript}><Check size={15} />Filled from Descript · clear</button>
+          ) : (
+            <button className="tl-mb" onClick={handleDescriptFetch} disabled={descriptLoading || !descriptUrl.trim()}>
+              {descriptLoading ? <Loader2 size={15} className="animate-spin" /> : <WandSparkles size={15} />}Auto-fill thumbnail
+            </button>
+          )}
+          {descriptError && <div className="tl-msg err">{descriptError}</div>}
+        </div>
         <div className="tl-card">
           <h6><i className="tl-ic"><Type size={14} /></i>Text</h6>
           <label className="tl-f"><span>Strip</span>
@@ -333,30 +358,10 @@ export function ShaunWorkspace() {
       {/* ---------- center: canvas first ---------- */}
       <div className="tl-center">
         <div className="tl-top">
-          {modeSwitch}
           <div className="tl-dl"><DownloadButton onExport={handleExport} isExporting={isExporting} label="Download" /></div>
         </div>
 
         <div className="tl-stage">
-          <div className="tl-magic">
-            <Sparkles size={16} className="tl-mi" />
-            <input
-              value={descriptUrl}
-              onChange={e => { setDescriptUrl(e.target.value); setDescriptLoaded(false); setDescriptError(null); }}
-              onKeyDown={e => { if (e.key === "Enter") handleDescriptFetch(); }}
-              placeholder="Paste a Descript link and we fill everything in…"
-              disabled={descriptLoading}
-            />
-            {descriptLoaded ? (
-              <button className="tl-mb ok" onClick={clearDescript}><Check size={14} />Filled</button>
-            ) : (
-              <button className="tl-mb" onClick={handleDescriptFetch} disabled={descriptLoading || !descriptUrl.trim()}>
-                {descriptLoading ? <Loader2 size={14} className="animate-spin" /> : <WandSparkles size={14} />}Auto-fill
-              </button>
-            )}
-          </div>
-          {descriptError && <div className="tl-msg err">{descriptError}</div>}
-          {descriptLoaded && <div className="tl-msg">Title and screenshot loaded from Descript</div>}
 
           <div className="tl-canvas" data-output="">
             <div ref={previewRef} data-output="" data-export-preview data-export-name={(() => { const d = new Date(); const datePart = `${d.getMonth()+1}/${d.getDate()}/${String(d.getFullYear()).slice(-2)}`; return headline.trim() ? `${headline.trim()} ${datePart}` : `Shaun Thumbnail ${datePart}`; })()} className={`w-full max-w-[720px] aspect-video relative overflow-hidden shadow-[0_16px_60px_rgba(0,0,0,0.4)] font-['Poppins'] ${activeImage ? 'cursor-grab' : ''} ${isDragging ? '!cursor-grabbing' : ''}`}>

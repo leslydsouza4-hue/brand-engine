@@ -386,7 +386,7 @@ export function PartnerHeroWorkspace() {
   return (
     <div className="flex flex-col lg:flex-row gap-[28px] min-h-full p-[20px] xl:p-[28px]">
       {/* Left Control Panel */}
-      <div className="w-full lg:w-[340px] shrink-0 flex flex-col gap-[24px]">
+      <div className="ui-form w-full lg:w-[340px] shrink-0 flex flex-col gap-[24px]">
         <div>
           <h2 className="text-[18px] font-bold text-white leading-tight mb-[10px]">Partner Hero Builder</h2>
           <p className="text-[12px] text-[#94A3B8] leading-[1.6]">

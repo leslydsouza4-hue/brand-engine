@@ -142,7 +142,7 @@ export function LeaderBoardWorkspace() {
   return (
     <div className="flex-1 flex overflow-hidden">
       {/* Sidebar */}
-      <div className="w-[340px] shrink-0 border-r border-white/5 bg-[rgba(255,255,255,0.015)] overflow-y-auto">
+      <div className="ui-form w-[340px] shrink-0 border-r border-white/5 bg-[rgba(255,255,255,0.015)] overflow-y-auto">
         <div className="p-[20px] flex flex-col gap-[18px]">
           <div>
             <div className="text-[12.5px] font-semibold tracking-[-0.1px] text-[#B4BFD0] mb-[8px]">Board</div>

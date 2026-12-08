@@ -34,7 +34,7 @@ import { SummerOfAiWorkspace } from "@/components/brand/SummerOfAiWorkspace";
 import { CertifiedAdminWorkspace } from "@/components/brand/CertifiedAdminWorkspace";
 import type { SummerSection } from "@/components/brand/summerThemes";
 import { useBrandMode, BRAND_THEMES } from "@/components/brand/brandModeStore";
-import { WelcomeIntro, hasSeenIntro } from "@/components/brand/WelcomeIntro";
+import { WelcomeIntro } from "@/components/brand/WelcomeIntro";
 import { SaveSessionToolbar } from "@/components/brand/sessions/ui/SaveSessionToolbar";
 import { SessionProvider } from "@/components/brand/sessions/SessionProvider";
 import { useAuth } from "@clerk/react";
@@ -225,7 +225,7 @@ export default function BrandEngine() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [craftSeedPrompt, setCraftSeedPrompt] = useState<string | null>(null);
   const [brandMode, setBrandMode] = useBrandMode();
-  const [showIntro, setShowIntro] = useState(() => !hasSeenIntro());
+  const [showIntro, setShowIntro] = useState(false); // welcome splash removed 8 Dec
   
   useEffect(() => {
     const onReplay = () => setShowIntro(true);

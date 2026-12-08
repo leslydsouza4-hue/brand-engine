@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { ChevronDown, Search, Settings, LogOut, Mail, Megaphone, Share2, Users, PanelLeftClose, PanelLeftOpen, Moon, Image as ImageIcon, Layers, Trophy, Map, Folder, Sparkles, LayoutGrid, Clapperboard } from "lucide-react";
 import { useEffect, useMemo, useRef, useState, type ComponentType } from "react";
 import { createPortal } from "react-dom";
@@ -50,7 +51,7 @@ function EngineSwitch() {
   const [at, setAt] = useState<{ x: number; y: number } | null>(null);
   useEffect(() => {
     if (!at) return;
-    const t = setTimeout(() => { window.location.href = `${MOTION_URL}?theme=${readUiTheme()}&from=brand`; }, 950);
+    const t = setTimeout(() => { window.location.href = `${MOTION_URL}?theme=${readUiTheme()}&from=brand`; }, 900);
     return () => clearTimeout(t);
   }, [at]);
   return (
@@ -64,12 +65,8 @@ function EngineSwitch() {
         </button>
       </div>
       {at && createPortal(
-        <div className="eng-fx on" role="dialog" aria-label="Opening Motion Engine">
-          <div className="eng-sweep" style={{ left: at.x, top: at.y }} />
-          <div className="eng-card">
-            <div className="eng-logo"><Clapperboard size={30} /></div>
-            <h2>Motion Engine</h2>
-          </div>
+        <div className="eng-go" role="dialog" aria-label="Opening Motion Engine" style={{ ["--x" as string]: `${at.x}px`, ["--y" as string]: `${at.y}px` } as CSSProperties}>
+          <div className="eng-in-card"><i /><b>Motion Engine</b></div>
         </div>, document.body
       )}
     </>

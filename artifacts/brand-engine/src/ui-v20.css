@@ -682,3 +682,15 @@
 :root.ui-enter .ui-form > div:nth-child(1) { animation-delay: .28s; } :root.ui-enter .ui-form > div:nth-child(2) { animation-delay: .36s; }
 :root.ui-enter .ui-form > div:nth-child(3) { animation-delay: .44s; } :root.ui-enter .ui-form > div:nth-child(n+4) { animation-delay: .52s; }
 :root.ui-enter .ui-stage { animation: ui-rise .9s .4s cubic-bezier(.2,.8,.2,1) both; }
+
+/* engine hand-off v2: the sweep's last frame == the arrival's first frame (same bg, same card), page-load gap painted the same */
+.eng-go { position: fixed; inset: 0; z-index: 400; display: grid; place-items: center; pointer-events: none;
+  background: radial-gradient(70vmax 70vmax at 50% 50%, #2896FB 0%, #095DC3 30%, #060B16 68%); clip-path: circle(0px at var(--x) var(--y));
+  animation: enggo .85s cubic-bezier(.65,0,.25,1) forwards; }
+@keyframes enggo { to { clip-path: circle(160vmax at var(--x) var(--y)); } }
+.eng-go .eng-in-card { opacity: 0; transform: scale(.92); filter: blur(6px); animation: enggo-card .5s .38s cubic-bezier(.2,.8,.2,1) forwards; }
+@keyframes enggo-card { to { opacity: 1; transform: none; filter: none; } }
+.eng-in { animation: none; }
+html.eng-arriving, html.eng-arriving body { background: radial-gradient(70vmax 70vmax at 50% 50%, #2896FB 0%, #095DC3 30%, #060B16 68%) !important; }
+html.eng-arriving #root, html.eng-arriving .app { opacity: 0; }
+:root.theme-anim *, :root.theme-anim *::before, :root.theme-anim *::after { transition: background-color .7s ease, color .7s ease, border-color .7s ease, box-shadow .7s ease, fill .7s ease, stroke .7s ease !important; }

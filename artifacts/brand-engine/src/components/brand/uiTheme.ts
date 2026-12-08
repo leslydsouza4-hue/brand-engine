@@ -21,7 +21,8 @@ export function applyUiTheme(t: UiTheme) {
 /** Circular "skin" wipe from the toggle: the new theme ripples out over the old one (View Transitions; instant fallback). */
 export function themeWipe(apply: () => void, at?: { x: number; y: number }) {
   const d = document as Document & { startViewTransition?: (cb: () => void) => { ready: Promise<void> } };
-  if (!d.startViewTransition || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) { apply(); return; }
+  if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) { apply(); return; }
+  if (!d.startViewTransition) { document.documentElement.classList.add("theme-anim"); apply(); setTimeout(() => document.documentElement.classList.remove("theme-anim"), 800); return; }
   const x = at?.x ?? 40, y = at?.y ?? window.innerHeight - 40;
   const r = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
   document.documentElement.classList.add("theme-wiping");

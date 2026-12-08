@@ -49,6 +49,12 @@ function NavItem({ tool, active, onClick }: { tool: NavTool; active: boolean; on
 const MOTION_URL = "https://highlevel-motionengi.vibepreview.app/";
 function EngineSwitch() {
   const [at, setAt] = useState<{ x: number; y: number } | null>(null);
+  // Back from Motion restores this page from bfcache with the sweep still up: clear it so Brand is usable again
+  useEffect(() => {
+    const back = (e: PageTransitionEvent) => { if (e.persisted) setAt(null); };
+    window.addEventListener("pageshow", back);
+    return () => window.removeEventListener("pageshow", back);
+  }, []);
   useEffect(() => {
     if (!at) return;
     const t = setTimeout(() => { window.location.href = `${MOTION_URL}?theme=${readUiTheme()}&from=brand`; }, 900);

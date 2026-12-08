@@ -13,7 +13,7 @@ export function useCraftModel(): [CraftModelId, (m: CraftModelId) => void] {
   return [m, (v) => { saveModel(v); setM(v); window.dispatchEvent(new Event("brand-engine:craft-model")); }];
 }
 
-/** "Highly Max ▾" — pick which generator writes the copy. */
+/** "Pro ▾" — pick which generator writes the copy. */
 export function ModelPicker({ up }: { up?: boolean }) {
   const [model, setModel] = useCraftModel();
   const [open, setOpen] = useState(false);

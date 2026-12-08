@@ -87,8 +87,8 @@ export const ICON_KEYS = ["calendar", "qr", "message", "phone", "mail", "star", 
 
 /** Brand-named generators shown to users; each maps to a Claude model on the server. */
 export const MODELS = [
-  { id: "highly-5.5", name: "Highly Max", tag: "Best", desc: "Sharpest copy and layout picks", api: "claude-opus-4-7" },
-  { id: "highly-1.2", name: "Highly Lite", tag: "Fast", desc: "Quick drafts in a few seconds", api: "claude-sonnet-4-6" },
+  { id: "highly-5.5", name: "Pro", tag: "Best", desc: "Sharpest copy and layout picks", api: "claude-opus-4-7" },
+  { id: "highly-1.2", name: "Lite", tag: "Fast", desc: "Quick drafts in a few seconds", api: "claude-sonnet-4-6" },
 ] as const;
 export type CraftModelId = (typeof MODELS)[number]["id"];
 const MODEL_KEY = "brandEngine.craftModel.v1";
